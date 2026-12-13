@@ -1,4 +1,5 @@
 {
+    "parts/dmod": 1,
     "baseHullId":"SKR_malet",
     "skinHullId":"SKR_malet_pather",
     "hullName":"Malet (LP)",

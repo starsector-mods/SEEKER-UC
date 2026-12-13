@@ -1,4 +1,5 @@
 {
+    "parts/dmod": 4,
     "baseHullId":"SKR_clipper",
     "skinHullId":"SKR_clipper_d",
     "hullName":"Clipper (D)",

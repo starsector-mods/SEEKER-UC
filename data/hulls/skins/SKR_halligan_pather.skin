@@ -1,4 +1,5 @@
 {
+    "parts/dmod": 8,
     "baseHullId":"SKR_halligan",
     "skinHullId":"SKR_halligan_pather",
     "hullName":"Halligan (LP)",

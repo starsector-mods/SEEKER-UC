@@ -1,4 +1,5 @@
 {
+    "parts/dmod": 10,
     "baseHullId":"SKR_tumbleweed",
     "skinHullId":"SKR_tumbleweed_pirate",
     "hullName":"Tumbleweed (P)",

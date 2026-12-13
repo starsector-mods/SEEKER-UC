@@ -1,4 +1,5 @@
 {
+    "parts/dmod": 9,
     "baseHullId":"SKR_halligan",
     "skinHullId":"SKR_halligan_pirate",
     "hullName":"Halligan (P)",

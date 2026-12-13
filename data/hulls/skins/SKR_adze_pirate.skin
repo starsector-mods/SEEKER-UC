@@ -1,4 +1,5 @@
 {
+    "parts/dmod": 3,
     "baseHullId":"SKR_adze",
     "skinHullId":"SKR_adze_pirate",
     "hullName":"Adze (P)",
