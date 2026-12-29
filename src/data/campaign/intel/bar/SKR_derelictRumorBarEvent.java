@@ -55,8 +55,34 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
     public SKR_derelictRumorBarEvent() {
     }
 
+    private boolean isSelectedRumorValid() {
+        if (selectedRumor == null) return false;
+        MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
+        if (selectedRumor.memoryKey != null && sectorMem.is(selectedRumor.memoryKey, true)) {
+            return false;
+        }
+        if (Global.getSector().getIntelManager().hasIntelOfClass(SKR_derelictCodexIntel.class)
+                && SKR_derelictCodexIntel.get().isUnlocked(selectedRumor.type.name())) {
+            return false;
+        }
+        SectorEntityToken ent = selectedRumor.targetEntity;
+        if (ent == null || !ent.isAlive() || ent.getContainingLocation() == null) {
+            return false;
+        }
+        if (!(ent instanceof CampaignFleetAPI)) {
+            if (ent.hasTag("salvaged") || ent.hasTag("recovered")
+                    || !ent.hasTag(com.fs.starfarer.api.impl.campaign.ids.Tags.SALVAGEABLE)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private void pickRandomRumor() {
-        if (selectedRumor != null) return;
+        if (selectedRumor != null) {
+            if (isSelectedRumorValid()) return;
+            selectedRumor = null;
+        }
 
         List<RumorData> pool = new ArrayList<>();
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();

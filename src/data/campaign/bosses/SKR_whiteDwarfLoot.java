@@ -99,7 +99,11 @@ public class SKR_whiteDwarfLoot implements FleetEventListener{
                 
             //set memkey that the wreck must never spawn
             Global.getSector().getMemory().set(WHITED_DROP_ALREADY,true);            
-            Global.getSector().getMemory().set("$SKR_whitedwarf_boss",false);          
+            Global.getSector().getMemory().set("$SKR_whitedwarf_boss",false);
+            if (!Global.getSector().getMemoryWithoutUpdate().is("$SKR_whitedwarf_failed", true)
+                    && !Global.getSector().getMemoryWithoutUpdate().is("$SKR_whitedwarf_expired", true)) {
+                Global.getSector().getMemory().set("$SKR_whitedwarf_succeeded", true);
+            }
 //            Global.getSector().getMemory().set("$SKR_whitedwarf",true);
 
             // Unlock Plague Dossier Intel

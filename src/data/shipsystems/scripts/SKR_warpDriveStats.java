@@ -483,9 +483,8 @@ public class SKR_warpDriveStats extends BaseShipSystemScript {
     }
     
     
-    ShipAPI target = null;
-    
     private Vector2f findEnemyWarpLocation(){
+        ShipAPI target = null;
         
         //check for a good target to warp near to
         if(target==null || !engine.isEntityInPlay(target) || !target.isAlive()){

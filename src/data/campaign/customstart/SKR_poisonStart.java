@@ -172,7 +172,7 @@ public class SKR_poisonStart extends CustomStart {
                     //force spawn near player     
                     fleetB.setLocation(location.getLocation().x+MathUtils.getRandomNumberInRange(-25, 25), location.getLocation().y+MathUtils.getRandomNumberInRange(-25, 25));
 
-                    //Prevent the MagicBounty from spawning
+                    //Prevent the bounty from spawning
                     Global.getSector().getMemoryWithoutUpdate().set("$SKR_poisonIvy", true);
                 }
             }

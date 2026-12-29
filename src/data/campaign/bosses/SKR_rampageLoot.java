@@ -95,7 +95,11 @@ public class SKR_rampageLoot implements FleetEventListener{
                 
             //set memkey that the wreck must never spawn
             Global.getSector().getMemory().set(RAMP_DROP_ALREADY,true);            
-            Global.getSector().getMemory().set("$SKR_rampage_boss",false);           
+            Global.getSector().getMemory().set("$SKR_rampage_boss",false);
+            if (!Global.getSector().getMemoryWithoutUpdate().is("$SKR_rampage_failed", true)
+                    && !Global.getSector().getMemoryWithoutUpdate().is("$SKR_rampage_expired", true)) {
+                Global.getSector().getMemory().set("$SKR_rampage_succeeded", true);
+            }
 //            Global.getSector().getMemory().set("$SKR_rampage",true); 
 
             // Unlock Plague Dossier Intel

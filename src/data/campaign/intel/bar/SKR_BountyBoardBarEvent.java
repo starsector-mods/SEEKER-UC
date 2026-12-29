@@ -185,6 +185,7 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         FactionAPI givingFaction = spec.jobForFaction != null ? Global.getSector().getFaction(spec.jobForFaction) : null;
         FactionAPI targetFaction = spec.fleetFaction != null ? Global.getSector().getFaction(spec.fleetFaction) : null;
 
+        String flagshipHint = null;
         if (spec.existingTargetMemkey != null) {
             previewFleet = SKR_BountyUtil.findExistingTargetFleet(spec.existingTargetMemkey);
             if (previewFleet != null) {
@@ -192,25 +193,26 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
                 previewLoc = previewFleet;
                 targetFaction = previewFleet.getFaction();
             }
+            flagshipHint = resolveFlagshipHint(spec, previewFleet, null);
         } else {
             long seed = getPreviewSeed(spec);
             previewLoc = SKR_BountyUtil.findSpawnLocation(spec, new Random(seed));
-            previewCaptain = SKR_BountyUtil.createCaptain(spec, targetFaction, new Random(seed ^ 0x9E3779B97F4A7C15L));
+            previewCaptain = SKR_BountyUtil.createCaptain(spec, targetFaction, new Random(seed ^ SKR_BountyUtil.CAPTAIN_SEED_XOR));
+            flagshipHint = resolveFlagshipHint(spec, null, new Random(seed ^ SKR_BountyUtil.FLAGSHIP_SEED_XOR));
         }
 
         String preview = SKR_BountyUtil.formatText(
                 spec.jobDescription,
                 previewFleet,
-                previewCaptain,
+                spec.jobShowCaptain ? previewCaptain : null,
                 previewLoc,
                 targetFaction != null ? targetFaction : givingFaction,
                 spec.jobCreditReward
         );
         SKR_BountyUtil.addFormattedPara(text, preview, tc, h);
 
-        // Show resolved flagship class & target system summary
-        String flagshipHint = resolveFlagshipHint(spec, previewFleet);
-        if (flagshipHint != null) {
+        // Show resolved flagship class & target system summary according to spec display flags
+        if (flagshipHint != null && !"none".equalsIgnoreCase(spec.jobShowFleet)) {
             text.addPara("Target flagship: %s", tc, h, flagshipHint);
         }
         if (previewLoc != null && previewLoc.getStarSystem() != null) {
@@ -218,6 +220,9 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
                     ? ("Operating near the " + previewLoc.getStarSystem().getNameWithLowercaseType())
                     : ("Reported in the " + previewLoc.getStarSystem().getNameWithLowercaseType());
             text.addPara("Location: %s", tc, h, sysLabel);
+        }
+        if (spec.jobShowType && spec.jobType != null && !spec.jobType.isEmpty()) {
+            text.addPara("Objective type: %s", tc, h, Misc.ucFirst(spec.jobType));
         }
 
         if (spec.jobCreditReward > 0) {
@@ -237,12 +242,12 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         options.addOption("Disconnect and leave", OptionId.LEAVE);
     }
 
-    private String resolveFlagshipHint(SKR_BountySpec spec, CampaignFleetAPI existingFleet) {
+    private String resolveFlagshipHint(SKR_BountySpec spec, CampaignFleetAPI existingFleet, Random flagshipRandom) {
         if (existingFleet != null && existingFleet.getFlagship() != null && existingFleet.getFlagship().getHullSpec() != null) {
             return existingFleet.getFlagship().getShipName() + " (" + existingFleet.getFlagship().getHullSpec().getHullNameWithDashClass() + ")";
         }
         if (!spec.fleetFlagshipVariants.isEmpty()) {
-            String vid = spec.fleetFlagshipVariants.get(0);
+            String vid = SKR_BountyUtil.pickFlagshipVariant(spec, flagshipRandom);
             try {
                 ShipVariantAPI v = Global.getSettings().getVariant(vid);
                 if (v != null && v.getHullSpec() != null) {
@@ -277,9 +282,10 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
             return;
         }
         if (optionData == OptionId.ACCEPT && selectedSpec != null) {
-            BaseHubMission mission = instantiateMission(selectedSpec);
-            // Reuse the exact preview seed so the spawned target lands in the system shown in the briefing
-            mission.setGenRandom(new Random(getPreviewSeed(selectedSpec)));
+            long seed = getPreviewSeed(selectedSpec);
+            BaseHubMission mission = instantiateMission(selectedSpec, seed);
+            // Reuse the exact preview seed so the spawned target matches the briefing (location, captain, flagship variant)
+            mission.setGenRandom(new Random(seed));
             mission.createAndAbortIfFailed(currentMarket, true);
             if (mission.isMissionCreationAborted()) {
                 text.addPara("The relay packet failed checksum verification — the target signal could not be locked right now.", Misc.getNegativeHighlightColor());
@@ -305,12 +311,30 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         }
     }
 
-    private BaseHubMission instantiateMission(SKR_BountySpec spec) {
+    private BaseHubMission instantiateMission(SKR_BountySpec spec, long seed) {
         if ("SKR_demeter".equals(spec.id)) return new SKR_DemeterQuest();
-        if ("SKR_siegfried".equals(spec.id)) return new SKR_SiegfriedQuest();
-        if ("SKR_dawn".equals(spec.id)) return new SKR_DawnQuest();
-        if ("SKR_gawon".equals(spec.id)) return new SKR_GawonQuest();
-        if ("SKR_quicksilver".equals(spec.id)) return new SKR_QuicksilverQuest();
-        return new SKR_VanillaBountyMission(spec.id);
+        if ("SKR_siegfried".equals(spec.id)) {
+            SKR_SiegfriedQuest q = new SKR_SiegfriedQuest();
+            q.setBountySeed(seed);
+            return q;
+        }
+        if ("SKR_dawn".equals(spec.id)) {
+            SKR_DawnQuest q = new SKR_DawnQuest();
+            q.setBountySeed(seed);
+            return q;
+        }
+        if ("SKR_gawon".equals(spec.id)) {
+            SKR_GawonQuest q = new SKR_GawonQuest();
+            q.setBountySeed(seed);
+            return q;
+        }
+        if ("SKR_quicksilver".equals(spec.id)) {
+            SKR_QuicksilverQuest q = new SKR_QuicksilverQuest();
+            q.setBountySeed(seed);
+            return q;
+        }
+        SKR_VanillaBountyMission m = new SKR_VanillaBountyMission(spec.id);
+        m.setBountySeed(seed);
+        return m;
     }
 }

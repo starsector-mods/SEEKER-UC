@@ -98,7 +98,11 @@ public class SKR_cataclysmLoot implements FleetEventListener{
                 
             //set memkey that the wreck must never spawn
             Global.getSector().getMemory().set(CATA_DROP_ALREADY,true);             
-            Global.getSector().getMemory().set("$SKR_cataclysm_boss",false);             
+            Global.getSector().getMemory().set("$SKR_cataclysm_boss",false);
+            if (!Global.getSector().getMemoryWithoutUpdate().is("$SKR_cataclysm_failed", true)
+                    && !Global.getSector().getMemoryWithoutUpdate().is("$SKR_cataclysm_expired", true)) {
+                Global.getSector().getMemory().set("$SKR_cataclysm_succeeded", true);
+            }
 //            Global.getSector().getMemory().set("$SKR_cataclysm",true); 
 
             // Unlock Plague Dossier Intel

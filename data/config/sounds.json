@@ -708,47 +708,6 @@
 	[
 		{"file":"sounds/SEEKER/SKR_balisongSystem_active.ogg","pitch":1,"volume":1.5}
 	],
-
-        "SKR_balisongBushwhacker_charge":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_charge.ogg","pitch":1,"volume":1}
-	],
-
-        "SKR_balisongBushwhacker_threshold":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_threshold.ogg","pitch":1,"volume":1}
-	],
-
-        "SKR_balisongBushwhacker_05":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire05.ogg","pitch":1,"volume":1},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire05.ogg","pitch":1.1,"volume":1},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire05.ogg","pitch":0.9,"volume":1}
-	],
-        "SKR_balisongBushwhacker_04":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire04.ogg","pitch":1,"volume":0.9},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire04.ogg","pitch":1.1,"volume":0.9},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire04.ogg","pitch":0.9,"volume":0.9}
-	],
-        "SKR_balisongBushwhacker_03":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire03.ogg","pitch":1,"volume":0.8},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire03.ogg","pitch":1.1,"volume":0.8},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire03.ogg","pitch":0.9,"volume":0.8}
-	],
-        "SKR_balisongBushwhacker_02":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire02.ogg","pitch":1,"volume":0.7},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire02.ogg","pitch":1.1,"volume":0.7},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire02.ogg","pitch":0.9,"volume":0.7}
-	],
-        "SKR_balisongBushwhacker_01":
-	[
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire01.ogg","pitch":1,"volume":0.6},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire01.ogg","pitch":1.1,"volume":0.6},
-		{"file":"sounds/SEEKER/SKR_balisongBushwhacker_fire01.ogg","pitch":0.9,"volume":0.6}
-	],
         
         "SKR_balisong_open":
 	[

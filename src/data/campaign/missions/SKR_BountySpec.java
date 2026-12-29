@@ -16,7 +16,7 @@ import org.json.JSONObject;
 
 /**
  * Pure vanilla specification loaded from data/config/skr_bounties.json.
- * Replaces MagicBountySpec so all 32 SEEKER contracts run natively on BaseHubMission.
+ * Powers all 32 SEEKER contracts natively on BaseHubMission.
  */
 public class SKR_BountySpec {
 
@@ -69,6 +69,8 @@ public class SKR_BountySpec {
     public float jobReputationReward = 0.05f;
     public Map<String, Integer> jobItemReward = new LinkedHashMap<>();
     public boolean jobShowCaptain = true;
+    public boolean jobShowType = true;
+    public boolean jobShowArrow = true;
     public String jobShowFleet = "vanilla";
     public String jobShowDistance = "vanillaDistance";
     public String jobDifficultyDescription = "auto";
@@ -195,6 +197,8 @@ public class SKR_BountySpec {
         }
         s.jobItemReward = readIntMap(o, "job_item_reward");
         s.jobShowCaptain = o.optBoolean("job_show_captain", true);
+        s.jobShowType = o.optBoolean("job_show_type", true);
+        s.jobShowArrow = o.optBoolean("job_show_arrow", true);
         s.jobShowFleet = o.optString("job_show_fleet", "vanilla");
         s.jobShowDistance = o.optString("job_show_distance", "vanillaDistance");
         s.jobDifficultyDescription = o.optString("job_difficultyDescription", "auto");

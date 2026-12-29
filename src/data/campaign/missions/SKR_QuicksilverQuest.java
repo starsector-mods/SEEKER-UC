@@ -58,16 +58,38 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     protected int creditReward = 275000;
     protected boolean salvagedHull = false;
     protected boolean resolved = false;
+    protected Long presetSeed = null;
+
+    public void setBountySeed(long seed) {
+        this.presetSeed = seed;
+    }
+
+    private static class AttachCleanupListenerAction implements TriggerAction {
+        private final SKR_QuicksilverQuest questRef;
+
+        AttachCleanupListenerAction(SKR_QuicksilverQuest questRef) {
+            this.questRef = questRef;
+        }
+
+        @Override
+        public void doAction(TriggerActionContext context) {
+            if (context != null && context.fleet != null && questRef != null) {
+                questRef.cleanupFleet = context.fleet;
+                context.fleet.addEventListener(questRef);
+            }
+        }
+    }
 
     @Override
     protected boolean create(MarketAPI createdAt, boolean barEvent) {
         SKR_BountySpec spec = SKR_BountySpec.get(ID);
         if (spec == null) return false;
 
-        this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, genRandom);
+        long baseSeed = presetSeed != null ? presetSeed : (genRandom != null ? genRandom.nextLong() : Misc.random.nextLong());
+        this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, new java.util.Random(baseSeed));
         if (this.spawnLocation == null) return false;
 
-        SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, genRandom);
+        SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, baseSeed);
         if (sr == null || sr.fleet == null) return false;
 
         this.paradeFleet = sr.fleet;
@@ -163,7 +185,6 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
         }
 
         // Schedule Stage 2 Shadow Patron cleanup encounter via vanilla DelayedFleetEncounter
-        final SKR_QuicksilverQuest questRef = this;
         DelayedFleetEncounter e = new DelayedFleetEncounter(genRandom != null ? genRandom : Misc.random, "SKR_quicksilver_patron");
         e.setDelay(10f, 20f);
         e.setEncounterInHyper();
@@ -178,15 +199,8 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
         e.triggerSetFleetAlwaysPursue();
         e.triggerSetFleetMemoryValue("$SKR_quicksilverPatronFleet", true);
         e.triggerSetFleetGenericHailPermanent("SKR_quicksilver_patronHail");
-        e.triggerCustomAction(new TriggerAction() {
-            @Override
-            public void doAction(TriggerActionContext context) {
-                if (context != null && context.fleet != null) {
-                    questRef.cleanupFleet = context.fleet;
-                    context.fleet.addEventListener(questRef);
-                }
-            }
-        });
+        e.triggerCustomAction(new AttachCleanupListenerAction(this));
+        e.triggerOrderFleetInterceptPlayer();
         e.endCreate();
 
         setCurrentStage(Stage.PATRON_FALLOUT, null, null);
@@ -234,16 +248,18 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
         if (resolved || getCurrentStage() != Stage.PATRON_FALLOUT) return;
         if (cleanupFleet != null) {
             MemoryAPI fm = cleanupFleet.getMemoryWithoutUpdate();
-            fm.unset(MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE);
-            fm.set(MemFlags.MEMORY_KEY_MAKE_HOSTILE, true);
+            Misc.clearFlag(fm, MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE);
+            Misc.setFlagWithReason(fm, MemFlags.MEMORY_KEY_MAKE_HOSTILE, "SKR_defy", true, -1f);
             fm.set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
             fm.unset("$genericHail");
+            if (this.cleanupFleet == null) {
+                this.cleanupFleet = cleanupFleet;
+                cleanupFleet.addEventListener(this);
+            }
         }
-        awardDefiantRewards(text);
         if (text != null) {
             text.addPara("The unmarked broker snaps the channel shut — their strike detachment locks weapons on your fleet!", Misc.getNegativeHighlightColor());
         }
-        finish(Stage.COMPLETED_DEFIANT);
     }
 
     @Override

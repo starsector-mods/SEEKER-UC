@@ -5,7 +5,10 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.campaign.comm.IntelManagerAPI;
+import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import com.fs.starfarer.api.campaign.econ.SubmarketAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Submarkets;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.impl.campaign.plog.PLTextEntry;
@@ -206,13 +209,27 @@ public class SKR_derelictCodexIntel extends BaseIntelPlugin {
             }
         }
 
-        // 2. Check Storage / Colonies
+        // 2. Check Storage across all economy markets (player colonies, NPC markets, abandoned stations)
+        if (Global.getSector().getEconomy() != null) {
+            for (MarketAPI market : Global.getSector().getEconomy().getMarketsCopy()) {
+                if (market == null) continue;
+                SubmarketAPI storage = market.getSubmarket(Submarkets.SUBMARKET_STORAGE);
+                if (storage != null && storage.getCargo() != null && storage.getCargo().getMothballedShips() != null) {
+                    for (FleetMemberAPI member : storage.getCargo().getMothballedShips().getMembersListCopy()) {
+                        if (matchesHull(member, baseHullId)) {
+                            return "[IN RESERVE STORAGE — " + market.getName() + "]";
+                        }
+                    }
+                }
+            }
+        }
+        // Also check star-system abandoned station entities not tracked in economy markets
         for (StarSystemAPI system : Global.getSector().getStarSystems()) {
             for (SectorEntityToken entity : system.getAllEntities()) {
-                if (entity.getMarket() != null && entity.getMarket().isPlayerOwned()) {
-                    // Check if player has it in storage
-                    if (entity.getMarket().getSubmarket("storage") != null) {
-                        for (FleetMemberAPI member : entity.getMarket().getSubmarket("storage").getCargo().getMothballedShips().getMembersListCopy()) {
+                if (entity.getMarket() != null) {
+                    SubmarketAPI storage = entity.getMarket().getSubmarket(Submarkets.SUBMARKET_STORAGE);
+                    if (storage != null && storage.getCargo() != null && storage.getCargo().getMothballedShips() != null) {
+                        for (FleetMemberAPI member : storage.getCargo().getMothballedShips().getMembersListCopy()) {
                             if (matchesHull(member, baseHullId)) {
                                 return "[IN RESERVE STORAGE — " + entity.getMarket().getName() + "]";
                             }

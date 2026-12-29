@@ -96,7 +96,11 @@ public class SKR_safeguardLoot implements FleetEventListener{
                 
             //set memkey that the wreck must never spawn
             Global.getSector().getMemory().set(SAFE_DROP_ALREADY,true);            
-            Global.getSector().getMemory().set("$SKR_safeguard_boss",false);            
+            Global.getSector().getMemory().set("$SKR_safeguard_boss",false);
+            if (!Global.getSector().getMemoryWithoutUpdate().is("$SKR_safeguard_failed", true)
+                    && !Global.getSector().getMemoryWithoutUpdate().is("$SKR_safeguard_expired", true)) {
+                Global.getSector().getMemory().set("$SKR_safeguard_succeeded", true);
+            }
 //            Global.getSector().getMemory().set("$SKR_safeguard",true);
 
             // Unlock Plague Dossier Intel

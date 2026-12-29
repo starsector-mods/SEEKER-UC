@@ -52,8 +52,34 @@ public class SKR_plagueRumorBarEvent extends BaseBarEvent {
 
     private PlagueLead selectedLead = null;
 
+    private boolean isSelectedLeadValid() {
+        if (selectedLead == null) return false;
+        MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
+        if (selectedLead.givenKey != null && sectorMem.is(selectedLead.givenKey, true)) {
+            return false;
+        }
+        if (Global.getSector().getIntelManager().hasIntelOfClass(SKR_plagueDossierIntel.class)
+                && selectedLead.type.getDossierKey() != null
+                && SKR_plagueDossierIntel.get().isUnlocked(selectedLead.type.getDossierKey())) {
+            return false;
+        }
+        String bossKey = null;
+        if (selectedLead.type == RumorType.SAFEGUARD) bossKey = "$SKR_safeguard_boss";
+        else if (selectedLead.type == RumorType.RAMPAGE) bossKey = "$SKR_rampage_boss";
+        else if (selectedLead.type == RumorType.WHITE_DWARF) bossKey = "$SKR_whitedwarf_boss";
+        else if (selectedLead.type == RumorType.CATACLYSM) bossKey = "$SKR_cataclysm_boss";
+        if (bossKey != null && !sectorMem.is(bossKey, true)) {
+            return false;
+        }
+        CampaignFleetAPI fleet = selectedLead.targetFleet;
+        return fleet != null && fleet.isAlive() && fleet.getContainingLocation() != null && fleet.getStarSystem() != null;
+    }
+
     private void pickLead() {
-        if (selectedLead != null) return;
+        if (selectedLead != null) {
+            if (isSelectedLeadValid()) return;
+            selectedLead = null;
+        }
 
         List<PlagueLead> pool = new ArrayList<>();
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();

@@ -89,7 +89,9 @@ public class SKR_explorationRumorIntel extends BaseIntelPlugin {
         }
 
         if (rumorType.isPlagueBoss()) {
-            if (rumorType.getDossierKey() != null && SKR_plagueDossierIntel.get().isUnlocked(rumorType.getDossierKey())) {
+            if (rumorType.getDossierKey() != null
+                    && Global.getSector().getIntelManager().hasIntelOfClass(SKR_plagueDossierIntel.class)
+                    && SKR_plagueDossierIntel.get().isUnlocked(rumorType.getDossierKey())) {
                 markCompleted();
                 return;
             }
@@ -97,7 +99,8 @@ public class SKR_explorationRumorIntel extends BaseIntelPlugin {
         }
 
         // Also check if Codex unlocked this ship or player recovered/owns it
-        if (SKR_derelictCodexIntel.get().isUnlocked(rumorType.name())) {
+        if (Global.getSector().getIntelManager().hasIntelOfClass(SKR_derelictCodexIntel.class)
+                && SKR_derelictCodexIntel.get().isUnlocked(rumorType.name())) {
             markCompleted();
             return;
         }

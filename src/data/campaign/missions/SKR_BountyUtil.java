@@ -53,6 +53,9 @@ public final class SKR_BountyUtil {
     private static final Logger LOG = Global.getLogger(SKR_BountyUtil.class);
     public static final String BENEFACTOR_CLUES_KEY = "$SKR_benefactor_clues";
     private static final Pattern HIGHLIGHT_PATTERN = Pattern.compile("==(.*?)==");
+    public static final long CAPTAIN_SEED_XOR = 0x9E3779B97F4A7C15L;
+    public static final long FLAGSHIP_SEED_XOR = 0x517CC1B727220A95L;
+    public static final long FLEET_SEED_XOR = 0xBF58476D1CE4E5B9L;
 
     private SKR_BountyUtil() {
     }
@@ -126,7 +129,7 @@ public final class SKR_BountyUtil {
                 if (mfId.equals(bad)) return false;
                 if (spec.triggerMarketFactionEnemyWith) {
                     FactionAPI bf = Global.getSector().getFaction(bad);
-                    if (bf != null && mf.isAtWorst(bf, RepLevel.HOSTILE)) return false;
+                    if (bf != null && !mf.isAtBest(bf, RepLevel.HOSTILE)) return false;
                 }
             }
         }
@@ -320,8 +323,23 @@ public final class SKR_BountyUtil {
 
         Collections.shuffle(pool, random);
         for (StarSystemAPI sys : pool) {
-            SectorEntityToken ent = pickEntityInSystem(sys, spec.locationEntities, random);
+            SectorEntityToken ent = pickEntityInSystem(sys, spec.locationEntities, spec.locationDefaultToAnyEntity, random);
             if (ent != null) return ent;
+        }
+        // If strict entity matching found nothing in preferred pool, search remaining non-hidden systems for the requested entity type
+        if (!spec.locationDefaultToAnyEntity && spec.locationEntities != null && !spec.locationEntities.isEmpty()) {
+            List<StarSystemAPI> allCandidates = new ArrayList<>();
+            for (StarSystemAPI sys : Global.getSector().getStarSystems()) {
+                if (sys == null || sys.getStar() == null) continue;
+                if (sys.hasTag(Tags.THEME_HIDDEN) || sys.hasTag(Tags.SYSTEM_ABYSSAL) || sys.hasTag(Tags.THEME_SPECIAL)) continue;
+                if (hasBlacklistedTheme(sys, spec.locationThemesBlacklist)) continue;
+                allCandidates.add(sys);
+            }
+            Collections.shuffle(allCandidates, random);
+            for (StarSystemAPI sys : allCandidates) {
+                SectorEntityToken ent = pickEntityInSystem(sys, spec.locationEntities, false, random);
+                if (ent != null) return ent;
+            }
         }
         StarSystemAPI fallback = pool.get(0);
         return fallback.getStar() != null ? fallback.getStar() : fallback.getCenter();
@@ -335,7 +353,7 @@ public final class SKR_BountyUtil {
         return false;
     }
 
-    private static SectorEntityToken pickEntityInSystem(StarSystemAPI sys, List<String> desiredTypes, Random random) {
+    private static SectorEntityToken pickEntityInSystem(StarSystemAPI sys, List<String> desiredTypes, boolean defaultToAnyEntity, Random random) {
         if (desiredTypes != null && !desiredTypes.isEmpty()) {
             List<SectorEntityToken> matches = new ArrayList<>();
             for (String type : desiredTypes) {
@@ -368,6 +386,9 @@ public final class SKR_BountyUtil {
             if (!matches.isEmpty()) {
                 return matches.get(random.nextInt(matches.size()));
             }
+            if (!defaultToAnyEntity) {
+                return null;
+            }
         }
         List<PlanetAPI> nonStars = new ArrayList<>();
         for (PlanetAPI p : sys.getPlanets()) {
@@ -393,7 +414,10 @@ public final class SKR_BountyUtil {
         }
 
         int level = Math.max(1, spec.targetLevel);
-        PersonAPI captain = OfficerManagerEvent.createOfficer(faction, level, pref, random);
+        int eliteOverride = spec.targetEliteSkills > 0 ? spec.targetEliteSkills : -1;
+        PersonAPI captain = OfficerManagerEvent.createOfficer(
+                faction, level, pref, false, null, false, true, eliteOverride, random
+        );
 
         if (spec.targetFirstName != null || spec.targetLastName != null) {
             String fn = spec.targetFirstName != null ? spec.targetFirstName : captain.getName().getFirst();
@@ -424,8 +448,21 @@ public final class SKR_BountyUtil {
         return captain;
     }
 
-    public static SpawnResult spawnBountyFleet(SKR_BountySpec spec, SectorEntityToken spawnLoc, Random random) {
+    public static String pickFlagshipVariant(SKR_BountySpec spec, Random random) {
+        if (spec == null || spec.fleetFlagshipVariants.isEmpty()) return null;
         if (random == null) random = Misc.random;
+        return spec.fleetFlagshipVariants.get(random.nextInt(spec.fleetFlagshipVariants.size()));
+    }
+
+    public static SpawnResult spawnBountyFleet(SKR_BountySpec spec, SectorEntityToken spawnLoc, Random random) {
+        Random r = random != null ? random : Misc.random;
+        return spawnBountyFleet(spec, spawnLoc, r.nextLong());
+    }
+
+    public static SpawnResult spawnBountyFleet(SKR_BountySpec spec, SectorEntityToken spawnLoc, long baseSeed) {
+        Random random = new Random(baseSeed ^ FLEET_SEED_XOR);
+        Random captainRandom = new Random(baseSeed ^ CAPTAIN_SEED_XOR);
+        Random flagshipRandom = new Random(baseSeed ^ FLAGSHIP_SEED_XOR);
         if (spawnLoc == null || spawnLoc.getContainingLocation() == null) return null;
 
         String factionId = spec.fleetFaction != null ? spec.fleetFaction : Factions.PIRATES;
@@ -444,7 +481,7 @@ public final class SKR_BountyUtil {
         List<FleetMemberAPI> presetMembers = new ArrayList<>();
         FleetMemberAPI flagship = null;
         if (!spec.fleetFlagshipVariants.isEmpty()) {
-            String fv = spec.fleetFlagshipVariants.get(random.nextInt(spec.fleetFlagshipVariants.size()));
+            String fv = pickFlagshipVariant(spec, flagshipRandom);
             try {
                 flagship = Global.getFactory().createFleetMember(FleetMemberType.SHIP, fv);
                 if (spec.fleetFlagshipName != null) {
@@ -516,7 +553,7 @@ public final class SKR_BountyUtil {
         }
         fleet.getFleetData().sort();
 
-        PersonAPI captain = createCaptain(spec, fleetFaction, random);
+        PersonAPI captain = createCaptain(spec, fleetFaction, captainRandom);
         fleet.setCommander(captain);
         if (fleet.getFlagship() != null) {
             fleet.getFlagship().setCaptain(captain);
@@ -660,12 +697,30 @@ public final class SKR_BountyUtil {
                 String id = e.getKey();
                 int qty = e.getValue();
                 if (qty <= 0) continue;
-                if (Global.getSettings().getWeaponSpec(id) != null) {
-                    cargo.addWeapons(id, qty);
-                } else if (Global.getSettings().getFighterWingSpec(id) != null) {
-                    cargo.addFighters(id, qty);
-                } else if (Global.getSettings().getCommoditySpec(id) != null) {
-                    cargo.addCommodity(id, qty);
+                boolean added = false;
+                try {
+                    if (Global.getSettings().getWeaponSpec(id) != null) {
+                        cargo.addWeapons(id, qty);
+                        added = true;
+                    }
+                } catch (Exception ignored) {
+                }
+                if (!added) {
+                    try {
+                        if (Global.getSettings().getFighterWingSpec(id) != null) {
+                            cargo.addFighters(id, qty);
+                            added = true;
+                        }
+                    } catch (Exception ignored) {
+                    }
+                }
+                if (!added) {
+                    try {
+                        if (Global.getSettings().getCommoditySpec(id) != null) {
+                            cargo.addCommodity(id, qty);
+                        }
+                    } catch (Exception ignored) {
+                    }
                 }
             }
         }
@@ -752,6 +807,12 @@ public final class SKR_BountyUtil {
         String sysName = (spawnLoc != null && spawnLoc.getStarSystem() != null)
                 ? spawnLoc.getStarSystem().getBaseName()
                 : (fleet != null && fleet.getStarSystem() != null ? fleet.getStarSystem().getBaseName() : "an uncharted");
+        StarSystemAPI constSys = (spawnLoc != null && spawnLoc.getStarSystem() != null)
+                ? spawnLoc.getStarSystem()
+                : (fleet != null ? fleet.getStarSystem() : null);
+        String constName = (constSys != null && constSys.getConstellation() != null)
+                ? constSys.getConstellation().getName()
+                : sysName;
         String factionName = fleet != null && fleet.getFaction() != null
                 ? fleet.getFaction().getDisplayName()
                 : (givingFaction != null ? givingFaction.getDisplayName() : "Unknown");
@@ -776,6 +837,7 @@ public final class SKR_BountyUtil {
         s = s.replace("$shipName", shipName);
         s = s.replace("$location", locName);
         s = s.replace("$system", sysName);
+        s = s.replace("$constellation", constName);
         s = s.replace("$faction", factionName);
         s = s.replace("$reward", Misc.getDGSCredits(rewardCredits));
         s = s.replace("%%", "%");

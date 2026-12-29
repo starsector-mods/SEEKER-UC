@@ -3,6 +3,7 @@ package data.scripts;
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.PluginPick;
+import com.fs.starfarer.api.campaign.CampaignEventListener;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.CampaignPlugin;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
@@ -112,7 +113,16 @@ public class SKR_modPlugin extends BaseModPlugin {
         if (!bar.hasEventCreator(SKR_BountyBoardBarEventCreator.class)) {
             bar.addEventCreator(new SKR_BountyBoardBarEventCreator());
         }
-        Global.getSector().addTransientListener(new SKR_campaignLogListener());
+        boolean hasLogListener = false;
+        for (CampaignEventListener listener : Global.getSector().getAllListeners()) {
+            if (listener instanceof SKR_campaignLogListener) {
+                hasLogListener = true;
+                break;
+            }
+        }
+        if (!hasLogListener) {
+            Global.getSector().addTransientListener(new SKR_campaignLogListener());
+        }
         SKR_campaignLogListener.checkFleetChronicle();
         //SAVE PATCHING CODE
         

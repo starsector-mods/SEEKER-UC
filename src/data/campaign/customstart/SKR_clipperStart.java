@@ -97,7 +97,7 @@ public class SKR_clipperStart extends CustomStart {
                     }
                 }
 
-                //Prevent the MagicBounty from spawning
+                //Prevent the bounty from spawning
                 Global.getSector().getMemoryWithoutUpdate().set("$SKR_clipper", true);
             }
         }

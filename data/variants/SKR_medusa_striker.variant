@@ -6,7 +6,9 @@
     "hullMods": [
         "magazines"
     ],
-    "permaMods": [],
+    "permaMods": [
+        "hardenedshieldemitter"
+    ],
     "sMods": [
         "hardenedshieldemitter"
     ],

@@ -111,7 +111,7 @@ SKR_gawon_churchHail_defy,DialogOptionSelected,"$option == SKR_gawon_defy","SKR_
 SKR_quicksilver_patronHail_open,SKR_quicksilver_patronHail,,"$entity.ignorePlayerCommRequests = true
 FireAll SKR_quicksilver_patronOpts","An unmarked mercenary commander leans back in a dimly lit bridge chair, transponder spoofed clean. ""You ruined an expensive investment back at that little governor's parade, Captain. My employer paid good credits to see what that Quicksilver could do — and they don't like loose ends.""",,
 SKR_quicksilver_patronLeverageOpt,SKR_quicksilver_patronOpts,"SKR_questAction quicksilver hasLeverage","SetOptionColor SKR_quicksilver_extort highlight",,"1:SKR_quicksilver_extort:Name the Tri-Tachyon shadow syndicate from your Dawn/Demeter logs and demand hush money",
-SKR_quicksilver_patronStdOpt,SKR_quicksilver_patronOpts,,"SetOptionColor SKR_quicksilver_defy negative",,"2:SKR_quicksilver_standDown:Negotiate a cold stand-down and walk away
+SKR_quicksilver_patronStdOpt,SKR_quicksilver_patronOpts,,"SetOptionColor SKR_quicksilver_defy bad",,"2:SKR_quicksilver_standDown:Negotiate a cold stand-down and walk away
 3:SKR_quicksilver_defy:Tell their employer to collect in person — weapons free",
 SKR_quicksilver_patronExtortRun,DialogOptionSelected,"$option == SKR_quicksilver_extort","SKR_questAction quicksilver extort","The mercenary's smug composure cracks instantly as you transmit the matching ledger hashes. A tense minute of encrypted back-channel traffic follows before a heavy cargo pod ejects from their flagship alongside a massive credit transfer.
 

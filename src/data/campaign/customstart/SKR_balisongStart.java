@@ -189,7 +189,7 @@ public class SKR_balisongStart extends CustomStart {
                 Global.getSector().getFaction(Factions.PLAYER).setRelationship(Factions.REMNANTS, RepLevel.SUSPICIOUS);
                 Global.getSector().getFaction(Factions.PLAYER).setRelationship(Factions.DERELICT, RepLevel.NEUTRAL);
 
-                //Prevent the MagicBounty from spawning
+                //Prevent the bounty from spawning
                 Global.getSector().getMemoryWithoutUpdate().set("$SKR_balisong", true);
             }
         }

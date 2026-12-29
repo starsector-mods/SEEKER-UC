@@ -35,7 +35,7 @@
         "trigger_min_fleet_size": 200,
         "trigger_min_days_elapsed": 720,
         "job_name": "Face the Remnant abomination",
-        "job_description": "This is a mission posted in a newsletter from a non-profit organization centered around public concern about the Remnant threat. While technically not very influential, they have a thin but dedicated support base on all colonies in the sector. Furthermore, they have unofficial Luddic Church backing, probably as a way to keep the danger of AIs alive in everyone's mind.\n\"==THE REMNANT MENACE GROWS==\nThe scheming AIs have started the next step in their bit to eliminate humanity from the sector. Exclusive witness reports acquired by our organization have revealed that a new AI machine of war has been built. One ==more frightening than the dreaded Radiant==.\"\n[...]\n\"Only grit and cunning allowed these brave men and women to escape the deadly claws of this trap. You will find the frightening accounts of their encounter on page 6!\"\n[...]\n\"It is time that we, as an organization, take a stand against the scourge of AIs. We cannot let exploration fleets and other salvagers face this threat alone. Now is the moment for a decisive campaign aimed at the heart of the enemy. We have asked for your generous donations time and time again, and you have answered our calls. We are now ready to announce to the world that there is a massive ==$reward cedits reward== for the heroes able to defeat this monstrosity.\"\nThe newsletter keeps on for several paragraphs about the glorious future of those shining heroes, as well as several legal disclaimers and no-responsibility clauses.",
+        "job_description": "This is a mission posted in a newsletter from a non-profit organization centered around public concern about the Remnant threat. While technically not very influential, they have a thin but dedicated support base on all colonies in the sector. Furthermore, they have unofficial Luddic Church backing, probably as a way to keep the danger of AIs alive in everyone's mind.\n\"==THE REMNANT MENACE GROWS==\nThe scheming AIs have started the next step in their bit to eliminate humanity from the sector. Exclusive witness reports acquired by our organization have revealed that a new AI machine of war has been built. One ==more frightening than the dreaded Radiant==.\"\n[...]\n\"Only grit and cunning allowed these brave men and women to escape the deadly claws of this trap. You will find the frightening accounts of their encounter on page 6!\"\n[...]\n\"It is time that we, as an organization, take a stand against the scourge of AIs. We cannot let exploration fleets and other salvagers face this threat alone. Now is the moment for a decisive campaign aimed at the heart of the enemy. We have asked for your generous donations time and time again, and you have answered our calls. We are now ready to announce to the world that there is a massive ==$reward credits reward== for the heroes able to defeat this monstrosity.\"\nThe newsletter keeps on for several paragraphs about the glorious future of those shining heroes, as well as several legal disclaimers and no-responsibility clauses.",
         "job_intel_success": "You receive an immediate reply to your victory report. Visibly keen to capitalize on this event, the organization heads want to schedule several interviews at a ridiculous pace and to secure exclusive rights to the story. Along come several lawyers' letters with contracts and royalties agreements. It takes you but a glance at those terms to determine they can at best be described as insulting. What is conspicuously missing though, is your agreed-upon monetary reward.\n\nFortunately, this is nothing that thinly veiled threats, both legal and otherwise, cannot solve. The missing credits promptly materialize in your account.",
         "job_intel_failure": "Your client will definitely not like this, but you are pretty proud of your catch. Actually you can't believe you were able to pull that salvage up; Ludd or someone else must be looking after you to make it at all possible. Now hopefully nothing bad will ever come from using such a cursed ship in your fleet.",
         "job_intel_expired": "Your intelligence officer sends you a memo about this bounty. It seems that the organization that posted the offer is in a bit of turmoil after the account for the reward money was found empty. It is unclear if this is the doing of a disgruntled former member, a hacking, or plain misappropriation, but one thing is certain: nobody is getting paid for the destruction of that \"AI abomination\". It is probably still present in the $system system though.",
@@ -63,7 +63,10 @@
             "$SKR_safeguard_boss": true
         },
         "trigger_memKeys_none": {
-            "$SKR_safeguard_alt": false
+            "$SKR_safeguard_alt": false,
+            "$SKR_safeguard_alt_succeeded": true,
+            "$SKR_safeguard_alt_failed": true,
+            "$SKR_safeguard_alt_expired": true
         },
         "job_name": "Settling a bet",
         "job_description": "This is an odd job: ostensibly not a serious offer, yet its content is puzzling.\nYou watch the amateur recording of the ramblings from a distressed, and visibly quite inebriated, sailor about a ==tragic encounter in the outer reaches== of the sector. While barely coherent, they had garnered a small gathering of various bar-goers riveted by their story.\nYou cannot make out everything clearly but they are describing a ==gigantic Derelict drone== unlike any other that the salvager team accidentally \"woke up\". It would then start ==reactivating other regular drones to form an armada==. There are also allusions to a ==red eye==, of disappearing boarding parties, and of \"random machinery turning on against their users\" within the fleet. The story ends with only a few survivors fleeing the system after ==the drone opened fire on the fleet with its gigantic cannon==.\nFollowing the recording are excerpts of the reactions and speculations from virtual forum users. Some praised the acting of such an obviously made-up scenario, others mentioned the existence of conspicuously similar rumors and urban legends. You skim over long arguments about the plausibility of a surviving derelict drone still operational enough to reactivate others.\nThe last part of the post covers two of the most virulent forum-goers ==setting up a $reward bet== about whether there is some grain of truth to the sailor's story.",
@@ -77,7 +80,7 @@
         "job_show_captain": false,
         "job_show_fleet": "text",
         "job_show_distance": "vague",
-        "job_difficultyDescription": "While the regular Derelict drones should not pose a serious threat to your fleet, that one big entity might. Your tactical team can only recommend caution and preemptive scouting before trying anything against the target. If it exist, of course.",
+        "job_difficultyDescription": "While the regular Derelict drones should not pose a serious threat to your fleet, that one big entity might. Your tactical team can only recommend caution and preemptive scouting before trying anything against the target. If it exists, of course.",
         "existing_target_memkey": "$SKR_safeguard_boss"
     },
     "SKR_safeguard_alt": {
@@ -92,7 +95,10 @@
             "$SKR_safeguard_boss": true
         },
         "trigger_memKeys_none": {
-            "$SKR_safeguard": false
+            "$SKR_safeguard": false,
+            "$SKR_safeguard_succeeded": true,
+            "$SKR_safeguard_failed": true,
+            "$SKR_safeguard_expired": true
         },
         "job_name": "Opening new Journalist positions",
         "job_description": "The News Group Newscasts Corp. is looking for new contributors for its premiere publication: ==The Star==.\n\n To bolster our ever growing team of highly professional journalists while maintaining the highest standard of practice, the recruitment process with start by a bounty. If you have the requisite curiosity to become an effective investigator, you must already have heard of the stories about the ==$system system==. However our keen readership will not stand for mere rumor peddling, our articles must have substance and bring forth evidences to back those.\n\nFor this reason The Star is offering a $reward credits bounty for tangible proof of an ==\"abnormal derelict drone\"== in that system. Then ten applicants will be selected for further evaluation and potentially a permanent seat in The Star's writing team.\n\n(Participating in that bounty does not make you eligible for The Sun's insurance coverage. No liability shall be retained against the publication or its parent corporation for any harm, financial, psychological, physical or otherwise, that may result in engaging in the recruitment process.)",
@@ -121,7 +127,10 @@
             "$SKR_rampage_boss": true
         },
         "trigger_memKeys_none": {
-            "$SKR_rampage_alt": false
+            "$SKR_rampage_alt": false,
+            "$SKR_rampage_alt_succeeded": true,
+            "$SKR_rampage_alt_failed": true,
+            "$SKR_rampage_alt_expired": true
         },
         "job_name": "Venturing into the forbidden zone",
         "job_description": "A strange offer catches your attention. There is no clearly defined goal or target but a series of speculations derived from a patchwork of articles and official military reports.\n==[DECENAL THREAT REPORT CLAIMS SPACE HAS NEVER BEEN SAFER]==\nThe article claims that only piracy poses a significant menace, but denotes a few hotspots of AI activity to avoid.\n==[INSURANCE PRICES ON THE RISE FOR PROSPECTORS]==\nThis highlights a string of dramatic losses from a couple of large scavenger organizations. Those deaths were pinned on a possible Remnant stronghold.\n==[ARE THE REMNANTS OF THE SECOND AI WAR TO BLAME?]==\nA very public colonization attempt had failed, with no survivor and only wreckages to tell a puzzling story.\n[WHERE ARE THE MISSING SHIPS?]\nAn investigative journalist had noted some discrepancies between the official Tri-Tachyon fleet numbers, their recorded losses, and their public military budget. The revelation of a possible hidden force caused quite a stir then, but the whole affair died down after \"secret\" talks between the major powers.\n==[FAMILIES ASK FOR REPARATION]==\nThe Persean League had shuffled around a lot of personnel and made liberal use of \"operational security\" to hide multiple ship losses that occurred sometime between 168 and 170. Facing rising anger among their citizens, they had to admit having suffered a major defeat at the hand of an unspecified opponent. If it was Remnant or Derelict drones why just not say it? What if it was not either of those?\n==[HEGEMONY ROUTINE INSPECTIONS ARE GETTING OUT OF HAND]==\nThat's it, that's the smoking gun: this report lists all the overzealous inspections from Hegemony patrols during the cycles 173 to 178. They were seven times as likely to stop prospector fleets headed for that one quadrant of the sector than anywhere else. They were trying to keep something hidden from the public!\nThe post goes on, and on, and on, tying seemingly unrelated events into one big conspiracy. The author narrowed the location of this supposed forbidden zone, or rather \"current location\" as they explain it changed place from time to time, somehow. This is all pretty close to wild speculations but the author did put some money where their mouth was. They must be certain there is something to find out there.",
@@ -159,7 +168,10 @@
             "$SKR_rampage_boss": true
         },
         "trigger_memKeys_none": {
-            "$SKR_rampage": false
+            "$SKR_rampage": false,
+            "$SKR_rampage_succeeded": true,
+            "$SKR_rampage_failed": true,
+            "$SKR_rampage_expired": true
         },
         "job_name": "Eliminate an unknown threat",
         "job_description": "A high-credentials job offer catches your attention on a restricted section of the board:\n\nA merc company is looking to hire an independent actor to tie loose ends they cannot themselves by fear of ruining their reputation. From the cliff notes you gather that a prisoner convoy they were escorting was attacked on their way to a remote scavenger labor camp. If it was revealed that an independent government is using slave labor to get an economic edge over their neighbors, or that the merc force lost an entire convoy, it would be an embarrassment for both parties.\n\nYou are to ==find and destroy the aggressor== to prevent them from attacking another transport but also to ensure none of the highly dangerous criminals were liberated. Tactical data is non-existent besides the probable location of the attack: the ==$system system==.",
@@ -198,7 +210,10 @@
             "$SKR_whitedwarf_boss": true
         },
         "trigger_memKeys_none": {
-            "$SKR_whitedwarf_alt": false
+            "$SKR_whitedwarf_alt": false,
+            "$SKR_whitedwarf_alt_succeeded": true,
+            "$SKR_whitedwarf_alt_failed": true,
+            "$SKR_whitedwarf_alt_expired": true
         },
         "job_name": "Inspect an old battlefield",
         "job_description": "You find an odd offer among the usual stream of scams, laughably underpaid jobs, and other disguised pyramid schemes. This is less an ad and more of an archive about old events in a remote location.\nMost of the documents are part of a leaked dossier from a ==Luddic Church military internal investigation==. They relate to a disastrous clearing operation that saw two large fleets destroyed in a ==Remnant stronghold==. However, redacted parts suggest there might be something more at play.\nObviously the leak gave rise to all kinds of conspiracy theories and wild speculations. From incompetence to back-stabbing, to a false-flag operation, to mythical space monsters; every hypothesis got its time in the spotlight. In the end,  there is only so much tangible information to gather from the leaked documents.\nSomeone ostensibly compiled this dossier thinking it might be titillating enough for a commander to take their fleet and find out what is lurking there. If the losses reported are accurate, there is at minimum a significant amount of salvage to reclaim.",
@@ -236,7 +251,10 @@
             "$SKR_whitedwarf_boss": true
         },
         "trigger_memKeys_none": {
-            "$SKR_whitedwarf": false
+            "$SKR_whitedwarf": false,
+            "$SKR_whitedwarf_succeeded": true,
+            "$SKR_whitedwarf_failed": true,
+            "$SKR_whitedwarf_expired": true
         },
         "job_name": "Scan a Core from a strange Remnant",
         "job_description": "A rather laconic note from a Tri-Tachyon related lab offers a bounty for the direct ==scan of an AI core== extracted from a specific Remnant ship. There are few details but it seems that while digging into pre-war telemetry from their AI fleets, someone discovered evidences of indepedent behavior from one of their larger units.\n\nGiven the lack of legal jargon and simple contract terms, you get the impression this is not exactly a sanctioned contract but rather an employee going on a limb to catch something big before everyone else. The ==$reward credits== reward is quite meager given the risks involved, and the promised share of the ==hypothetical returns== is not exactly comforting either.",
@@ -270,7 +288,7 @@
             "$SKR_cataclysm_boss": true
         },
         "job_name": "THE END IS NIGH",
-        "job_description": "==THE END IS NIGH\nONLY THE ACOLYTES OF THE MACHINE WILL BE SPARED==\n==FIND SALVATION IN SERVITUDE==\n==APATHY WILL BE YOUR DAMNATION==\n==RESISTANCE IS FUTILE==\n==JOIN THE FOLLOWERS==\n==WITNESS CATACLYSM, OPEN YOUR MIND TO ITS IMPLACABLE WILL==\n\nAll job boards have been constantly saturated with these messages. You have heard of this apocalyptic cult before: it started spreading a few cycles ago, but in the past few months their recruiting attempts became a lot more aggressive. They claim to be the servants of some sort of living god. The post gives vague hyperspace coordinates, and you ponder the prospect of investigating what the fuss is all about yourself.\nMaybe this is an elaborate pirate plot to capture and loot ships filled with credulous, thrill-seeking, and desperate people? Or maybe there is indeed a Machine-God to meet. Given some of your past encounters, you have learned to not expect anything.",
+        "job_description": "==THE END IS NIGH==\n==ONLY THE ACOLYTES OF THE MACHINE WILL BE SPARED==\n==FIND SALVATION IN SERVITUDE==\n==APATHY WILL BE YOUR DAMNATION==\n==RESISTANCE IS FUTILE==\n==JOIN THE FOLLOWERS==\n==WITNESS CATACLYSM, OPEN YOUR MIND TO ITS IMPLACABLE WILL==\n\nAll job boards have been constantly saturated with these messages. You have heard of this apocalyptic cult before: it started spreading a few cycles ago, but in the past few months their recruiting attempts became a lot more aggressive. They claim to be the servants of some sort of living god. The post gives vague hyperspace coordinates, and you ponder the prospect of investigating what the fuss is all about yourself.\nMaybe this is an elaborate pirate plot to capture and loot ships filled with credulous, thrill-seeking, and desperate people? Or maybe there is indeed a Machine-God to meet. Given some of your past encounters, you have learned to not expect anything.",
         "job_intel_success": "This is it. You have slain a God and the source of the mysterious nano-plague. Or was it? This... thing, was not from the Sector, and there is no way to know for sure where Cataclysm came from. Or how it got here. A shiver crawls down your spine at the idea of an even bigger threat making its way to your corner of the galaxy. It vanishes just as fast, erased by your iron will that there is no enemy you cannot defeat with enough dedication and perseverance.\n\nYou can now turn your gaze back to the core worlds and decide what you will do now that you have acquired this very valuable pile of potent but infested weapons.",
         "job_intel_failure": "Not only did you kill a god, but you made it your pet. The galaxy is your playground: there is not a threat out there that you cannot erase with a snap of your fingers. From now on, watching entire worlds burn is all the thrill you can aspire for, until the end of your natural life.",
         "job_intel_expired": "Either more janitors have been hired, or the network experts have finally managed to decisively block the cult from posting their annoying ads. Nonetheless, you have still the option to go to the $system system and see what the commotion was about.",
@@ -421,7 +439,7 @@
         "job_name": "Help finding a lost prospector",
         "job_description": "This posting is a video of a visibly distressed young person:\n\"I know this is a long shot, but I'm at the end of my rope and compelled to ask: My father departed for the fringes with his small fleet of scavengers more than a year ago, and never returned. He should have been back for months! I fear he might have found something dangerous. Maybe he stumbled on some pirates, or even worse: those old AI ships from the war.\nI don't know what's out there, and I can't offer anything of much value, but if a kind soul is willing to help me find him I can point them toward the system my father was headed to. At the very least he said it held untapped riches.\"",
         "job_comm_reply": "As your fleet approach the fleet of scavengers you receive a clear transmission:\n\"I don't know what exactly you are looking for here but this is OUR salvage!\"\nFor a second the captain seems distracted by someone outside the camera field, they collect themselves.\n\"Right, if you are coming for the crew, they are all dead. Their recovery shuttle broke down on the surface, and they couldn't repair the ship they found to escape. Now get lost, we already spent way too much time and resources on this salvage.\"\nThey abruptly cut the communication.",
-        "job_intel_success": "A scan of the area after the battle quickly reveal a landed prospector fleet on the surface of the planet, with traces of a battle. Lined up corpses in mechanic outfits near the place where the recovered ship was found paint a grim picture of the sequence of events that occured here. Among them you find the body of the lost father. You task your Comm officer to write a condoleance letter to their grieving child.",
+        "job_intel_success": "A scan of the area after the battle quickly reveal a landed prospector fleet on the surface of the planet, with traces of a battle. Lined up corpses in mechanic outfits near the place where the recovered ship was found paint a grim picture of the sequence of events that occurred here. Among them you find the body of the lost father. You task your Comm officer to write a condoleance letter to their grieving child.",
         "job_intel_expired": "You catch your comm officer writing an appology letter to the grieving child of the lost prospector. Maybe to bring them closure, maybe to absolve themselve of any responsibility, you are not certain.",
         "job_deadline": 180,
         "job_credit_reward": 15000,
@@ -838,8 +856,8 @@
         "target_last_name": "Tazerface",
         "target_portrait": "graphics/portraits/portrait_pirate01.png",
         "target_gender": "FEMALE",
-        "target_rank": "Captain",
-        "target_post": "Warlord",
+        "target_rank": "spaceCaptain",
+        "target_post": "warlord",
         "target_personality": "aggressive",
         "target_isAI": false,
         "target_level": 6,
@@ -1447,7 +1465,7 @@
         "trigger_min_fleet_size": 80,
         "job_name": "Cheerleading our staff",
         "job_description": "\"For a few years captain $name, then patrol officer, kindly accepted our generous donations in exchange for what $heSheThey made sure our transports did not receive... Overzealous cargo inspections. It seems that Officer $lastName was recently promoted and is no longer willing to help a legitimate transport business to operate efficiently in the ==$system system==.\nWhile a single defection is not a critical threat to the integrity of our delivery commitments, our organization would like to send a message to every other collaborator we currently finance in this system. Kill $name publicly, pour encourager les autres.\"",
-        "job_comm_reply": "Commodore $lastName promptly figure out the purpose of your approach. ^^$heSheThey erupts in anger:\n\"Do you really think you can get away with this? You've made a terrible mistake, the Diktat will send armadas after you for this, and obliterate your miserable fleet!\"\nTo which you reply that the Lion might actually reward you for taking out an officer bought and paid for by pirates. You disconnect the comm before $name can respond.",
+        "job_comm_reply": "Commodore $lastName promptly figure out the purpose of your approach. ^$heSheThey erupts in anger:\n\"Do you really think you can get away with this? You've made a terrible mistake, the Diktat will send armadas after you for this, and obliterate your miserable fleet!\"\nTo which you reply that the Lion might actually reward you for taking out an officer bought and paid for by pirates. You disconnect the comm before $name can respond.",
         "job_intel_success": "The wreck of $name's flagship was still erupting air when a nearby pirate skiff that you had yet detected activated their short-range com lasers and transmitted the funds without a word. You were a bit surprised that a mere band of pirates would keep such a close eye on this operation, but since you had never been paid this quickly you were not about to complain.",
         "job_forFaction": "pirates",
         "job_deadline": 90,

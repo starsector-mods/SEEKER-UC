@@ -56,16 +56,38 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     protected int creditReward = 200000;
     protected boolean salvagedHull = false;
     protected boolean resolved = false;
+    protected Long presetSeed = null;
+
+    public void setBountySeed(long seed) {
+        this.presetSeed = seed;
+    }
+
+    private static class AttachInquiryListenerAction implements TriggerAction {
+        private final SKR_GawonQuest questRef;
+
+        AttachInquiryListenerAction(SKR_GawonQuest questRef) {
+            this.questRef = questRef;
+        }
+
+        @Override
+        public void doAction(TriggerActionContext context) {
+            if (context != null && context.fleet != null && questRef != null) {
+                questRef.inquiryFleet = context.fleet;
+                context.fleet.addEventListener(questRef);
+            }
+        }
+    }
 
     @Override
     protected boolean create(MarketAPI createdAt, boolean barEvent) {
         SKR_BountySpec spec = SKR_BountySpec.get(ID);
         if (spec == null) return false;
 
-        this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, genRandom);
+        long baseSeed = presetSeed != null ? presetSeed : (genRandom != null ? genRandom.nextLong() : Misc.random.nextLong());
+        this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, new java.util.Random(baseSeed));
         if (this.spawnLocation == null) return false;
 
-        SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, genRandom);
+        SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, baseSeed);
         if (sr == null || sr.fleet == null) return false;
 
         this.gawonFleet = sr.fleet;
@@ -160,7 +182,6 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
         }
 
         // Schedule Stage 2 Church Intelligence inquiry via native vanilla DelayedFleetEncounter
-        final SKR_GawonQuest questRef = this;
         DelayedFleetEncounter e = new DelayedFleetEncounter(genRandom != null ? genRandom : Misc.random, "SKR_gawon_church");
         e.setDelay(8f, 16f);
         e.setEncounterInHyper();
@@ -175,15 +196,8 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
         e.triggerSetFleetAlwaysPursue();
         e.triggerSetFleetMemoryValue("$SKR_gawonInquiryFleet", true);
         e.triggerSetFleetGenericHailPermanent("SKR_gawon_churchHail");
-        e.triggerCustomAction(new TriggerAction() {
-            @Override
-            public void doAction(TriggerActionContext context) {
-                if (context != null && context.fleet != null) {
-                    questRef.inquiryFleet = context.fleet;
-                    context.fleet.addEventListener(questRef);
-                }
-            }
-        });
+        e.triggerCustomAction(new AttachInquiryListenerAction(this));
+        e.triggerOrderFleetInterceptPlayer();
         e.endCreate();
 
         setCurrentStage(Stage.CHURCH_INQUIRY, null, null);
@@ -201,15 +215,18 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
         if (resolved || getCurrentStage() != Stage.CHURCH_INQUIRY) return;
         if (inquiryFleet != null) {
             MemoryAPI fm = inquiryFleet.getMemoryWithoutUpdate();
-            fm.unset(MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE);
-            fm.set(MemFlags.MEMORY_KEY_MAKE_HOSTILE, true);
+            Misc.clearFlag(fm, MemFlags.MEMORY_KEY_MAKE_NON_HOSTILE);
+            Misc.setFlagWithReason(fm, MemFlags.MEMORY_KEY_MAKE_HOSTILE, "SKR_defy", true, -1f);
             fm.set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
             fm.unset("$genericHail");
+            if (this.inquiryFleet == null) {
+                this.inquiryFleet = inquiryFleet;
+                inquiryFleet.addEventListener(this);
+            }
         }
         if (text != null) {
             text.addPara("The Ministry commander denounces you as an accomplice to AI heresy and orders weapons free.", Misc.getNegativeHighlightColor());
         }
-        finish(Stage.COMPLETED_DEFIANT, text);
     }
 
     @Override

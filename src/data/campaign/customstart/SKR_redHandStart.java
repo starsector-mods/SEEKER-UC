@@ -187,7 +187,7 @@ public class SKR_redHandStart extends CustomStart {
                             Global.getSector().getFaction(Factions.PLAYER).setRelationship(Factions.INDEPENDENT, RepLevel.SUSPICIOUS);
                             Global.getSector().getFaction(Factions.PLAYER).setRelationship(Factions.LUDDIC_PATH, RepLevel.SUSPICIOUS);
                             
-                            //Prevent the MagicBounty from spawning
+                            //Prevent the bounty from spawning
                             Global.getSector().getMemoryWithoutUpdate().set("$SKR_redHand", true);
                         }
                     }

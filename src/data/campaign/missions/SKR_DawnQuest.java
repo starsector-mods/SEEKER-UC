@@ -49,16 +49,22 @@ public class SKR_DawnQuest extends HubMissionWithSearch implements FleetEventLis
     protected int initialFP;
     protected int diktatReward = 190000;
     protected boolean resolved = false;
+    protected Long presetSeed = null;
+
+    public void setBountySeed(long seed) {
+        this.presetSeed = seed;
+    }
 
     @Override
     protected boolean create(MarketAPI createdAt, boolean barEvent) {
         SKR_BountySpec spec = SKR_BountySpec.get(ID);
         if (spec == null) return false;
 
-        this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, genRandom);
+        long baseSeed = presetSeed != null ? presetSeed : (genRandom != null ? genRandom.nextLong() : Misc.random.nextLong());
+        this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, new java.util.Random(baseSeed));
         if (this.spawnLocation == null) return false;
 
-        SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, genRandom);
+        SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, baseSeed);
         if (sr == null || sr.fleet == null) return false;
 
         this.defectorFleet = sr.fleet;

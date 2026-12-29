@@ -47,12 +47,17 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
     protected float repReward;
     protected boolean existingTarget;
     protected boolean outcomeResolved = false;
+    protected Long presetSeed = null;
 
     public SKR_VanillaBountyMission() {
     }
 
     public SKR_VanillaBountyMission(String bountyId) {
         this.bountyId = bountyId;
+    }
+
+    public void setBountySeed(long seed) {
+        this.presetSeed = seed;
     }
 
     @Override
@@ -82,9 +87,10 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
             this.creditReward = SKR_BountyUtil.calculateReward(spec, this.initialFP);
         } else {
             this.existingTarget = false;
-            this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, genRandom);
+            long baseSeed = presetSeed != null ? presetSeed : (genRandom != null ? genRandom.nextLong() : Misc.random.nextLong());
+            this.spawnLocation = SKR_BountyUtil.findSpawnLocation(spec, new java.util.Random(baseSeed));
             if (this.spawnLocation == null) return false;
-            SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, genRandom);
+            SKR_BountyUtil.SpawnResult sr = SKR_BountyUtil.spawnBountyFleet(spec, this.spawnLocation, baseSeed);
             if (sr == null || sr.fleet == null) return false;
             this.targetFleet = sr.fleet;
             this.targetCaptain = sr.captain;
@@ -113,7 +119,9 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
         }
 
         if (targetFleet != null) {
-            makeImportant(targetFleet, "$SKR_vb_" + bountyId, Stage.ACTIVE);
+            if (spec.jobShowArrow) {
+                makeImportant(targetFleet, "$SKR_vb_" + bountyId, Stage.ACTIVE);
+            }
             targetFleet.addEventListener(this);
 
             if (spec.jobCommReply != null && !spec.jobCommReply.isEmpty()) {
@@ -288,12 +296,14 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
             if (creditReward > 0) {
                 info.addPara("Contract payout: %s.", opad, tc, h, Misc.getDGSCredits(creditReward));
             }
-            if ("destruction".equalsIgnoreCase(spec.jobType)) {
-                info.addPara("Condition: The target flagship must be destroyed — salvaging it forfeits the payout.", opad, Misc.getGrayColor(), h);
-            } else if ("neutralisation".equalsIgnoreCase(spec.jobType)) {
-                info.addPara("Condition: Cripple or destroy the target fleet.", opad, Misc.getGrayColor(), h);
-            } else if ("obliteration".equalsIgnoreCase(spec.jobType)) {
-                info.addPara("Condition: Eliminate the entire target fleet.", opad, Misc.getGrayColor(), h);
+            if (spec.jobShowType) {
+                if ("destruction".equalsIgnoreCase(spec.jobType)) {
+                    info.addPara("Condition: The target flagship must be destroyed — salvaging it forfeits the payout.", opad, Misc.getGrayColor(), h);
+                } else if ("neutralisation".equalsIgnoreCase(spec.jobType)) {
+                    info.addPara("Condition: Cripple or destroy the target fleet.", opad, Misc.getGrayColor(), h);
+                } else if ("obliteration".equalsIgnoreCase(spec.jobType)) {
+                    info.addPara("Condition: Eliminate the entire target fleet.", opad, Misc.getGrayColor(), h);
+                }
             }
         } else if (stage == Stage.COMPLETED) {
             String msg = spec.jobIntelSuccess != null && !spec.jobIntelSuccess.isEmpty()
