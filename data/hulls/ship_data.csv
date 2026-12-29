@@ -35,7 +35,7 @@ Balisong,SKR_balisong,Cruiser,Exotic Tech,SKR_overdrive,20,7000,600,12000,,850,1
 Pulse Overdrive,SKR_balisongLeft,External Gun,Exotic Tech,,1,2500,250,1000,,200,,,50,50,50,50,50,400,NONE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"HIDE_IN_CODEX, UNBOARDABLE, MODULE","no_sell, no_dealer, no_autofit, restricted, no_battle_salvage, no_sim, module_hull_bar_only",Not available (module),,0,0.4,2,2,,1013
 Pulse Overdrive,SKR_balisongRight,External Gun,Exotic Tech,,1,2500,250,1000,,200,,,50,50,50,50,50,400,NONE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"HIDE_IN_CODEX, UNBOARDABLE, MODULE","no_sell, no_dealer, no_autofit, restricted, no_battle_salvage, no_sim, module_hull_bar_only",Not available (module),,0,0.4,2,2,,1013
 # CASSOWARY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Cassowary,SKR_cassowary,Battleship,Midline,SKR_twinShield,29,14000,1400,18000,,900,225,2,35,20,15,6,4,2750,OMNI,,120,0.5,0.8,,,350,700,350,400,10,,7,330000,24,3,15,720,0.25,42,42,,,,,,,,,COMBAT,merc,,,,0.5,2,4,,503
+Cassowary,SKR_cassowary,Battleship,Midline,SKR_twinShield,29,14000,1400,18000,,900,225,2,35,20,15,6,4,2750,OMNI,,120,0.5,0.8,,,350,700,350,400,10,,7,330000,24,3,15,720,0.25,42,42,,,,,,,,,COMBAT,"rare_bp, merc",,,,0.5,2,4,,503
 Red Hand,SKR_cassowaryRH,Battlecarrier,Pirate,SKR_twinShield,29,14000,1400,18000,,900,260,4,35,20,15,6,4,2750,OMNI,,120,0.5,0.8,,,400,800,400,500,10,,7,400000,29,3,15,600,0.25,45,45,,,,,,,,,"HIDE_IN_CODEX, UNBOARDABLE",,,,0.1,0.75,2,4,,503
 # QUICKSILVER,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Quicksilver,SKR_quicksilver,Battlecruiser,Exotic Tech,SKR_pulse,35,15000,1500,25000,,1250,230,,55,35,25,16,12,2500,PHASE,phasecloak,,,,0.1,0.05,400,800,200,250,10,,8,500000,36,4,20,600,0.25,60,60,,2,,,,,,,"HIDE_IN_CODEX, UNBOARDABLE",,,,0,0.9,2,4,,505
