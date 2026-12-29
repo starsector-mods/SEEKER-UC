@@ -1,7 +1,5 @@
 name,id,flux/second,f/s (base rate),f/s (base cap),flux/use,f/u (base rate),f/u (base cap),cr/u,max uses,regen,charge up,active,down,cooldown,toggle,noDissipation,noHardDissipation,hardFlux,noFiring,noTurning,noStrafing,noAccel,noShield,noVent,isPhaseCloak,tags,icon
 Sensor Drones,SKR_drone_sensor,,,,,,,,2,0.05,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_sensor.png
-Improved Sensor Drones,SKR_drone_sensor_x4,,,,,,,,6,,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_sensor.png
-Point Defense Drones,SKR_drone_pd_x4,,,,,,,,15,0.05,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_pd_mid.png
 Missile Autofab,SKR_missileFab,0,0,0,0,0,0.05,,,,2,,2,10,TRUE,TRUE,,TRUE,TRUE,,,,,,,,graphics/icons/hullsys/missile_racks.png
 Disposable Flux Sinks,SKR_fluxTorps,0,0,0,-2500,0,0,,6,0.1,,,,0.1,FALSE,,,,,,,,,,,,graphics/icons/hullsys/flare_launcher.png
 Global Flare Launcher,SKR_superFlare,,,,,,,,5,0.02,,,,10,,,,,,,,,,,,,graphics/icons/hullsys/flare_launcher.png
@@ -15,7 +13,6 @@ Advanced Temporal Shell,SKR_temporalshell,1,,,,,0.25,,2,0.02,1,8,1,8,,,,,,,,,,,,
 Time Splitter,SKR_timeSplitter,,,,,,0.15,0.02,,,0.5,3,0.5,2,,,,,,,,,,,,,graphics/icons/hullsys/temporal_shell.png
 Twin-Layer Shielding,SKR_twinShield,,,,,,0.05,,,,0.25,,1,3,TRUE,,,TRUE,,,,,,,,,graphics/SEEKER/icons/hullsys/SKR_twinShield.png
 P-Teleporter (limited),SKR_phaseteleporter,,,,,,0.2,,3,0.03,0.75,0,0.75,,,TRUE,,TRUE,,,,,,,,,graphics/icons/hullsys/displacer.png
-Point Defense Drones,SKR_staffDrone,,,,,,,,6,0.05,0,,0,0,,,,,,,,,,,,,graphics/icons/hullsys/drone_pd_mid.png
 Alcubiere Bubble,SKR_alcubiere,,,,,,0.125,,3,0.02,1,0,0,5,,,,TRUE,,,,,,TRUE,,,graphics/icons/hullsys/temporal_shell.png
 Reload Clip,SKR_reload,,,,,,0.1,,,,2,0,0,8,TRUE,,,,,,,,,TRUE,,,graphics/icons/hullsys/ammo_feeder.png
 Solid Booster,SKR_boost,,,,,,,,12,,1,2,0.5,2,,,,,,,,,,,,,graphics/icons/hullsys/burn_drive.png

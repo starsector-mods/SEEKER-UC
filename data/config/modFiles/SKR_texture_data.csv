@@ -46,10 +46,6 @@ SKR_gatlingLance,hardpoint,7,2,normal,graphics/SEEKER/maps/weapons_normals/gatli
 SKR_balisongPD,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_balisongPD_NRM.png
 SKR_balisongPD,turretunder,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_balisongPDUnder_NRM.png
 ,,,,,
-SKR_firecane_L,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_firecane_turret_NRM.png
-SKR_firecane_L,turretbarrel,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_firecane_barrel_NRM.png
-SKR_firecane_R,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_firecane_turret_NRM.png
-SKR_firecane_R,turretbarrel,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_firecane_barrel_NRM.png
 ,,,,,
 SKR_quicksilverBlockL,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_quicksilver_blockL_NRM.png
 SKR_quicksilverBlockR,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_quicksilver_blockR_NRM.png
@@ -66,10 +62,6 @@ SKR_modsL,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_L_NRM.p
 SKR_modsL,hardpoint,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_L_NRM.png
 SKR_modsR,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_R_NRM.png
 SKR_modsR,hardpoint,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_R_NRM.png
-SKR_deckL,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_L_NRM.png
-SKR_deckL,hardpoint,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_L_NRM.png
-SKR_deckR,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_R_NRM.png
-SKR_deckR,hardpoint,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_mods_R_NRM.png
 ,,,,,
 SKR_bullhornArmorL,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_bullhorn_armorL_Normal.png
 SKR_bullhornArmorR,turret,,2,normal,graphics/SEEKER/maps/weapons_normals/SKR_bullhorn_armorR_Normal.png
@@ -90,7 +82,6 @@ SKR_balisongRight,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_balisong
 SKR_clipper_d,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_clipper(D)_Normal.png
 SKR_clipper,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_clipper_Normal.png
 SKR_erasmus,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_erasmus_NRM.png
-SKR_guardian,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_guardian_Normal.png
 SKR_quicksilver,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_quicksilver_Normal.png
 SKR_butterfly,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_butterfly_Normal.png
 SKR_dawn,ship,,2,normal,graphics/SEEKER/maps/ships_normals/SKR_dawn_Normal.png
@@ -166,7 +157,6 @@ SKR_cataclysm_MR,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_cataclysm
 SKR_cultist,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_cultist_Normal.png
 SKR_zealot,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_zealot_Normal.png
 SKR_fanatic,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_fanatic_Normal.png
-SKR_fanatic_old,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_fanatic_old_Normal.png
 SKR_guru,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_guru_Normal.png
 SKR_follower,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_follower_Normal.png
 SKR_devotee,ship,,1,normal,graphics/SEEKER/maps/ships_normals/SKR_guru_Normal.png

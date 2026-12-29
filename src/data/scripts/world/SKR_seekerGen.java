@@ -29,12 +29,7 @@ import data.campaign.bosses.SKR_whiteDwarfLoot;
 import data.campaign.ids.SKR_ids;
 import data.scripts.util.MagicCampaign;
 import static data.scripts.util.SKR_txt.txt;
-import data.scripts.world.systems.SKR_plagueA;
-import data.scripts.world.systems.SKR_plagueB;
-import data.scripts.world.systems.SKR_plagueC;
-import data.scripts.world.systems.SKR_plagueD;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -46,19 +41,6 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
 
     @Override
     public void generate(SectorAPI sector) {
-        
-        List <Integer> directions = new ArrayList<>();
-        directions.add(45);
-        directions.add(-45);
-        directions.add(135);
-        directions.add(-135);
-        Collections.shuffle(directions);
-        
-        new SKR_plagueA().generate(sector,directions.get(0));    
-        new SKR_plagueB().generate(sector,directions.get(1));    
-        new SKR_plagueC().generate(sector,directions.get(2));   
-        new SKR_plagueD().generate(sector,directions.get(3));    
-        
         initFactionRelationships(sector);
     }
     
