@@ -92,11 +92,11 @@ public final class SKR_BountyUtil {
         if (spec == null || market == null || market.getFaction() == null) return false;
         MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
 
-        // Already active or resolved
+        // Already active or resolved (note: SKR_seekerGen initializes $SKR_demeter and $SKR_nova to false at game start)
         if (mem.is(activeFlag(spec.id), true) || mem.is(completedFlag(spec.id), true)) {
             return false;
         }
-        if (spec.jobMemKey != null && mem.contains(spec.jobMemKey)) {
+        if (spec.jobMemKey != null && mem.is(spec.jobMemKey, true)) {
             return false;
         }
 
@@ -139,10 +139,6 @@ public final class SKR_BountyUtil {
                 }
                 if (spec.triggerMarketFactionAlliedWith) {
                     FactionAPI wf = Global.getSector().getFaction(want);
-                    if (wf != null && mf.isAtBest(wf, RepLevel.FRIENDLY) && mf.isAtWorst(wf, RepLevel.WELCOMING)) {
-                        matched = true;
-                        break;
-                    }
                     if (wf != null && mf.getRelationship(want) >= 0.25f) {
                         matched = true;
                         break;

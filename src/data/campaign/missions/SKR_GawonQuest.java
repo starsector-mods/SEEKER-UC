@@ -17,6 +17,8 @@ import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.missions.DelayedFleetEncounter;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
+import com.fs.starfarer.api.impl.campaign.missions.hub.MissionTrigger.TriggerAction;
+import com.fs.starfarer.api.impl.campaign.missions.hub.MissionTrigger.TriggerActionContext;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -46,6 +48,7 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     }
 
     protected CampaignFleetAPI gawonFleet;
+    protected CampaignFleetAPI inquiryFleet;
     protected SectorEntityToken spawnLocation;
     protected PersonAPI gawonCaptain;
     protected String flagshipId;
@@ -109,16 +112,35 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
 
     @Override
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
-        if (resolved || getCurrentStage() != Stage.HUNT_GAWON || fleet != gawonFleet) return;
-        SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(gawonFleet, flagshipId, "destruction", initialFP);
-        if (out == SKR_BountyUtil.Outcome.ONGOING) return;
-        enterChurchInquiry(out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP);
+        if (resolved) return;
+        if (getCurrentStage() == Stage.HUNT_GAWON && fleet == gawonFleet) {
+            SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(gawonFleet, flagshipId, "destruction", initialFP);
+            if (out == SKR_BountyUtil.Outcome.ONGOING) return;
+            enterChurchInquiry(out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP);
+        } else if (getCurrentStage() == Stage.CHURCH_INQUIRY && fleet == inquiryFleet) {
+            if (!inquiryFleet.isAlive() || inquiryFleet.getFleetPoints() <= 15) {
+                finish(Stage.COMPLETED_DEFIANT, null);
+            }
+        }
     }
 
     @Override
     public void reportFleetDespawnedToListener(CampaignFleetAPI fleet, CampaignEventListener.FleetDespawnReason reason, Object param) {
-        if (resolved || getCurrentStage() != Stage.HUNT_GAWON || fleet != gawonFleet) return;
-        enterChurchInquiry(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+        if (resolved) return;
+        if (getCurrentStage() == Stage.HUNT_GAWON && fleet == gawonFleet) {
+            enterChurchInquiry(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+        } else if (getCurrentStage() == Stage.CHURCH_INQUIRY && fleet == inquiryFleet) {
+            finish(Stage.COMPLETED_DEFIANT, null);
+        }
+    }
+
+    @Override
+    protected void advanceImpl(float amount) {
+        super.advanceImpl(amount);
+        // Prevent permanent soft-lock if the delayed inquiry patrol never spawns or loses track for > 60 days
+        if (!resolved && getCurrentStage() == Stage.CHURCH_INQUIRY && getElapsedInCurrentStage() > 60f) {
+            finish(Stage.COMPLETED_DEFIANT, null);
+        }
     }
 
     private void enterChurchInquiry(boolean salvaged) {
@@ -138,6 +160,7 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
         }
 
         // Schedule Stage 2 Church Intelligence inquiry via native vanilla DelayedFleetEncounter
+        final SKR_GawonQuest questRef = this;
         DelayedFleetEncounter e = new DelayedFleetEncounter(genRandom != null ? genRandom : Misc.random, "SKR_gawon_church");
         e.setDelay(8f, 16f);
         e.setEncounterInHyper();
@@ -152,6 +175,15 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
         e.triggerSetFleetAlwaysPursue();
         e.triggerSetFleetMemoryValue("$SKR_gawonInquiryFleet", true);
         e.triggerSetFleetGenericHailPermanent("SKR_gawon_churchHail");
+        e.triggerCustomAction(new TriggerAction() {
+            @Override
+            public void doAction(TriggerActionContext context) {
+                if (context != null && context.fleet != null) {
+                    questRef.inquiryFleet = context.fleet;
+                    context.fleet.addEventListener(questRef);
+                }
+            }
+        });
         e.endCreate();
 
         setCurrentStage(Stage.CHURCH_INQUIRY, null, null);
@@ -219,6 +251,7 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
         }
 
         if (gawonFleet != null) gawonFleet.removeEventListener(this);
+        if (inquiryFleet != null) inquiryFleet.removeEventListener(this);
     }
 
     @Override

@@ -6,6 +6,7 @@ import com.fs.starfarer.api.campaign.CampaignEventListener;
 import com.fs.starfarer.api.campaign.CampaignFleetAPI;
 import com.fs.starfarer.api.campaign.FleetAssignment;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
+import com.fs.starfarer.api.campaign.PlanetAPI;
 import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
@@ -20,6 +21,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Entities;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
+import com.fs.starfarer.api.impl.campaign.ids.StarTypes;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
 import com.fs.starfarer.api.ui.IntelUIAPI;
@@ -183,7 +185,10 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
 
     @Override
     public void buttonPressConfirmed(Object buttonId, IntelUIAPI ui) {
-        if (getCurrentStage() != Stage.VAULT_DECISION || resolved) return;
+        if (getCurrentStage() != Stage.VAULT_DECISION || resolved) {
+            super.buttonPressConfirmed(buttonId, ui);
+            return;
+        }
 
         if (BTN_TRANSMIT_SEALED.equals(buttonId)) {
             finish(Stage.COMPLETED_SEALED, null);
@@ -196,6 +201,8 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
                 finish(Stage.COMPLETED_SEALED, null);
             }
             if (ui != null) ui.updateUIForItem(this);
+        } else {
+            super.buttonPressConfirmed(buttonId, ui);
         }
     }
 
@@ -214,16 +221,18 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
         sys.addTag(Tags.THEME_SPECIAL);
         sys.setBackgroundTextureFilename("graphics/backgrounds/background4.jpg");
         sys.setLightColor(new Color(145, 165, 200, 255));
-        sys.initNonStarCenter();
 
-        // Dark abyssal beacon/relay at system core
+        // Match vanilla Limbo.java: initialize a dim brown dwarf so Starsector generates a valid hyperspace anchor & jump point
+        PlanetAPI star = sys.initStar("skr_gatekeeper_09", StarTypes.BROWN_DWARF, 350f, 180f);
+
+        // Dark abyssal beacon/relay orbiting the brown dwarf
         SectorEntityToken relay = sys.addCustomEntity(
                 "SKR_siegfried_abyss_relay",
                 "Gate-Keeper Validation Relay",
                 Entities.COMM_RELAY,
                 Factions.NEUTRAL
         );
-        relay.setFixedLocation(0f, 0f);
+        relay.setCircularOrbit(star, 45f, 1450f, 110f);
         relay.getMemoryWithoutUpdate().set("$SKR_siegfriedAbyssRelay", true);
         relay.getMemoryWithoutUpdate().set("$SKR_siegfriedSentinelsCleared", false);
 
@@ -245,7 +254,7 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
             sentinels.setName("Domain Sentry Perimeter 09");
             sentinels.setNoFactionInName(true);
             sys.addEntity(sentinels);
-            sentinels.setLocation(550f, 350f);
+            sentinels.setLocation(relay.getLocation().x + 450f, relay.getLocation().y + 300f);
             sentinels.addAssignment(FleetAssignment.DEFEND_LOCATION, relay, 1000000f);
             MemoryAPI sm = sentinels.getMemoryWithoutUpdate();
             sm.set(MemFlags.FLEET_IGNORES_OTHER_FLEETS, true);
@@ -267,10 +276,17 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
     }
 
     private Vector2f findAbyssCoordinate(Random rng) {
-        // Orion-Perseus Abyss sits in the lower-left quadrant (verified via Misc.getAbyssalDepth)
-        for (int attempt = 0; attempt < 200; attempt++) {
-            float x = -34000f - rng.nextFloat() * 18000f;
-            float y = -15000f - rng.nextFloat() * 18000f;
+        // Derive lower-left Orion-Perseus Abyss bounds from sectorWidth/sectorHeight (matching vanilla Limbo.java)
+        float w = Global.getSettings().getFloat("sectorWidth");
+        float h = Global.getSettings().getFloat("sectorHeight");
+        float minX = -w / 2f + 1800f;
+        float maxX = -w / 2f + w * 0.35f;
+        float minY = -h / 2f + 1800f;
+        float maxY = -h / 2f + h * 0.35f;
+
+        for (int attempt = 0; attempt < 250; attempt++) {
+            float x = minX + rng.nextFloat() * (maxX - minX);
+            float y = minY + rng.nextFloat() * (maxY - minY);
             Vector2f candidate = new Vector2f(x, y);
             if (Misc.getAbyssalDepth(candidate) <= 0.6f) continue;
 
@@ -284,7 +300,7 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
             }
             if (!tooClose) return candidate;
         }
-        return new Vector2f(-44000f, -24000f);
+        return new Vector2f(-w / 2f + 5000f, -h / 2f + 5000f);
     }
 
     public boolean areSentinelsCleared() {
@@ -347,7 +363,7 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
             sectorMem.set("$SKR_siegfried_succeeded", true);
             Map<String, Integer> loot = new LinkedHashMap<>();
             loot.put(Commodities.ALPHA_CORE, 1);
-            loot.put("SKR_dainsleif", 1);
+            loot.put("SKR_blackout", 1);
             SKR_BountyUtil.awardRewards(60000, loot, null, 0f, text);
             if (Global.getSector().getPlayerStats() != null) {
                 Global.getSector().getPlayerStats().addStoryPoints(1, text, false);
@@ -421,7 +437,7 @@ public class SKR_SiegfriedQuest extends HubMissionWithSearch implements FleetEve
         } else if (st == Stage.COMPLETED_SEALED) {
             info.addPara("You transmitted the sealed vault intact. The contractor confirmed checksum integrity and transferred %s plus Hegemony standing.", opad, g, h, Misc.getDGSCredits(baseReward + 25000));
         } else if (st == Stage.COMPLETED_ABYSS) {
-            info.addPara("Deep inside the Orion-Perseus Abyss, you unlocked Gate-Keeper Validation Site 09 and recovered the Domain Admiralty's sealed archive — confirming Unit 09 was held in stasis awaiting a Gate re-ignition order that never came. Recovered %s, an Alpha Core, a Dainsleif prototype, and +1 Story Point.", opad, g, h, Misc.getDGSCredits(60000));
+            info.addPara("Deep inside the Orion-Perseus Abyss, you unlocked Gate-Keeper Validation Site 09 and recovered the Domain Admiralty's sealed archive — confirming Unit 09 was held in stasis awaiting a Gate re-ignition order that never came. Recovered %s, an Alpha Core, an exotic Blackout siege cannon, and +1 Story Point.", opad, g, h, Misc.getDGSCredits(60000));
         } else {
             info.addPara("The warband disappeared before the data vault could be recovered.", opad, b);
         }

@@ -98,7 +98,7 @@ SKR_siegfried_abyssRelayClaimOpt,SKR_siegfried_abyssRelayOpts,"SKR_questAction s
 100:defaultLeave:Leave",
 SKR_siegfried_abyssRelayAuthRun,DialogOptionSelected,"$option == SKR_siegfried_doAuth","SKR_questAction siegfried validateUnit09
 FireAll SKR_siegfried_abyssRelayOpts","Your Siegfried's ancient IFF core answers the relay's challenge cipher automatically. Across the dark void, the automated Domain sentinel battlegroup powers down its targeting arrays and drifts into passive standby.",,
-SKR_siegfried_abyssRelayClaimRun,DialogOptionSelected,"$option == SKR_siegfried_doClaim","SKR_questAction siegfried claimVault","The armored bulkhead cracks open with a hiss of 206-cycle-old nitrogen. Inside sits a pristine Domain High Admiralty validation cache confirming Unit 09's permanent stasis order — alongside an intact Alpha Core, an experimental Dainsleif lance, and salvageable Admiralty reserve scrip.","100:defaultLeave:Secure the archive and depart the Abyss",
+SKR_siegfried_abyssRelayClaimRun,DialogOptionSelected,"$option == SKR_siegfried_doClaim","SKR_questAction siegfried claimVault","The armored bulkhead cracks open with a hiss of 206-cycle-old nitrogen. Inside sits a pristine Domain High Admiralty validation cache confirming Unit 09's permanent stasis order — alongside an intact Alpha Core, an exotic Blackout siege cannon, and salvageable Admiralty reserve scrip.","100:defaultLeave:Secure the archive and depart the Abyss",
 ,,,,,,
 # Gawon Stage 2: Delayed Luddic Church Intelligence Inquiry,,,,,,
 SKR_gawon_churchHail_open,SKR_gawon_churchHail,,"$entity.ignorePlayerCommRequests = true

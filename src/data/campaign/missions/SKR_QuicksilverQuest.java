@@ -17,6 +17,8 @@ import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.missions.DelayedFleetEncounter;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
+import com.fs.starfarer.api.impl.campaign.missions.hub.MissionTrigger.TriggerAction;
+import com.fs.starfarer.api.impl.campaign.missions.hub.MissionTrigger.TriggerActionContext;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -48,6 +50,7 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     }
 
     protected CampaignFleetAPI paradeFleet;
+    protected CampaignFleetAPI cleanupFleet;
     protected SectorEntityToken spawnLocation;
     protected PersonAPI paradeAdmiral;
     protected String flagshipId;
@@ -112,16 +115,37 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
 
     @Override
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
-        if (resolved || getCurrentStage() != Stage.RUIN_PARADE || fleet != paradeFleet) return;
-        SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(paradeFleet, flagshipId, "destruction", initialFP);
-        if (out == SKR_BountyUtil.Outcome.ONGOING) return;
-        enterPatronFallout(out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP);
+        if (resolved) return;
+        if (getCurrentStage() == Stage.RUIN_PARADE && fleet == paradeFleet) {
+            SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(paradeFleet, flagshipId, "destruction", initialFP);
+            if (out == SKR_BountyUtil.Outcome.ONGOING) return;
+            enterPatronFallout(out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP);
+        } else if (getCurrentStage() == Stage.PATRON_FALLOUT && fleet == cleanupFleet) {
+            if (!cleanupFleet.isAlive() || cleanupFleet.getFleetPoints() <= 20) {
+                awardDefiantRewards(null);
+                finish(Stage.COMPLETED_DEFIANT);
+            }
+        }
     }
 
     @Override
     public void reportFleetDespawnedToListener(CampaignFleetAPI fleet, CampaignEventListener.FleetDespawnReason reason, Object param) {
-        if (resolved || getCurrentStage() != Stage.RUIN_PARADE || fleet != paradeFleet) return;
-        enterPatronFallout(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+        if (resolved) return;
+        if (getCurrentStage() == Stage.RUIN_PARADE && fleet == paradeFleet) {
+            enterPatronFallout(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+        } else if (getCurrentStage() == Stage.PATRON_FALLOUT && fleet == cleanupFleet) {
+            awardDefiantRewards(null);
+            finish(Stage.COMPLETED_DEFIANT);
+        }
+    }
+
+    @Override
+    protected void advanceImpl(float amount) {
+        super.advanceImpl(amount);
+        // Prevent permanent soft-lock if the delayed cleanup fleet never spawns or loses track for > 60 days
+        if (!resolved && getCurrentStage() == Stage.PATRON_FALLOUT && getElapsedInCurrentStage() > 60f) {
+            finish(Stage.COMPLETED_DEFIANT);
+        }
     }
 
     private void enterPatronFallout(boolean salvaged) {
@@ -139,6 +163,7 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
         }
 
         // Schedule Stage 2 Shadow Patron cleanup encounter via vanilla DelayedFleetEncounter
+        final SKR_QuicksilverQuest questRef = this;
         DelayedFleetEncounter e = new DelayedFleetEncounter(genRandom != null ? genRandom : Misc.random, "SKR_quicksilver_patron");
         e.setDelay(10f, 20f);
         e.setEncounterInHyper();
@@ -153,9 +178,30 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
         e.triggerSetFleetAlwaysPursue();
         e.triggerSetFleetMemoryValue("$SKR_quicksilverPatronFleet", true);
         e.triggerSetFleetGenericHailPermanent("SKR_quicksilver_patronHail");
+        e.triggerCustomAction(new TriggerAction() {
+            @Override
+            public void doAction(TriggerActionContext context) {
+                if (context != null && context.fleet != null) {
+                    questRef.cleanupFleet = context.fleet;
+                    context.fleet.addEventListener(questRef);
+                }
+            }
+        });
         e.endCreate();
 
         setCurrentStage(Stage.PATRON_FALLOUT, null, null);
+    }
+
+    private void awardDefiantRewards(TextPanelAPI text) {
+        if (Global.getSector().getPlayerStats() != null) {
+            if (hasSharedPatronLeverage()) {
+                Global.getSector().getPlayerStats().addStoryPoints(1, text, false);
+                Global.getSector().getPlayerStats().addXP(20000L, text);
+                SKR_BountyUtil.logChronicle("Confronted and broke the shadow patron's deniable cleanup detachment after tracing their prototype pipeline.");
+            } else {
+                Global.getSector().getPlayerStats().addXP(15000L, text);
+            }
+        }
     }
 
     public boolean hasSharedPatronLeverage() {
@@ -168,7 +214,7 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
             SKR_BountyUtil.sendFleetAway(cleanupFleet, null);
         }
         Map<String, Integer> cache = new LinkedHashMap<>();
-        cache.put("SKR_hvBlaster", 1);
+        cache.put("SKR_gatlingLance", 1);
         cache.put("SKR_glare", 1);
         SKR_BountyUtil.awardRewards(120000, cache, null, 0f, text);
         SKR_BountyUtil.logChronicle("Exposed the shadow Tri-Tachyon syndicate bankrolling rogue prototypes across the Sector and collected their hush-money cache.");
@@ -193,15 +239,7 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
             fm.set(MemFlags.MEMORY_KEY_NO_REP_IMPACT, true);
             fm.unset("$genericHail");
         }
-        if (Global.getSector().getPlayerStats() != null) {
-            if (hasSharedPatronLeverage()) {
-                Global.getSector().getPlayerStats().addStoryPoints(1, text, false);
-                Global.getSector().getPlayerStats().addXP(20000L, text);
-                SKR_BountyUtil.logChronicle("Confronted and broke the shadow patron's deniable cleanup detachment after tracing their prototype pipeline.");
-            } else {
-                Global.getSector().getPlayerStats().addXP(15000L, text);
-            }
-        }
+        awardDefiantRewards(text);
         if (text != null) {
             text.addPara("The unmarked broker snaps the channel shut — their strike detachment locks weapons on your fleet!", Misc.getNegativeHighlightColor());
         }
@@ -239,6 +277,7 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
         }
 
         if (paradeFleet != null) paradeFleet.removeEventListener(this);
+        if (cleanupFleet != null) cleanupFleet.removeEventListener(this);
     }
 
     @Override

@@ -1,9 +1,15 @@
 package data.campaign.intel.bar;
 
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CampaignFleetAPI;
+import com.fs.starfarer.api.campaign.FactionAPI;
 import com.fs.starfarer.api.campaign.InteractionDialogAPI;
+import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.intel.bar.events.BaseBarEvent;
 import com.fs.starfarer.api.impl.campaign.missions.hub.BaseHubMission;
 import com.fs.starfarer.api.util.Misc;
@@ -19,31 +25,36 @@ import java.awt.Color;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
 /**
  * Pure vanilla Bar Event serving all 32 SEEKER contracts (27 standard + 5 bespoke branching questlines)
- * without flooding the bar or depending on MagicBounty.
+ * with pagination and pre-resolved target/location previews so bar briefings read cleanly before acceptance.
  */
 public class SKR_BountyBoardBarEvent extends BaseBarEvent {
 
-    private static final int MAX_SHOWN = 5;
+    private static final int PAGE_SIZE = 6;
 
     private enum OptionId {
         BACK,
+        PREV_PAGE,
+        NEXT_PAGE,
         ACCEPT,
         LEAVE
     }
 
     private transient List<SKR_BountySpec> offered = new ArrayList<>();
+    private transient Map<String, Long> previewSeeds = new HashMap<>();
     private transient SKR_BountySpec selectedSpec = null;
     private transient MarketAPI currentMarket = null;
+    private transient int currentPage = 0;
 
     @Override
     public boolean shouldShowAtMarket(MarketAPI market) {
-        if (market == null || market.getFaction() == null || market.getFaction().isHostileTo(com.fs.starfarer.api.impl.campaign.ids.Factions.PLAYER)) {
+        if (market == null || market.getFaction() == null || market.getFaction().isHostileTo(Factions.PLAYER)) {
             return false;
         }
         return !collectEligible(market).isEmpty();
@@ -61,29 +72,38 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
                 }
             }
         }
-        long seed = Global.getSector().getClock().getCycle() * 1000L
-                + Global.getSector().getClock().getMonth() * 31L
-                + market.getId().hashCode();
-        Random rng = new Random(seed);
-        Collections.shuffle(bespoke, rng);
-        Collections.shuffle(standard, rng);
 
-        // Sort standard slightly by weight desc while preserving variety
+        Collections.sort(bespoke, new Comparator<SKR_BountySpec>() {
+            @Override
+            public int compare(SKR_BountySpec a, SKR_BountySpec b) {
+                return a.jobName.compareToIgnoreCase(b.jobName);
+            }
+        });
         Collections.sort(standard, new Comparator<SKR_BountySpec>() {
             @Override
             public int compare(SKR_BountySpec a, SKR_BountySpec b) {
-                return Float.compare(b.triggerWeightMult, a.triggerWeightMult);
+                int cmp = Float.compare(b.triggerWeightMult, a.triggerWeightMult);
+                if (cmp != 0) return cmp;
+                return Integer.compare(b.jobCreditReward, a.jobCreditReward);
             }
         });
 
         List<SKR_BountySpec> result = new ArrayList<>();
-        for (SKR_BountySpec s : bespoke) {
-            if (result.size() < MAX_SHOWN) result.add(s);
-        }
-        for (SKR_BountySpec s : standard) {
-            if (result.size() < MAX_SHOWN) result.add(s);
-        }
+        result.addAll(bespoke);
+        result.addAll(standard);
         return result;
+    }
+
+    private long getPreviewSeed(SKR_BountySpec spec) {
+        if (previewSeeds == null) previewSeeds = new HashMap<>();
+        Long cached = previewSeeds.get(spec.id);
+        if (cached != null) return cached;
+        long seed = Global.getSector().getClock().getCycle() * 100003L
+                + Global.getSector().getClock().getMonth() * 997L
+                + (currentMarket != null ? currentMarket.getId().hashCode() : 0L) * 31L
+                + spec.id.hashCode();
+        previewSeeds.put(spec.id, seed);
+        return seed;
     }
 
     @Override
@@ -101,6 +121,8 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         super.init(dialog, memoryMap);
         this.currentMarket = dialog.getInteractionTarget() != null ? dialog.getInteractionTarget().getMarket() : null;
         this.selectedSpec = null;
+        this.currentPage = 0;
+        this.previewSeeds = new HashMap<>();
         this.offered = currentMarket != null ? collectEligible(currentMarket) : new ArrayList<SKR_BountySpec>();
         showBoardList();
     }
@@ -116,13 +138,32 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
             return;
         }
 
-        text.addPara("Encrypted Outer-Rim Contract Feed — %s active postings available at %s:",
-                tc, h, String.valueOf(offered.size()), currentMarket != null ? currentMarket.getName() : "this port");
+        int totalPages = (offered.size() + PAGE_SIZE - 1) / PAGE_SIZE;
+        if (currentPage >= totalPages) currentPage = Math.max(0, totalPages - 1);
+        int start = currentPage * PAGE_SIZE;
+        int end = Math.min(offered.size(), start + PAGE_SIZE);
 
-        for (SKR_BountySpec spec : offered) {
+        text.addPara("Encrypted Outer-Rim Contract Feed — %s active postings available at %s (Page %s/%s):",
+                tc, h,
+                String.valueOf(offered.size()),
+                currentMarket != null ? currentMarket.getName() : "this port",
+                String.valueOf(currentPage + 1),
+                String.valueOf(totalPages));
+
+        for (int i = start; i < end; i++) {
+            SKR_BountySpec spec = offered.get(i);
             String tag = spec.isBespokeQuest() ? "[Priority] " : "";
-            String payout = spec.jobCreditReward > 0 ? (" — " + Misc.getDGSCredits(spec.jobCreditReward) + "+") : " — Unspecified payout";
+            String payout = spec.jobCreditReward > 0
+                    ? (" — " + Misc.getDGSCredits(spec.jobCreditReward) + "+")
+                    : " — Unspecified payout";
             options.addOption(tag + spec.jobName + payout, spec);
+        }
+
+        if (currentPage > 0) {
+            options.addOption("Previous page", OptionId.PREV_PAGE);
+        }
+        if (end < offered.size()) {
+            options.addOption("Next page", OptionId.NEXT_PAGE);
         }
         options.addOption("Disconnect and step away", OptionId.LEAVE);
     }
@@ -138,9 +179,46 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         text.addPara(spec.jobName.toUpperCase(), h);
         text.addPara("==================================================", gray);
 
-        // Preview description (unresolved tokens replaced cleanly with placeholders where fleet isn't spawned yet)
-        String preview = SKR_BountyUtil.formatText(spec.jobDescription, null, null, null, null, spec.jobCreditReward);
+        CampaignFleetAPI previewFleet = null;
+        PersonAPI previewCaptain = null;
+        SectorEntityToken previewLoc = null;
+        FactionAPI givingFaction = spec.jobForFaction != null ? Global.getSector().getFaction(spec.jobForFaction) : null;
+        FactionAPI targetFaction = spec.fleetFaction != null ? Global.getSector().getFaction(spec.fleetFaction) : null;
+
+        if (spec.existingTargetMemkey != null) {
+            previewFleet = SKR_BountyUtil.findExistingTargetFleet(spec.existingTargetMemkey);
+            if (previewFleet != null) {
+                previewCaptain = previewFleet.getCommander();
+                previewLoc = previewFleet;
+                targetFaction = previewFleet.getFaction();
+            }
+        } else {
+            long seed = getPreviewSeed(spec);
+            previewLoc = SKR_BountyUtil.findSpawnLocation(spec, new Random(seed));
+            previewCaptain = SKR_BountyUtil.createCaptain(spec, targetFaction, new Random(seed ^ 0x9E3779B97F4A7C15L));
+        }
+
+        String preview = SKR_BountyUtil.formatText(
+                spec.jobDescription,
+                previewFleet,
+                previewCaptain,
+                previewLoc,
+                targetFaction != null ? targetFaction : givingFaction,
+                spec.jobCreditReward
+        );
         SKR_BountyUtil.addFormattedPara(text, preview, tc, h);
+
+        // Show resolved flagship class & target system summary
+        String flagshipHint = resolveFlagshipHint(spec, previewFleet);
+        if (flagshipHint != null) {
+            text.addPara("Target flagship: %s", tc, h, flagshipHint);
+        }
+        if (previewLoc != null && previewLoc.getStarSystem() != null) {
+            String sysLabel = "vague".equalsIgnoreCase(spec.jobShowDistance)
+                    ? ("Operating near the " + previewLoc.getStarSystem().getNameWithLowercaseType())
+                    : ("Reported in the " + previewLoc.getStarSystem().getNameWithLowercaseType());
+            text.addPara("Location: %s", tc, h, sysLabel);
+        }
 
         if (spec.jobCreditReward > 0) {
             text.addPara("Base reward: %s | Deadline: %s days", tc, h,
@@ -159,10 +237,38 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         options.addOption("Disconnect and leave", OptionId.LEAVE);
     }
 
+    private String resolveFlagshipHint(SKR_BountySpec spec, CampaignFleetAPI existingFleet) {
+        if (existingFleet != null && existingFleet.getFlagship() != null && existingFleet.getFlagship().getHullSpec() != null) {
+            return existingFleet.getFlagship().getShipName() + " (" + existingFleet.getFlagship().getHullSpec().getHullNameWithDashClass() + ")";
+        }
+        if (!spec.fleetFlagshipVariants.isEmpty()) {
+            String vid = spec.fleetFlagshipVariants.get(0);
+            try {
+                ShipVariantAPI v = Global.getSettings().getVariant(vid);
+                if (v != null && v.getHullSpec() != null) {
+                    String cls = v.getHullSpec().getHullNameWithDashClass();
+                    return spec.fleetFlagshipName != null ? (spec.fleetFlagshipName + " (" + cls + ")") : cls;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return null;
+    }
+
     @Override
     public void optionSelected(String optionText, Object optionData) {
         if (optionData instanceof SKR_BountySpec) {
             showSpecDetails((SKR_BountySpec) optionData);
+            return;
+        }
+        if (optionData == OptionId.PREV_PAGE) {
+            if (currentPage > 0) currentPage--;
+            showBoardList();
+            return;
+        }
+        if (optionData == OptionId.NEXT_PAGE) {
+            currentPage++;
+            showBoardList();
             return;
         }
         if (optionData == OptionId.BACK) {
@@ -172,7 +278,8 @@ public class SKR_BountyBoardBarEvent extends BaseBarEvent {
         }
         if (optionData == OptionId.ACCEPT && selectedSpec != null) {
             BaseHubMission mission = instantiateMission(selectedSpec);
-            mission.setGenRandom(new Random());
+            // Reuse the exact preview seed so the spawned target lands in the system shown in the briefing
+            mission.setGenRandom(new Random(getPreviewSeed(selectedSpec)));
             mission.createAndAbortIfFailed(currentMarket, true);
             if (mission.isMissionCreationAborted()) {
                 text.addPara("The relay packet failed checksum verification — the target signal could not be locked right now.", Misc.getNegativeHighlightColor());
