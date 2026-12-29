@@ -2,9 +2,9 @@ name,id,designation,tech/manufacturer,system id,fleet pts,hitpoints,armor rating
 #HEDONE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Hedone,SKR_hedone,Yacht,High Tech,SKR_timeSplitter,6,2000,200,2000,,150,50,,130,120,100,60,120,175,OMNI,,180,0.4,0.6,,,10,50,40,30,1,,10,15000,1,7,20,180,0.25,6,6,,,,,,,,,COMBAT,"rare_bp, merc",,SKR_hedone_razorback,0.25,0.5,2,2,,220
 #ENDYMION,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Endymion,SKR_endymion,Frigate,High Tech,temporalshell,16,2250,200,3300,,350,70,,150,160,140,110,220,160,FRONT,,300,0.4,0.6,,,7,15,5,10,1,,10,75000,5,8,30,180,0.25,15,15,,,,,,,,,COMBAT,,,SKR_endymion_support,1,0.5,2,2,,202
+Endymion,SKR_endymion,Frigate,High Tech,temporalshell,16,2250,200,3300,,350,70,,150,160,140,110,220,160,FRONT,,300,0.4,0.6,,,7,15,5,10,1,,10,75000,5,8,30,180,0.25,15,15,,,,,,,,,COMBAT,"rare_bp, hightech_bp",,SKR_endymion_support,1,0.5,2,2,,202
 #AUGUR,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Augur,SKR_augur,Frigate,High Tech,SKR_emp,8,750,100,2500,,200,50,,145,175,125,100,200,130,FRONT,,360,0.3,0.6,,,15,25,5,10,1,,10,40000,3,10,25,180,0.25,9,9,,,,,,,,,COMBAT,,,SKR_augur_support,1,0.5,2,2,,205
+Augur,SKR_augur,Frigate,High Tech,SKR_emp,8,750,100,2500,,200,50,,145,175,125,100,200,130,FRONT,,360,0.3,0.6,,,15,25,5,10,1,,10,40000,3,10,25,180,0.25,9,9,,,,,,,,,COMBAT,"rare_bp, hightech_bp",,SKR_augur_support,1,0.5,2,2,,205
 # MARKSMAN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Marksman,SKR_marksman,Strike Destroyer,Low Tech,SKR_reload,9,5500,750,4000,,350,70,,95,150,100,60,90,350,FRONT,,180,0.4,0.9,,,70,100,60,50,2,,9,40000,3,5,20,240,0.25,11,11,,,,,,,,,COMBAT,"rare_bp, merc",,SKR_marksman_support,0.25,0.7,2,3,,220
 # BUTTERFLY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -2,6 +2,8 @@
     "hullFrequency":{
         "hulls":{
             "SKR_hedone":5,
+            "SKR_endymion":1,
+            "SKR_augur":2,
 
             "SKR_aethernium":1,
             "SKR_butterfly":5,
@@ -11,6 +13,8 @@
     "shipsWhenImporting":{
         "hulls":[
             "SKR_hedone",
+            "SKR_endymion",
+            "SKR_augur",
 
             "SKR_aethernium",
             "SKR_butterfly",
@@ -20,6 +24,8 @@
     "knownShips":{
         "hulls":[
             "SKR_hedone",
+            "SKR_endymion",
+            "SKR_augur",
 
             "SKR_butterfly"]},
 
