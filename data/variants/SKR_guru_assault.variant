@@ -1,9 +1,11 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 11,
+    "fluxCapacitors": 20,
     "fluxVents": 30,
     "hullId": "SKR_guru",
-    "hullMods": [],
+    "hullMods": [
+        "hardenedshieldemitter"
+    ],
     "permaMods": [],
     "variantId": "SKR_guru_assault",
     "weaponGroups": [

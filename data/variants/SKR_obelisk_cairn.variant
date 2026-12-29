@@ -1,7 +1,7 @@
 {
     "displayName": "Cairn",
     "fluxCapacitors": 0,
-    "fluxVents": 2,
+    "fluxVents": 11,
     "goalVariant": true,
     "hullId": "SKR_obelisk",
     "hullMods": [

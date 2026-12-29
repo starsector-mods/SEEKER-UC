@@ -1,9 +1,11 @@
 {
     "displayName": "Assault",
-    "fluxCapacitors": 12,
+    "fluxCapacitors": 18,
     "fluxVents": 20,
     "hullId": "SKR_doctrinaire",
-    "hullMods": [],
+    "hullMods": [
+        "fluxbreakers"
+    ],
     "permaMods": [],
     "sMods": [],
     "variantId": "SKR_doctrinaire_assault",

@@ -1,6 +1,6 @@
 {
     "displayName": "Mobile Barrage",
-    "fluxCapacitors": 33,
+    "fluxCapacitors": 47,
     "fluxVents": 50,
     "goalVariant": true,
     "hullId": "SKR_siegfried_abb",
@@ -9,7 +9,8 @@
         "turretgyros",
         "SKR_siegfried_axx",
         "SKR_siegfried_xbx",
-        "SKR_siegfried_xxb"
+        "SKR_siegfried_xxb",
+        "heavyarmor"
     ],
     "permaMods": [],
     "sMods": [],

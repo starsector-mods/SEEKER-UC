@@ -111,8 +111,8 @@ public class SKR_fauchardEffect implements BeamEffectPlugin {
                     }
                     dir.scale((float)Math.random()*200);
                     Vector2f point = Vector2f.sub(beam.getTo(), dir, new Vector2f());
-                    float emp = beam.getWeapon().getDamage().getFluxComponent() * 0.5f;
-                    float dam = beam.getWeapon().getDamage().getDamage() * 0.25f;
+                    float emp = beam.getWeapon().getDamage().getFluxComponent() * 0.25f;
+                    float dam = beam.getWeapon().getDamage().getDamage() * 0.125f;
                     engine.spawnEmpArcPierceShields(
                             beam.getSource(), point, beam.getDamageTarget(), beam.getDamageTarget(),
                             DamageType.ENERGY,

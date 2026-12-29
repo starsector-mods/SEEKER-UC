@@ -1,12 +1,11 @@
 {
     "displayName": "F A L S E - O M E G A",
-    "fluxCapacitors": 39,
+    "fluxCapacitors": 50,
     "fluxVents": 50,
     "hullId": "SKR_nova",
     "hullMods": [
         "hardenedshieldemitter",
         "fluxbreakers",
-        "ML_interferenceWarning",
         "turretgyros",
         "advancedoptics",
         "heavyarmor",

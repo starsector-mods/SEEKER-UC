@@ -40,19 +40,36 @@ public class SKR_painterEffect implements EveryFrameWeaponEffectPlugin {
             return;
         }
         
-        if (weapon.isFiring() && !TARGETS.isEmpty()) {
+        ShipAPI owner = weapon.getShip();
+        if (owner == null || !owner.isAlive() || owner.isHulk()) {
+            if (!TARGETS.isEmpty()) {
+                for (ShipAPI target : TARGETS.keySet()) {
+                    if (target != null) {
+                        unapplyDebuff(target);
+                    }
+                }
+                TARGETS.clear();
+            }
+            return;
+        }
+        
+        if (!TARGETS.isEmpty()) {
             for (Iterator<Map.Entry< ShipAPI , Float >> iter = TARGETS.entrySet().iterator(); iter.hasNext();) {                
                 Map.Entry< ShipAPI , Float > entry = iter.next();
-                if (entry.getValue()-amount<0){
-                    unapplyDebuff(entry.getKey());
+                ShipAPI target = entry.getKey();
+                float remaining = entry.getValue() - amount;
+                if (target == null || !target.isAlive() || target.isHulk() || remaining < 0f){
+                    if (target != null) {
+                        unapplyDebuff(target);
+                    }
                     iter.remove();
                 } else {
                     if(entry.getValue()==1){                        
-                        applyDebuff(entry.getKey());
+                        applyDebuff(target);
                     }
-                    TARGETS.put(entry.getKey(), entry.getValue()-amount);
-                    if(MagicRender.screenCheck(0.1f, entry.getKey().getLocation())){
-                        createVisual(entry.getKey(), entry.getValue());
+                    entry.setValue(remaining);
+                    if(MagicRender.screenCheck(0.1f, target.getLocation())){
+                        createVisual(target, Math.max(0f, Math.min(1f, remaining)));
                     }
                 }
             }

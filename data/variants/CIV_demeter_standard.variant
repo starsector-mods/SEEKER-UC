@@ -2,6 +2,7 @@
     "displayName": "Standard",
     "fluxCapacitors": 0,
     "fluxVents": 40,
+    "goalVariant": true,
     "hullId": "CIV_demeter",
     "hullMods": [
         "magazines"

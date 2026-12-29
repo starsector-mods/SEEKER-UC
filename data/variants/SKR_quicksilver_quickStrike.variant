@@ -2,6 +2,7 @@
     "displayName": "Quick Strike",
     "fluxCapacitors": 50,
     "fluxVents": 41,
+    "goalVariant": true,
     "hullId": "SKR_quicksilver",
     "hullMods": [
         "missleracks"

@@ -1,10 +1,11 @@
 {
     "displayName": "World Eater",
-    "fluxCapacitors": 41,
+    "fluxCapacitors": 48,
     "fluxVents": 50,
     "hullId": "SKR_rampage_R",
     "hullMods": [
-        "advancedshieldemitter"
+        "advancedshieldemitter",
+        "stabilizedshieldemitter"
     ],
     "permaMods": [],
     "sMods": [],

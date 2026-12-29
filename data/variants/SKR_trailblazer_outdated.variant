@@ -2,6 +2,7 @@
     "displayName": "Outdated",
     "fluxCapacitors": 13,
     "fluxVents": 20,
+    "goalVariant": true,
     "hullId": "SKR_trailblazer",
     "hullMods": [
         "heavyarmor",

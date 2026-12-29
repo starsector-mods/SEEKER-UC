@@ -1,6 +1,6 @@
 {
     "displayName": "Defender",
-    "fluxCapacitors": 41,
+    "fluxCapacitors": 50,
     "fluxVents": 50,
     "goalVariant": true,
     "hullId": "SKR_siegfried_bbb",
@@ -8,7 +8,8 @@
         "hardenedshieldemitter",
         "SKR_siegfried_bxx",
         "SKR_siegfried_xbx",
-        "SKR_siegfried_xxb"
+        "SKR_siegfried_xxb",
+        "heavyarmor"
     ],
     "permaMods": [],
     "sMods": [],

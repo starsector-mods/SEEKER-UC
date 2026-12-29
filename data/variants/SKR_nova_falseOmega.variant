@@ -1,6 +1,6 @@
 {
     "displayName": "F A L S E - O M E G A",
-    "fluxCapacitors": 48,
+    "fluxCapacitors": 46,
     "fluxVents": 50,
     "hullId": "SKR_nova",
     "hullMods": [
@@ -9,7 +9,8 @@
         "eccm",
         "magazines",
         "autorepair",
-        "SKR_plagueWarning"
+        "SKR_plagueWarning",
+        "turretgyros"
     ],
     "modules": [
         {

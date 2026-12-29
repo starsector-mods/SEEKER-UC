@@ -2,6 +2,7 @@
     "displayName": "Obscure",
     "fluxCapacitors": 0,
     "fluxVents": 38,
+    "goalVariant": true,
     "hullId": "SKR_onyx",
     "hullMods": [
         "missleracks",

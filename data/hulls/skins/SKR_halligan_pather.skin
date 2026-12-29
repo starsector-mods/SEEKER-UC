@@ -9,13 +9,15 @@
     "baseValueMult":0.8,
 	"fleetPoints":14,
 	"ordnancePoints":150,
+	"suppliesToRecover":23,
+	"suppliesPerMonth":23,
     
     "addHints":[],
     "tags":["rare_bp"],
 	"tech":"Luddic Path",
     "removeWeaponSlots":[],
     "removeEngineSlots":[9,10,11,12,13,14,15,16,17,18],
-    "removeBuiltInMods":["missleracks"],
+    "removeBuiltInMods":[],
     "removeBuiltInWeapons":[
 		"jet0",
 		"jet1",

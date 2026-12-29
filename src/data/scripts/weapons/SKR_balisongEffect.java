@@ -24,6 +24,7 @@ import org.lwjgl.util.vector.Vector2f;
 
 public class SKR_balisongEffect implements EveryFrameWeaponEffectPlugin {
     
+    private static final float MAX_CHARGE = 10f;
     private float overcharge=0, totalCharge=0;
     private final String ID="SKR_overcharge", leftSlot = "LEFT", rightSlot = "RIGHT", leftModule = "MODULE_LEFT", rightModule = "MODULE_RIGHT";
     private final String CHRG = txt("charge");
@@ -283,9 +284,14 @@ public class SKR_balisongEffect implements EveryFrameWeaponEffectPlugin {
             fold=Math.min(1, fold+amount);
                     
             //Charging stats
-            applyCharge(ship,Math.max(0, Math.min(1,overcharge-9)),ID);
+            if (overcharge < MAX_CHARGE) {
+                applyCharge(ship, 1f, ID);
+            } else {
+                unapplyCharge(ship, ID);
+            }
             
         } else if (overcharge>0){
+            float releaseCharge = overcharge;
             overcharge= Math.max(0, overcharge-amount);
             if(ship.getFluxTracker().isOverloadedOrVenting()){
                 overcharge= Math.max(0, overcharge-2*amount);
@@ -295,19 +301,34 @@ public class SKR_balisongEffect implements EveryFrameWeaponEffectPlugin {
             //loop sound
             Global.getSoundPlayer().playLoop("SKR_balisongSystem_active", ship, 1f+overcharge/40, Math.min(1,overcharge/2), ship.getLocation(), ship.getVelocity());
             
-            //release module weapons + free ammo
+            //release module weapons + proportional ammo reload and soft flux dissipation
             if(!activated){
                 activated=true;
+                unapplyCharge(ship, ID);
+
+                float chargeRatio = Math.min(1f, releaseCharge / MAX_CHARGE);
+                if (ship.getFluxTracker() != null) {
+                    float currFlux = ship.getFluxTracker().getCurrFlux();
+                    float hardFlux = ship.getFluxTracker().getHardFlux();
+                    float fluxToClear = Math.min(Math.max(0f, currFlux - hardFlux), currFlux * 0.5f * chargeRatio);
+                    if (fluxToClear > 0f) {
+                        ship.getFluxTracker().decreaseFlux(fluxToClear);
+                    }
+                }
                 
                 if(weaponLeft!=null){
                     weaponLeft.setForceDisabled(false);
                     weaponLeft.setRemainingCooldownTo(0);
-                    weaponLeft.setAmmo(weaponLeft.getMaxAmmo());
+                    int maxAmmo = weaponLeft.getMaxAmmo();
+                    int currAmmo = weaponLeft.getAmmo();
+                    weaponLeft.setAmmo(Math.min(maxAmmo, currAmmo + Math.round(maxAmmo * chargeRatio)));
                 }
                 if(weaponRight!=null){
                     weaponRight.setForceDisabled(false);
                     weaponRight.setRemainingCooldownTo(0);
-                    weaponRight.setAmmo(weaponRight.getMaxAmmo());
+                    int maxAmmo = weaponRight.getMaxAmmo();
+                    int currAmmo = weaponRight.getAmmo();
+                    weaponRight.setAmmo(Math.min(maxAmmo, currAmmo + Math.round(maxAmmo * chargeRatio)));
                 }
             
                 //activation sound
@@ -540,12 +561,15 @@ public class SKR_balisongEffect implements EveryFrameWeaponEffectPlugin {
     
     private void applyCharge (ShipAPI ship, float intensity, String id){
         if (ship == null || ship.getMutableStats() == null) return;
-        ship.getMutableStats().getTimeMult().modifyPercent(id, 20f * intensity);
-        ship.getMutableStats().getDeceleration().modifyPercent(id, 20f * intensity);
-        ship.getMutableStats().getAcceleration().modifyPercent(id, 20f * intensity);
-        ship.getMutableStats().getMaxTurnRate().modifyPercent(id, 20f * intensity);
-        ship.getMutableStats().getTurnAcceleration().modifyPercent(id, 20f * intensity);        
-        ship.getMutableStats().getMaxSpeed().modifyFlat(id, 20f * intensity);
+        ship.getMutableStats().getMaxSpeed().modifyPercent(id, -20f * intensity);
+        ship.getMutableStats().getDeceleration().modifyPercent(id, -20f * intensity);
+        ship.getMutableStats().getAcceleration().modifyPercent(id, -20f * intensity);
+        ship.getMutableStats().getMaxTurnRate().modifyPercent(id, -20f * intensity);
+        ship.getMutableStats().getTurnAcceleration().modifyPercent(id, -20f * intensity);
+
+        ship.getMutableStats().getEnergyRoFMult().modifyPercent(id, -33f * intensity);
+        ship.getMutableStats().getBallisticRoFMult().modifyPercent(id, -33f * intensity);
+        ship.getMutableStats().getMissileRoFMult().modifyPercent(id, -33f * intensity);
     }
     
     private void applyOvercharge (ShipAPI ship, float intensity, String id){

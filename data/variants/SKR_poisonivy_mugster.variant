@@ -2,6 +2,7 @@
     "displayName": "Mugster",
     "fluxCapacitors": 0,
     "fluxVents": 18,
+    "goalVariant": true,
     "hullId": "SKR_poisonivy",
     "hullMods": [
         "missleracks",

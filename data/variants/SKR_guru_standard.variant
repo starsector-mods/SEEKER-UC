@@ -1,6 +1,6 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 3,
+    "fluxCapacitors": 23,
     "fluxVents": 30,
     "hullId": "SKR_guru",
     "hullMods": [

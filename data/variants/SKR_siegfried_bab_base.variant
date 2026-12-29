@@ -6,7 +6,9 @@
     "hullId": "SKR_siegfried_bab",
     "hullMods": [
         "auxiliarythrusters",
-        "fluxbreakers"
+        "fluxbreakers",
+        "heavyarmor",
+        "armoredweapons"
     ],
     "permaMods": [],
     "sMods": [],

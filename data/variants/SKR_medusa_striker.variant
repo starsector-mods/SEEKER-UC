@@ -1,6 +1,6 @@
 {
     "displayName": "Striker",
-    "fluxCapacitors": 2,
+    "fluxCapacitors": 10,
     "fluxVents": 20,
     "hullId": "medusa",
     "hullMods": [

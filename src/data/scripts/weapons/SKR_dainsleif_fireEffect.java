@@ -20,7 +20,7 @@ public class SKR_dainsleif_fireEffect implements EveryFrameWeaponEffectPlugin {
         
         if(!runOnce){
             runOnce=true;
-            if(weapon.getShip().getOriginalOwner()<1 && !weapon.getSlot().isBuiltIn()){
+            if(weapon.getShip().getOriginalOwner()<0 && !weapon.getSlot().isBuiltIn()){
                 SKR_plagueEffect.ApplyPlague(weapon.getShip().getVariant());
             }
         }

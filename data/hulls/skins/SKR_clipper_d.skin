@@ -1,5 +1,5 @@
 {
-    "parts/dmod": 4,
+    "parts/dmod": 2,
     "baseHullId":"SKR_clipper",
     "skinHullId":"SKR_clipper_d",
     "hullName":"Clipper (D)",
@@ -8,6 +8,8 @@
     "fleetPoints":14,
     "ordnancePoints":70,
     "baseValue":25000,
+    "suppliesToRecover":17,
+    "suppliesPerMonth":17,
     "restoreToBaseHull":true,
     "spriteName":"graphics/SEEKER/ships/hidden/SKR_clipper(D).png",
     "removeWeaponSlots":["TURRET"],

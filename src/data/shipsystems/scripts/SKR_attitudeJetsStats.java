@@ -13,13 +13,13 @@ public class SKR_attitudeJetsStats extends BaseShipSystemScript {
     @Override
     public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
 
-        stats.getMaxSpeed().modifyFlat(id, BONUS);
+        stats.getMaxSpeed().modifyFlat(id, BONUS * effectLevel);
         stats.getAcceleration().modifyPercent(id, BONUS*3 * effectLevel);
         stats.getDeceleration().modifyPercent(id, BONUS*3 * effectLevel);
         stats.getTurnAcceleration().modifyFlat(id, BONUS/3 * effectLevel);
         stats.getTurnAcceleration().modifyPercent(id, BONUS*2 * effectLevel);
-        stats.getMaxTurnRate().modifyFlat(id, BONUS/3);
-        stats.getMaxTurnRate().modifyPercent(id, BONUS*2);
+        stats.getMaxTurnRate().modifyFlat(id, BONUS/3 * effectLevel);
+        stats.getMaxTurnRate().modifyPercent(id, BONUS*2 * effectLevel);
 
         if (stats.getEntity() instanceof ShipAPI && false) {
             ShipAPI ship = (ShipAPI) stats.getEntity();

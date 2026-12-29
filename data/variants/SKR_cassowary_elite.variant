@@ -1,7 +1,8 @@
 {
     "displayName": "Elite",
-    "fluxCapacitors": 6,
+    "fluxCapacitors": 15,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_cassowary",
     "hullMods": [
         "targetingunit",

@@ -39,7 +39,7 @@ public class SKR_whiteDwarfSystem implements EveryFrameWeaponEffectPlugin {
     @Override
     public void advance(float amount, CombatEngineAPI engine, WeaponAPI weapon) {
         
-        if(Keyboard.isKeyDown(Keyboard.KEY_RCONTROL)){
+        if(Global.getSettings().isDevMode() && Keyboard.isKeyDown(Keyboard.KEY_RCONTROL)){
                 arrival=false;
             }
         

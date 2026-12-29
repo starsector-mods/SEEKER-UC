@@ -2,6 +2,7 @@
     "displayName": "Cartographer",
     "fluxCapacitors": 0,
     "fluxVents": 16,
+    "goalVariant": true,
     "hullId": "SKR_clipper",
     "hullMods": [
         "eccm",

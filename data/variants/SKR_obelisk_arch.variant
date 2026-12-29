@@ -1,7 +1,7 @@
 {
     "displayName": "Arch",
     "fluxCapacitors": 0,
-    "fluxVents": 5,
+    "fluxVents": 16,
     "goalVariant": true,
     "hullId": "SKR_obelisk",
     "hullMods": [

@@ -1,6 +1,6 @@
 {
     "displayName": "Module",
-    "fluxCapacitors": 25,
+    "fluxCapacitors": 29,
     "fluxVents": 30,
     "hullId": "SKR_nova_right",
     "hullMods": [
@@ -8,7 +8,8 @@
         "autorepair",
         "expanded_deck_crew",
         "turretgyros",
-        "pointdefenseai"
+        "pointdefenseai",
+        "armoredweapons"
     ],
     "permaMods": [],
     "variantId": "SKR_nova_right_moduleB",

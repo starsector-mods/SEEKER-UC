@@ -21,13 +21,14 @@ public class SKR_ravager_hitEffect implements OnHitEffectPlugin {
         
         boolean visible = MagicRender.screenCheck(1, point);
         
-        if(shieldHit){
-            float arc = target.getShield().getActiveArc()*(1-0.06f*projectile.getSource().getMutableStats().getEnergyWeaponDamageMult().getModifiedValue());
+        Color color = COLOR;
+        
+        if(shieldHit && target.getShield() != null){
+            float shrinkMult = Math.min(0.5f, 0.025f * projectile.getSource().getMutableStats().getEnergyWeaponDamageMult().getModifiedValue());
+            float minArc = Math.min(target.getShield().getArc(), 15f);
+            float arc = Math.max(minArc, target.getShield().getActiveArc() * (1f - shrinkMult));
             target.getShield().setActiveArc(arc);
-            COLOR = target.getShield().getInnerColor();
-            if(arc<15){
-                ((ShipAPI)target).getFluxTracker().beginOverloadWithTotalBaseDuration(0.25f);
-            }
+            color = target.getShield().getInnerColor();
         } else if(visible){            
             engine.spawnExplosion(
                     point,
@@ -45,7 +46,7 @@ public class SKR_ravager_hitEffect implements OnHitEffectPlugin {
                     100,
                     0.25f,
                     0.25f,
-                    COLOR
+                    color
             );        
             engine.addHitParticle(
                     point,
@@ -69,7 +70,7 @@ public class SKR_ravager_hitEffect implements OnHitEffectPlugin {
                         7-mult, 
                         1,
                         2/(1+mult),
-                        COLOR
+                        color
                 );
             }
         }

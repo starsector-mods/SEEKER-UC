@@ -8,7 +8,8 @@
         "fluxbreakers",
         "reinforcedhull",
         "turretgyros",
-        "autorepair"
+        "autorepair",
+        "magazines"
     ],
     "modules": [
         {

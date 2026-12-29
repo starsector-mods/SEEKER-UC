@@ -2,6 +2,7 @@
     "displayName": "Nothing Personal",
     "fluxCapacitors": 50,
     "fluxVents": 44,
+    "goalVariant": true,
     "hullId": "SKR_quicksilver",
     "hullMods": [],
     "permaMods": [],

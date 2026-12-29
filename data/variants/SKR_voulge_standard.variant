@@ -1,7 +1,8 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 14,
+    "fluxCapacitors": 24,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_voulge",
     "hullMods": [
         "fluxbreakers",

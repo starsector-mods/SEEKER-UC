@@ -2,6 +2,7 @@
     "displayName": "Highwayman",
     "fluxCapacitors": 0,
     "fluxVents": 4,
+    "goalVariant": true,
     "hullId": "SKR_poisonivy",
     "hullMods": [
         "safetyoverrides"

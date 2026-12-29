@@ -26,6 +26,7 @@ public class SKR_balisongPdEffect implements EveryFrameWeaponEffectPlugin {
             sprite=weapon.getSprite();
             X=sprite.getCenterX();
             Y=sprite.getCenterY();
+            size=sprite.getWidth();
             if (weapon.getShip() != null && weapon.getShip().getWeaponGroupFor(weapon) != null) {
                 ai = weapon.getShip().getWeaponGroupFor(weapon).getAutofirePlugin(weapon);
             }
@@ -48,6 +49,7 @@ public class SKR_balisongPdEffect implements EveryFrameWeaponEffectPlugin {
                 mult=0;
             }
         } else {
+            disabled=false;
             if(mult<1){
                 mult=Math.min(1, mult+amount);
                 sprite.setSize(mult*size, mult*size);

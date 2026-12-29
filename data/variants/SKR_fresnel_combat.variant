@@ -2,6 +2,7 @@
     "displayName": "Combat",
     "fluxCapacitors": 0,
     "fluxVents": 20,
+    "goalVariant": true,
     "hullId": "SKR_fresnel",
     "hullMods": [
         "missleracks",

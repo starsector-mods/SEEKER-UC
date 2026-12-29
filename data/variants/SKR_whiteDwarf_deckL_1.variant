@@ -1,7 +1,7 @@
 {
     "displayName": "Left Deck",
-    "fluxCapacitors": 0,
-    "fluxVents": 20,
+    "fluxCapacitors": 26,
+    "fluxVents": 30,
     "hullId": "SKR_whiteDwarf_deckL",
     "hullMods": [
         "eccm",
@@ -10,7 +10,8 @@
         "advancedoptics",
         "pointdefenseai",
         "turretgyros",
-        "magazines"
+        "magazines",
+        "armoredweapons"
     ],
     "permaMods": [],
     "sMods": [],

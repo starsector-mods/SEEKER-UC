@@ -1,4 +1,22 @@
 {
+	"combatSmallForSmallFleet":{
+            "SKR_hedone_deluxe":3,
+            "SKR_hedone_dreamcaster":3,
+            "SKR_hedone_premium":3,
+            "SKR_hedone_razorback":1,
+
+            "SKR_malet_standard":3,
+            "SKR_malet_support":3,
+            "SKR_malet_assault":2,
+            "SKR_malet_outdated":2,
+            "SKR_malet_p_standard":3,
+            "SKR_malet_p_support":3,
+            "SKR_malet_p_assault":2,
+            "SKR_malet_p_outdated":2,
+            "SKR_malet_lp_standard":3,
+            "SKR_malet_lp_support":3,
+            "SKR_malet_lp_assault":2,
+            "SKR_malet_lp_outdated":2},
 	"combatSmall":{
             "SKR_hedone_deluxe":3,
             "SKR_hedone_dreamcaster":3,
@@ -50,6 +68,11 @@
             "SKR_557_outdated":2,
             "SKR_557_standard":3,
             "SKR_557_support":3,
+
+            "SKR_obelisk_arch":3,
+            "SKR_obelisk_cairn":3,
+            "SKR_obelisk_cenotaphe":2,
+            "SKR_obelisk_dolmen":2,
 
             "SKR_adze_standard":3,
             "SKR_adze_support":3,
@@ -116,14 +139,59 @@
             "SKR_cassowary_standard":3,
             "SKR_cassowary_support":3},
 
+	"carrierSmall":{
+			"SKR_doctrinaire_assault":3,
+			"SKR_doctrinaire_support":3,
+			"SKR_doctrinaire_standard":3},
+
 	"carrierMedium":{
             "SKR_fresnel_combat":2,
             "SKR_fresnel_outdated":5,
             "SKR_fresnel_standard":3,
 
+            "SKR_tumbleweed_assault":2,
+            "SKR_tumbleweed_combat":2,
+            "SKR_tumbleweed_standard":3,
+            "SKR_tumbleweed_support":3,
+
+            "SKR_tumbleweed_p_assault":2,
+            "SKR_tumbleweed_p_combat":2,
+            "SKR_tumbleweed_p_standard":3,
+            "SKR_tumbleweed_p_support":3,
+
 			"SKR_guru_assault":1,
 			"SKR_guru_support":3,
 			"SKR_guru_standard":5},
+
+	"carrierLarge":{
+            "SKR_cassowary_assault":2,
+            "SKR_cassowary_outdated":2,
+            "SKR_cassowary_standard":3,
+            "SKR_cassowary_support":3},
+
+	"fastAttack":{
+            "SKR_hedone_deluxe":3,
+            "SKR_hedone_dreamcaster":3,
+            "SKR_hedone_premium":3,
+            "SKR_hedone_razorback":1,
+
+            "SKR_malet_standard":2,
+            "SKR_malet_assault":3,
+            "SKR_malet_p_standard":2,
+            "SKR_malet_p_assault":3,
+            "SKR_malet_lp_standard":3,
+            "SKR_malet_lp_support":2,
+            "SKR_malet_lp_assault":3,
+            "SKR_malet_lp_outdated":2},
+
+	"escortSmall":{
+            "SKR_hedone_deluxe":3,
+            "SKR_hedone_premium":3,
+
+            "SKR_malet_standard":3,
+            "SKR_malet_support":3,
+            "SKR_malet_p_standard":3,
+            "SKR_malet_p_support":3},
 
 	"personnelMedium":{
             "SKR_obelisk_arch":3,

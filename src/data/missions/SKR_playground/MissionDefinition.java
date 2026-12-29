@@ -61,7 +61,7 @@ public class MissionDefinition implements MissionDefinitionPlugin {
         api.addToFleet(FleetSide.PLAYER, "SKR_cassowaryRH_assault", FleetMemberType.SHIP, false); // Red Hand
         api.addToFleet(FleetSide.PLAYER, "SKR_retiarius_standard", FleetMemberType.SHIP, false); // Retiarius
         api.addToFleet(FleetSide.PLAYER, "SKR_keep_safeguard", FleetMemberType.SHIP, false); // Safeguard
-        api.addToFleet(FleetSide.PLAYER, "SKR_siegfried_base", FleetMemberType.SHIP, false); // Siegfried
+        api.addToFleet(FleetSide.PLAYER, "SKR_siegfried_aaa_base", FleetMemberType.SHIP, false); // Siegfried
         api.addToFleet(FleetSide.PLAYER, "CIV_titanic_standard", FleetMemberType.SHIP, "SAS Titanic VII", false); // Titanic
         api.addToFleet(FleetSide.PLAYER, "SKR_trailblazer_assault", FleetMemberType.SHIP, false); // Trailblazer
         api.addToFleet(FleetSide.PLAYER, "SKR_tumbleweed_standard", FleetMemberType.SHIP, false); // Tumbleweed

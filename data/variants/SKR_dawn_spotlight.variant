@@ -1,7 +1,8 @@
 {
     "displayName": "Spotlight",
-    "fluxCapacitors": 30,
+    "fluxCapacitors": 39,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_dawn",
     "hullMods": [
         "missleracks",

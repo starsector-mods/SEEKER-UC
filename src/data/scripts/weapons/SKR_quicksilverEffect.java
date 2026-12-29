@@ -11,6 +11,7 @@ import com.fs.starfarer.api.combat.DamageType;
 import com.fs.starfarer.api.combat.DamagingProjectileAPI;
 import com.fs.starfarer.api.combat.EveryFrameWeaponEffectPlugin;
 import com.fs.starfarer.api.combat.MissileAPI;
+import com.fs.starfarer.api.combat.ShieldAPI;
 import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.ShipSystemAPI;
@@ -20,10 +21,13 @@ import com.fs.starfarer.api.util.IntervalUtil;
 import data.scripts.util.MagicAnim;
 import data.scripts.util.MagicRender;
 import data.scripts.util.SKR_graphicLibEffects;
+import data.shipsystems.scripts.SKR_pulseStats;
 import java.awt.Color;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import org.lazywizard.lazylib.MathUtils;
 import org.lazywizard.lazylib.VectorUtils;
 import org.lazywizard.lazylib.combat.CombatUtils;
@@ -47,17 +51,17 @@ public class SKR_quicksilverEffect implements EveryFrameWeaponEffectPlugin {
     private final String zapSprite="zap_0";
     private final int zapFrames=8, offsetbX=8, offsetbY=33, offsetdX=4, offsetdY=-10;    
     
-    private final float PULSE_RANGE=1200;
+    private final float PULSE_RANGE=900;
     private float RANGE_MULT;
     
     private final Map<ShipAPI.HullSize,Float> OVERLOAD = new HashMap<>();
     {
-        OVERLOAD.put(HullSize.FIGHTER, 1.5f);
-        OVERLOAD.put(HullSize.FRIGATE, 2f);
-        OVERLOAD.put(HullSize.DESTROYER, 3f);
-        OVERLOAD.put(HullSize.CRUISER, 4f);
-        OVERLOAD.put(HullSize.CAPITAL_SHIP, 5f);
-        OVERLOAD.put(HullSize.DEFAULT, 2f);
+        OVERLOAD.put(HullSize.FIGHTER, 1f);
+        OVERLOAD.put(HullSize.FRIGATE, 1.5f);
+        OVERLOAD.put(HullSize.DESTROYER, 2f);
+        OVERLOAD.put(HullSize.CRUISER, 2.75f);
+        OVERLOAD.put(HullSize.CAPITAL_SHIP, 3.5f);
+        OVERLOAD.put(HullSize.DEFAULT, 1.5f);
     }
     
     @Override
@@ -164,7 +168,8 @@ public class SKR_quicksilverEffect implements EveryFrameWeaponEffectPlugin {
                 } else if(charge==1){
                     pulse=true;
                     GrowPulse=0;
-                    LocPulse = ship.getLocation();
+                    LocPulse = new Vector2f(ship.getLocation());
+                    engine.getCustomData().put(SKR_pulseStats.HIT_SET_KEY_PREFIX + ship.getId(), new HashSet<ShipAPI>());
                     PARTICLESL.beginSelectionFlash();
                     PARTICLESR.beginSelectionFlash();
                     DirGlow=-0.25f;
@@ -207,7 +212,7 @@ public class SKR_quicksilverEffect implements EveryFrameWeaponEffectPlugin {
                             LocPulse, 
                             new Vector2f(),
                             new Vector2f(200f,200f), 
-                            (Vector2f) new Vector2f(3800f,3800f).scale(RANGE_MULT), 
+                            (Vector2f) new Vector2f(2850f,2850f).scale(RANGE_MULT), 
                             rotation, 
                             0,
                             Color.WHITE,
@@ -224,7 +229,7 @@ public class SKR_quicksilverEffect implements EveryFrameWeaponEffectPlugin {
                             LocPulse, 
                             new Vector2f(),
                             new Vector2f(200f,200f), 
-                            (Vector2f) new Vector2f(3800f,3800f).scale(RANGE_MULT), 
+                            (Vector2f) new Vector2f(2850f,2850f).scale(RANGE_MULT), 
                             rotation, 
                             0,
                             Color.WHITE,
@@ -248,6 +253,7 @@ public class SKR_quicksilverEffect implements EveryFrameWeaponEffectPlugin {
             GrowPulse=0;
             DirDoors=-1;
             SYSTEM.setColor(Color.BLACK);
+            engine.getCustomData().remove(SKR_pulseStats.HIT_SET_KEY_PREFIX + ship.getId());
         }        
         
         //DOORS STUFF
@@ -309,24 +315,61 @@ public class SKR_quicksilverEffect implements EveryFrameWeaponEffectPlugin {
                     if(e instanceof ShipAPI){
                         ShipAPI s = (ShipAPI)e;
                         
-                        //ignore self and phased ships
-                        if(s.isPhased() || s==ship){
+                        //ignore self, allies, dead/hulk, and currently phased ships
+                        if(s == ship || !s.isAlive() || s.isPhased() || s.getOwner() == ship.getOwner()){
                             continue;
                         }
                         
-                        //allies get half the damage
-                        if(s.getOwner()==ship.getOwner()){
-                            s.getFluxTracker().beginOverloadWithTotalBaseDuration(0.5f);
-                        } else {
-                            //disable
-                            s.getFluxTracker().beginOverloadWithTotalBaseDuration(OVERLOAD.get(s.getHullSize()));
+                        //track hit targets per activation so each ship is hit once per pulse
+                        String hitKey = SKR_pulseStats.HIT_SET_KEY_PREFIX + ship.getId();
+                        @SuppressWarnings("unchecked")
+                        Set<ShipAPI> hitTargets = (Set<ShipAPI>) engine.getCustomData().get(hitKey);
+                        if (hitTargets == null) {
+                            hitTargets = new HashSet<>();
+                            engine.getCustomData().put(hitKey, hitTargets);
+                        }
+                        if (!hitTargets.add(s)) {
+                            continue;
+                        }
                         
-                            Vector2f loc = MathUtils.getPoint(
-                                    ship.getLocation(),
-                                    ship.getCollisionRadius()-100,
-                                    VectorUtils.getAngle(e.getLocation(),ship.getLocation())+180
+                        Vector2f loc = MathUtils.getPoint(
+                                ship.getLocation(),
+                                Math.max(0f, ship.getCollisionRadius() - 100f),
+                                VectorUtils.getAngle(e.getLocation(), ship.getLocation()) + 180f
+                        );
+                        
+                        boolean shieldUp = s.getShield() != null
+                                && s.getShield().isOn()
+                                && s.getShield().getType() != ShieldAPI.ShieldType.NONE
+                                && s.getShield().getType() != ShieldAPI.ShieldType.PHASE
+                                && s.getShield().isWithinArc(LocPulse);
+                        
+                        if (shieldUp) {
+                            //heavy EMP/flux damage to shields instead of unconditional forced overload
+                            float shieldDmg = 500f + (1f - GrowPulse) * 1000f;
+                            float shieldEmp = 750f + (1f - GrowPulse) * 1500f;
+                            engine.spawnEmpArc(
+                                    ship,
+                                    loc,
+                                    new SimpleEntity(e.getLocation()),
+                                    e,
+                                    DamageType.KINETIC,
+                                    shieldDmg,
+                                    shieldEmp,
+                                    3000,
+                                    "system_emp_emitter_impact",
+                                    (1f - GrowPulse) * 5f + 3f,
+                                    new Color(255,75,150,155),
+                                    new Color(255,150,200,200)
                             );
-
+                        } else {
+                            //unshielded or phase-cloak target: forced overload scaled 1s-3.5s
+                            Float overloadDur = OVERLOAD.get(s.getHullSize());
+                            if (overloadDur == null) {
+                                overloadDur = 1.5f;
+                            }
+                            s.getFluxTracker().beginOverloadWithTotalBaseDuration(overloadDur);
+                            
                             engine.spawnEmpArc(
                                     ship,
                                     loc,

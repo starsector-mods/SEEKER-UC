@@ -8,7 +8,9 @@ import static data.scripts.util.SKR_txt.txt;
 import java.awt.Color;
 
 public class SKR_temporalshellStats extends BaseShipSystemScript {
-    private final float MAX_TIME_MULT = 3f;
+    private final float BASE_TIME_MULT = 2.5f;
+    private final float FLUX_TIME_BONUS = 1.5f;
+    private final float MAX_TIME_MULT = 4.0f;
 
     private final Color JITTER_COLOR = new Color(165,100,255,55);
     private final Color JITTER_UNDER_COLOR = new Color(165,0,90,128);
@@ -47,7 +49,7 @@ public class SKR_temporalshellStats extends BaseShipSystemScript {
         ship.setJitter(this, JITTER_COLOR, jitterLevel, 3, 0, 0 + jitterRangeBonus);
         ship.setJitterUnder(this, JITTER_UNDER_COLOR, jitterLevel, 10, 0f, 7f + jitterRangeBonus);
 
-        float fluxTimeMult = MAX_TIME_MULT + MAX_TIME_MULT*ship.getFluxLevel(); //flux dependent time mult
+        float fluxTimeMult = Math.min(MAX_TIME_MULT, BASE_TIME_MULT + FLUX_TIME_BONUS * ship.getFluxLevel()); //flux dependent time mult, capped at 4.0x
         
         float shipTimeMult = 1f + (fluxTimeMult - 1f) * effectLevel;
         float playerTimeMult = 1f + ((fluxTimeMult/2) - 1f) * effectLevel;

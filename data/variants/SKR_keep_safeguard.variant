@@ -1,6 +1,6 @@
 {
     "displayName": "Safeguard",
-    "fluxCapacitors": 14,
+    "fluxCapacitors": 32,
     "fluxVents": 50,
     "hullId": "SKR_keep",
     "hullMods": [
@@ -8,7 +8,8 @@
         "advancedshieldemitter",
         "auxiliarythrusters",
         "fluxbreakers",
-        "missleracks"
+        "missleracks",
+        "hardenedshieldemitter"
     ],
     "permaMods": [],
     "variantId": "SKR_keep_safeguard",

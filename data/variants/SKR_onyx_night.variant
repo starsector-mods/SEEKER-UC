@@ -1,10 +1,10 @@
 {
     "displayName": "Night",
-    "fluxCapacitors": 0,
+    "fluxCapacitors": 14,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_onyx",
     "hullMods": [
-        "ML_interferenceWarning",
         "fluxbreakers",
         "targetingunit"
     ],

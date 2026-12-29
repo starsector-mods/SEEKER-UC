@@ -111,23 +111,29 @@ public class SKR_glareEffect implements BeamEffectPlugin {
         //PUSHING EFFECT
         
         if(beam.getDamageTarget()!=null){
-            float mult = 1f;
+            float dampPerSec = 1f;
             CombatEntityAPI target = beam.getDamageTarget();
             
             if(target instanceof ShipAPI){
                 if(((ShipAPI)target).isCapital()){
-                    mult=0.25f;
+                    dampPerSec=0.25f;
                 } else if(((ShipAPI)target).isCruiser()){
-                    mult=0.60f;
+                    dampPerSec=0.60f;
                 } else if(((ShipAPI)target).isDestroyer()){
-                    mult=0.85f;
+                    dampPerSec=0.85f;
                 }
             }
             
-            Vector2f pushing = MathUtils.getPoint(new Vector2f(), 1, beam.getWeapon().getCurrAngle()+180);
-            pushing.scale(PUSH * mult * amount);
+            boolean hitShield = target.getShield() != null
+                    && target.getShield().isOn()
+                    && target.getShield().isWithinArc(beam.getTo());
+            if(hitShield){
+                dampPerSec *= 0.5f;
+            }
+            
             Vector2f vel = target.getVelocity();
-            vel.scale(1-mult);
+            float scale = (float) Math.pow(Math.max(0.05f, 1f - dampPerSec), amount);
+            vel.scale(scale);
         }
     }    
 }

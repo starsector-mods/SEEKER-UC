@@ -2,6 +2,7 @@
     "displayName": "Outdated",
     "fluxCapacitors": 21,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_voulge",
     "hullMods": [
         "heavyarmor",

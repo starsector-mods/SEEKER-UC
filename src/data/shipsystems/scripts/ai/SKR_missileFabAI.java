@@ -106,7 +106,7 @@ public class SKR_missileFabAI implements ShipSystemAIScript
                     ship.useSystem();
                 }
             } else {
-                 if (ship.getFluxTracker().getCurrFlux()>=0.9f || need == 0f || 3f*need <= dangerFactor || (dangerFactor >= 3f && need <= 0.9f)){
+                 if (ship.getFluxTracker().getFluxLevel()>=0.9f || need == 0f || 3f*need <= dangerFactor || (dangerFactor >= 3f && need <= 0.9f)){
                     ship.useSystem();
                 }
             }         

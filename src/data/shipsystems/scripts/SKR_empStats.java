@@ -16,21 +16,24 @@ import java.util.List;
 
 public class SKR_empStats extends BaseShipSystemScript {
     
-    private final float RANGE=750, DMG=100, EMP=500;
+    private final float RANGE=750, DMG=40, EMP=200;
+    private static final String FIRED_KEY_PREFIX = "SKR_emp_fired_";
     private final String ACTIVE = txt("emp");
     
     @Override
     public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
         
-        if(effectLevel==1 && !stats.getArmorDamageTakenMult().getMultMods().containsKey(id)){
+        if (!(stats.getEntity() instanceof ShipAPI) || Global.getCombatEngine() == null) {
+            return;
+        }
+        
+        ShipAPI source = (ShipAPI)stats.getEntity();
+        String key = FIRED_KEY_PREFIX + source.getId() + "_" + id;
+        
+        if(effectLevel==1 && !Boolean.TRUE.equals(Global.getCombatEngine().getCustomData().get(key))){
             
-            stats.getArmorDamageTakenMult().modifyMult(id, 1.5f);
+            Global.getCombatEngine().getCustomData().put(key, Boolean.TRUE);
             
-            if (!(stats.getEntity() instanceof ShipAPI) || Global.getCombatEngine() == null) {
-                return;
-            }
-            
-            ShipAPI source = (ShipAPI)stats.getEntity();
             ShipAPI target = findTarget(source);
             
             if(target==null){
@@ -93,7 +96,11 @@ public class SKR_empStats extends BaseShipSystemScript {
 
     @Override
     public void unapply(MutableShipStatsAPI stats, String id) {        
-        stats.getArmorDamageTakenMult().unmodify(id);
+        if (stats.getEntity() instanceof ShipAPI && Global.getCombatEngine() != null) {
+            ShipAPI source = (ShipAPI)stats.getEntity();
+            String key = FIRED_KEY_PREFIX + source.getId() + "_" + id;
+            Global.getCombatEngine().getCustomData().remove(key);
+        }
     }
     
     @Override
@@ -127,6 +134,12 @@ public class SKR_empStats extends BaseShipSystemScript {
         ShipAPI target = ship.getShipTarget();
         if(
                 target!=null 
+                &&
+                target.getOwner()!=ship.getOwner()
+                &&
+                target.isAlive()
+                &&
+                !target.isPhased()
                 && 
                 (!target.isDrone()&&!target.isFighter()) 
                 && 

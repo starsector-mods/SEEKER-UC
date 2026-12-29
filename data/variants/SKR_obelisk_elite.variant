@@ -1,7 +1,7 @@
 {
     "displayName": "Elite",
     "fluxCapacitors": 0,
-    "fluxVents": 6,
+    "fluxVents": 15,
     "hullId": "SKR_obelisk",
     "hullMods": [
         "converted_hangar",

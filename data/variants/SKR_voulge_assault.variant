@@ -2,6 +2,7 @@
     "displayName": "Assault",
     "fluxCapacitors": 0,
     "fluxVents": 47,
+    "goalVariant": true,
     "hullId": "SKR_voulge",
     "hullMods": [
         "missleracks",

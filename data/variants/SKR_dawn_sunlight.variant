@@ -2,10 +2,10 @@
     "displayName": "Sunlight",
     "fluxCapacitors": 44,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_dawn",
     "hullMods": [
-        "targetingunit",
-        "ML_interferenceWarning"
+        "targetingunit"
     ],
     "permaMods": [],
     "variantId": "SKR_dawn_sunlight",

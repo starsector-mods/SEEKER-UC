@@ -1,6 +1,6 @@
 {
     "displayName": "World Eater",
-    "fluxCapacitors": 8,
+    "fluxCapacitors": 30,
     "fluxVents": 50,
     "hullId": "SKR_rampage_L",
     "hullMods": [

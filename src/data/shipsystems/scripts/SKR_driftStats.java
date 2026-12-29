@@ -56,8 +56,8 @@ public class SKR_driftStats extends BaseShipSystemScript {
             stats.getMaxTurnRate().modifyPercent(id, 200f*effectLevel);
             //ship can slightly jump forward
             stats.getMaxSpeed().modifyPercent(id, 500f*effectLevel);
-            stats.getAcceleration().modifyPercent(id, 500f);
-            stats.getDeceleration().modifyPercent(id, 500f);
+            stats.getAcceleration().modifyPercent(id, 500f*effectLevel);
+            stats.getDeceleration().modifyPercent(id, 500f*effectLevel);
             //time drift
             stats.getTimeMult().modifyPercent(id, 1000f*effectLevel);
         }

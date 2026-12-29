@@ -15,7 +15,6 @@ public class SKR_blackoutEMP_effect implements OnHitEffectPlugin {
 
     private final Color CORE_COLOR = new Color(255,175,255,255);
     private final Color FRINGE_COLOR = new Color(255,150,255,200);
-    private Integer arcs = 4;
     
     @Override
     public void onHit(DamagingProjectileAPI projectile, CombatEntityAPI target, Vector2f point, boolean shieldHit, ApplyDamageResultAPI damageResult, CombatEngineAPI engine) {
@@ -31,6 +30,7 @@ public class SKR_blackoutEMP_effect implements OnHitEffectPlugin {
             if(theTarget.getParentStation()!=null){
                 module=true;
             }
+            int arcs = 4;
             //check for templar hull because their special shield isn't recognized as such
             if (theTarget.getHullSpec().getHullId().startsWith("tem_")){  
                 arcs=(int)(arcs*0.5f);                    

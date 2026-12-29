@@ -9,6 +9,8 @@
     "baseValueMult":0.9,
 	"fleetPoints":9,
 	"ordnancePoints":80,
+	"suppliesToRecover":11,
+	"suppliesPerMonth":11,
     "restoreToBaseHull":true,
     "addHints":[],
     "tags":["rare_bp"],

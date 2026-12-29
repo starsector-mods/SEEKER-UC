@@ -2,6 +2,7 @@
     "displayName": "Standard",
     "fluxCapacitors": 0,
     "fluxVents": 24,
+    "goalVariant": true,
     "hullId": "SKR_fresnel",
     "hullMods": [
         "pointdefenseai",

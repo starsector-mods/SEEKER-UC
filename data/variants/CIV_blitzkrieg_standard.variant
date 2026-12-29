@@ -1,7 +1,8 @@
 {
     "displayName": "Standard",
     "fluxCapacitors": 0,
-    "fluxVents": 12,
+    "fluxVents": 26,
+    "goalVariant": true,
     "hullId": "CIV_blitzkrieg",
     "hullMods": [
         "magazines"

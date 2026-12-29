@@ -10,11 +10,11 @@ import static data.scripts.util.SKR_txt.txt;
 public class SKR_redlineStats extends BaseShipSystemScript {
 
 //    public static final float BALLISTIC_BUFF = 0.75f;
-    public final float BALLISTIC_ROF = 1.5f;
+    public final float BALLISTIC_ROF = 1f;
 //    public static final float FLUX_REDUCTION = 0.75f;
-    public final float ENGINE_BUFF = 2f;
+    public final float ENGINE_BUFF = 1f;
 //    public static final float SPEED_DEBUFF = 0.33f;
-    public final int EXTRA_AMMO = 2;
+    public final int EXTRA_AMMO = 1;
 
     @Override
     public void apply(MutableShipStatsAPI stats, String id, State state, float effectLevel) {
@@ -28,8 +28,10 @@ public class SKR_redlineStats extends BaseShipSystemScript {
                             && w.getSpec() != null
                             && w.getSpec().getMaxAmmo() > 0
                             && w.getSpec().getMaxAmmo() != Integer.MAX_VALUE){
-                        int maxAmmo = w.getSpec().getMaxAmmo();
-                        w.setAmmo(maxAmmo <= Integer.MAX_VALUE / EXTRA_AMMO ? maxAmmo * EXTRA_AMMO : Integer.MAX_VALUE);
+                        int maxAmmo = w.getMaxAmmo();
+                        if (maxAmmo > 0 && maxAmmo != Integer.MAX_VALUE) {
+                            w.setAmmo(Math.max(w.getAmmo(), maxAmmo));
+                        }
                         break;
                     }
                 }

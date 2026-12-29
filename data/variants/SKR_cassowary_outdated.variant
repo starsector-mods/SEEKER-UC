@@ -1,7 +1,8 @@
 {
     "displayName": "Outdated",
     "fluxCapacitors": 0,
-    "fluxVents": 19,
+    "fluxVents": 31,
+    "goalVariant": true,
     "hullId": "SKR_cassowary",
     "hullMods": [
         "heavyarmor",

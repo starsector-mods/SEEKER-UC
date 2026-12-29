@@ -5,7 +5,8 @@
     "hullId": "SKR_doctrinaire",
     "hullMods": [
         "targetingunit",
-        "magazines"
+        "magazines",
+        "hardenedshieldemitter"
     ],
     "permaMods": [],
     "sMods": [],

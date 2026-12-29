@@ -1,6 +1,6 @@
 {
     "displayName": "Support",
-    "fluxCapacitors": 5,
+    "fluxCapacitors": 15,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "SKR_bullhorn",

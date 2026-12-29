@@ -2,6 +2,7 @@
     "displayName": "Combat",
     "fluxCapacitors": 0,
     "fluxVents": 15,
+    "goalVariant": true,
     "hullId": "SKR_trailblazer",
     "hullMods": [
         "fluxbreakers",

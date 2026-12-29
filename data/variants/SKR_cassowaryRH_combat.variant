@@ -1,7 +1,8 @@
 {
     "displayName": "Combat",
-    "fluxCapacitors": 0,
-    "fluxVents": 35,
+    "fluxCapacitors": 2,
+    "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_cassowaryRH",
     "hullMods": [
         "targetingunit"

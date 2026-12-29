@@ -24,7 +24,9 @@ public class SKR_marksmanEffect implements EveryFrameWeaponEffectPlugin {
     private final String ID="Reloading Ammo"; 
     private final String RELOAD = txt("reload");
     private final float SUPER_DURATION=4;
-    private final float SUPER_BOOST=200;
+    private final float SUPER_DAMAGE_BOOST=75;
+    private final float SUPER_RANGE_BOOST=50;
+    private final float SUPER_SPEED_BOOST=100;
     private final EnumSet WEAPONS = EnumSet.of(WeaponAPI.WeaponType.ENERGY);
     private final Vector2f cursorUiSize = new Vector2f(48,48);
     private final Map<String,Float> AGGRESSIVENESS = new HashMap<>();
@@ -315,9 +317,9 @@ public class SKR_marksmanEffect implements EveryFrameWeaponEffectPlugin {
     
     private void enableSuperShot(float effect, WeaponAPI weapon){
         //boost main gun stats
-        ship.getMutableStats().getEnergyWeaponRangeBonus().modifyPercent(ID, effect*SUPER_BOOST);
-        ship.getMutableStats().getEnergyWeaponDamageMult().modifyPercent(ID, effect*SUPER_BOOST);
-        ship.getMutableStats().getProjectileSpeedMult().modifyPercent(ID, effect*SUPER_BOOST);
+        ship.getMutableStats().getEnergyWeaponRangeBonus().modifyPercent(ID, effect*SUPER_RANGE_BOOST);
+        ship.getMutableStats().getEnergyWeaponDamageMult().modifyPercent(ID, effect*SUPER_DAMAGE_BOOST);
+        ship.getMutableStats().getProjectileSpeedMult().modifyPercent(ID, effect*SUPER_SPEED_BOOST);
 
         //lock other weapons
         ship.getMutableStats().getBallisticWeaponFluxCostMod().modifyFlat(ID, 10000);

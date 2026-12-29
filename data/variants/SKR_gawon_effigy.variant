@@ -2,6 +2,7 @@
     "displayName": "Effigy",
     "fluxCapacitors": 43,
     "fluxVents": 50,
+    "goalVariant": true,
     "hullId": "SKR_gawon",
     "hullMods": [
         "missleracks",

@@ -1,7 +1,7 @@
 {
     "displayName": "Right Deck",
-    "fluxCapacitors": 0,
-    "fluxVents": 6,
+    "fluxCapacitors": 19,
+    "fluxVents": 30,
     "hullId": "SKR_whiteDwarf_deckR",
     "hullMods": [
         "eccm",

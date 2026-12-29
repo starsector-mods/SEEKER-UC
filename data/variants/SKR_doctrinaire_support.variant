@@ -3,7 +3,9 @@
     "fluxCapacitors": 20,
     "fluxVents": 20,
     "hullId": "SKR_doctrinaire",
-    "hullMods": [],
+    "hullMods": [
+        "fluxdistributor"
+    ],
     "permaMods": [],
     "sMods": [],
     "variantId": "SKR_doctrinaire_support",

@@ -2,6 +2,7 @@
     "displayName": "Scrapper",
     "fluxCapacitors": 0,
     "fluxVents": 28,
+    "goalVariant": true,
     "hullId": "SKR_poisonivy",
     "hullMods": [
         "heavyarmor",

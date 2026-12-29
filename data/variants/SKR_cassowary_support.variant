@@ -2,6 +2,7 @@
     "displayName": "Support",
     "fluxCapacitors": 0,
     "fluxVents": 44,
+    "goalVariant": true,
     "hullId": "SKR_cassowary",
     "hullMods": [
         "targetingunit",

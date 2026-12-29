@@ -1,11 +1,13 @@
 {
     "displayName": "Static Barrage",
-    "fluxCapacitors": 29,
+    "fluxCapacitors": 49,
     "fluxVents": 50,
     "goalVariant": true,
     "hullId": "SKR_siegfried_aab",
     "hullMods": [
-        "heavyarmor"
+        "heavyarmor",
+        "armoredweapons",
+        "autorepair"
     ],
     "permaMods": [],
     "sMods": [],
