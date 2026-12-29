@@ -40,7 +40,7 @@ public class SKR_pullStats extends BaseShipSystemScript {
         FindShipFilter filter = new FindShipFilter() {
             @Override
             public boolean matches(ShipAPI ship) {
-                return (!ship.getEngineController().isFlamedOut()&&!ship.isPhased());
+                return (ship.getEngineController() != null && !ship.getEngineController().isFlamedOut() && !ship.isPhased());
             }
         };
 
@@ -50,28 +50,27 @@ public class SKR_pullStats extends BaseShipSystemScript {
         if (target != null) {
             float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
             float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
-            if (dist > range + radSum) {
+            if (dist > range + radSum || target.getOwner() == ship.getOwner()) {
                 target = null;
             }
-        } else {
-            if (target == null || target.getOwner() == ship.getOwner()) {
-                if (player) {
-                    target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FIGHTER, range, true, filter);
-                } else {
-                    Object test = ship.getAIFlags().getCustom(AIFlags.MANEUVER_TARGET);
-                    if (test instanceof ShipAPI) {
-                        target = (ShipAPI) test;
-                        float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
-                        float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
-                        if (dist > range + radSum) {
-                            target = null;
-                        }
+        }
+        if (target == null || target.getOwner() == ship.getOwner()) {
+            if (player) {
+                target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), HullSize.FIGHTER, range, true, filter);
+            } else {
+                Object test = ship.getAIFlags().getCustom(AIFlags.MANEUVER_TARGET);
+                if (test instanceof ShipAPI) {
+                    target = (ShipAPI) test;
+                    float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
+                    float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
+                    if (dist > range + radSum || target.getOwner() == ship.getOwner()) {
+                        target = null;
                     }
                 }
             }
-            if (target == null) {
-                target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FIGHTER, range, true, filter);
-            }
+        }
+        if (target == null) {
+            target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), HullSize.FIGHTER, range, true, filter);
         }
         return target;
     }

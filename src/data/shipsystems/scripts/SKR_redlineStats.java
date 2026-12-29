@@ -23,8 +23,13 @@ public class SKR_redlineStats extends BaseShipSystemScript {
             if (stats.getEntity() instanceof ShipAPI) {
                 ShipAPI ship = (ShipAPI)stats.getEntity();
                 for(WeaponAPI w : ship.getAllWeapons()){
-                    if(w.getSlot().getSlotSize()== WeaponSize.LARGE){
-                        w.setAmmo(w.getSpec().getMaxAmmo()*EXTRA_AMMO);
+                    if(w.getSlot().getSlotSize() == WeaponSize.LARGE
+                            && w.usesAmmo()
+                            && w.getSpec() != null
+                            && w.getSpec().getMaxAmmo() > 0
+                            && w.getSpec().getMaxAmmo() != Integer.MAX_VALUE){
+                        int maxAmmo = w.getSpec().getMaxAmmo();
+                        w.setAmmo(maxAmmo <= Integer.MAX_VALUE / EXTRA_AMMO ? maxAmmo * EXTRA_AMMO : Integer.MAX_VALUE);
                         break;
                     }
                 }

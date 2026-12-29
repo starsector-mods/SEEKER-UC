@@ -17,7 +17,7 @@ public class SKR_economic extends BaseHullMod {
     
     @Override
     public String getDescriptionParam(int index, ShipAPI.HullSize hullSize) {
-        if (index == 0) return (int)((1-MAINTENANCE_BONUS)*100)+txt("%");
+        if (index == 0) return Math.round((1f-MAINTENANCE_BONUS)*100f)+txt("%");
         return null;
     }
 }

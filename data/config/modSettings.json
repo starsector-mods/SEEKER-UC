@@ -15,7 +15,7 @@
             
             "WEAK":3,
             "MILD":6,
-            "STRONG":12,
+            "STRONG":12
         },
 
         "plague_HSSmult":0.666,	
@@ -43,22 +43,22 @@
 			"SKR_dainsleif":"STRONG",
 			"SKR_fauchard":"STRONG",
 			"SKR_heavyLightstreak":"STRONG",
-			"SKR_sling":"MILD",
+			"SKR_sling":"MILD"
         },
 		
 		"plague_LPC":[
 			
             "SKR_fireant_wing",
 			"SKR_pillbug_wing",
-			"SKR_beetle_wing",
+			"SKR_beetle_wing"
 		],
 	
 		"plaguebearer_warp":{
 			"SKR_keep":"SKR_keep_arrival",
 			"SKR_rampage":"SKR_rampage_arrival",
 			"SKR_whiteDwarf":"SKR_whiteDwarf_arrival",
-			"SKR_cataclysm":"SKR_cataclysm_arrival",
-		},
+			"SKR_cataclysm":"SKR_cataclysm_arrival"
+		}
 	},
 
 	"diableavionics":{	
@@ -71,7 +71,7 @@
 			"SKR_lightstreakMissile",
 			"SKR_slingMissile",
 			"SKR_tuskMissile",
-			"SKR_pdbomb_proj",
+			"SKR_pdbomb_proj"
 		],
 		"missile_immune_derecho": [
 			
@@ -79,8 +79,8 @@
 			
 			"SKR_bullhornDiscard_shot",
 			"SKR_can",
-			"SKR_drill_shot",
-		],
+			"SKR_drill_shot"
+		]
     },
 	
     "MagicLib":{
@@ -90,7 +90,7 @@
             "SKR_ravager":"MILD",
             "SKR_targetPainterSmall":"WEAK",
             "SKR_kaleidoscope":"WEAK",
-            "SKR_gatlingLance":"STRONG",
+            "SKR_gatlingLance":"STRONG"
         },
 		
 	"merged_themes_blacklist":[
@@ -100,8 +100,8 @@
 		"theme_hmi_mess_remnant",
 		"theme_messrem",
 		"theme_domresboss",
-		"theme_domres",
-	],
+		"theme_domres"
+	]
 },
 		
 	"SCY":{
@@ -144,8 +144,8 @@
 			"SKR_cataclysm",
 			"SKR_cultist",
 			"SKR_zealot",
-			"SKR_guru",
-		],
+			"SKR_guru"
+		]
 	},
 
 	"the_vass":{
@@ -156,8 +156,8 @@
 			
 		    
 			"SKR_drill_subshot",
-			"SKR_drill_shot",
-		],
-    },
+			"SKR_drill_shot"
+		]
+    }
 
 }

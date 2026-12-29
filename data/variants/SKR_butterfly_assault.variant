@@ -4,9 +4,7 @@
     "fluxVents": 20,
     "goalVariant": true,
     "hullId": "SKR_butterfly",
-    "hullMods": [
-        "magazines"
-    ],
+    "hullMods": [],
     "permaMods": [],
     "quality": 1,
     "variantId": "SKR_butterfly_assault",

@@ -60,7 +60,7 @@ public class SKR_gravHookStats extends BaseShipSystemScript {
         if(
                 target!=null 
                 && 
-                (!target.isDrone()||!target.isFighter()) 
+                (!target.isDrone() && !target.isFighter()) 
                 && 
                 MathUtils.isWithinRange(ship, target, RANGE)
                 &&

@@ -27,7 +27,7 @@ public class SKR_ramStats extends BaseShipSystemScript {
                 break;
             case ACTIVE:
                 stats.getMaxSpeed().unmodify(id+IN);
-                stats.getMaxTurnRate().unmodify(id+IN);
+                stats.getMaxTurnRate().unmodify(id);
                 stats.getTurnAcceleration().unmodify(id);
                 //charge forward
                 stats.getMaxSpeed().modifyFlat(id, 510);
@@ -40,7 +40,8 @@ public class SKR_ramStats extends BaseShipSystemScript {
                 break;
             case OUT:
                 //regain maneuverability
-                stats.getMaxTurnRate().modifyMult(id, effectLevel);
+                stats.getMaxTurnRate().unmodifyPercent(id);
+                stats.getMaxTurnRate().modifyMult(id, 1f - effectLevel);
                 //end invulnerability
                 stats.getArmorDamageTakenMult().unmodify(id);
                 stats.getHullDamageTakenMult().unmodify(id);

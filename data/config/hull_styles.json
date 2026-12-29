@@ -10,7 +10,7 @@
 		"shieldRingColor":[255,100,50,255],
 		"shieldInnerColor":[255,0,0,10],
 		"fluxVentCoreColor":[100,0,0,50],
-		"fluxVentFringeColor":[150,75,0,75],
+		"fluxVentFringeColor":[150,75,0,75]
 	},
         "PARASITE_TECH":{
 		"hyperspaceJitterColor":[255,50,50,200],
@@ -21,6 +21,6 @@
 		"shieldRingColor":[255,150,50,255],
 		"shieldInnerColor":[255,100,0,50],
 		"fluxVentCoreColor":[100,0,0,50],
-		"fluxVentFringeColor":[150,75,0,75],
-	},
+		"fluxVentFringeColor":[150,75,0,75]
+	}
 }

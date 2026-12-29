@@ -16,11 +16,6 @@
         {
             "autofire": true,
             "mode": "LINKED",
-            "weapons": {}
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
             "weapons": {
                 "WS 001": "vulcan",
                 "WS 002": "vulcan",

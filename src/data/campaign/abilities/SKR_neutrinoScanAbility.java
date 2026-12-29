@@ -142,12 +142,16 @@ public class SKR_neutrinoScanAbility extends BaseToggleAbility {
         phaseAngle = Misc.normalizeAngle(phaseAngle);
         
         //memory stuff
-        String memKey = "$scan_"+fleet.getContainingLocation().getId();
-        MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
-        if(mem.contains(memKey)){
-            scanLevel = mem.getFloat(memKey);
+        if (fleet.getContainingLocation() != null) {
+            String memKey = "$scan_"+fleet.getContainingLocation().getId();
+            MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
+            if(mem.contains(memKey)){
+                scanLevel = mem.getFloat(memKey);
+            } else {
+                scanLevel=0;
+            }
         } else {
-            scanLevel=0;
+            scanLevel = 0;
         }
         
         if (data == null) {

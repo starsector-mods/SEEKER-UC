@@ -119,15 +119,18 @@ public class SKR_voulgeStart extends CustomStart {
                         
                             if(location==null){    
                                 //no suitable planet in this system, lets skip it next time
-                                token.getStarSystem().addTag("skip");      
+                                tokenSystem.addTag("skip");
+                                skipped.add(tokenSystem);
                             } else {                  
-                                //found a planet, remove the now uneeded tag and break the loop
-                                for(StarSystemAPI s : skipped){
-                                    s.removeTag("skip");
-                                }
+                                //found a planet, break the loop and clean up tags below
                                 break;
                             }
                         }
+                    }
+
+                    //remove the now unneeded skip tags regardless of whether a planet was found
+                    for(StarSystemAPI s : skipped){
+                        s.removeTag("skip");
                     }
                     
                     if (location == null) {
@@ -196,6 +199,11 @@ public class SKR_voulgeStart extends CustomStart {
                     
                     //setup the colony                    
                     MarketAPI market = location.getMarket();
+                    if (market == null) {
+                        market = Global.getFactory().createMarket("SKR_voulgeColony", txt("voulge_ColonyName"), 4);
+                        market.setPrimaryEntity(location);
+                        location.setMarket(market);
+                    }
                     market.setSurveyLevel(MarketAPI.SurveyLevel.FULL);
                     
 //                    MarketAPI market = Global.getFactory().createMarket("SKR_voulgeColony", txt("voulge_ColonyName"), 4);
@@ -239,14 +247,16 @@ public class SKR_voulgeStart extends CustomStart {
                     //market.setHasWaystation(true);
                     //market.setHasSpaceport(true);
                     
-                    ColonyExpeditionIntel.createColonyStatic(
-                            market,
-                            (PlanetAPI)location,
-                            Global.getSector().getPlayerFaction(),
-                            false,
-                            true,
-                            4
-                    );
+                    if (location instanceof PlanetAPI) {
+                        ColonyExpeditionIntel.createColonyStatic(
+                                market,
+                                (PlanetAPI)location,
+                                Global.getSector().getPlayerFaction(),
+                                false,
+                                true,
+                                4
+                        );
+                    }
                     
                     market.setName(txt("voulge_ColonyName"));
                     location.setName(txt("voulge_ColonyName"));

@@ -10,6 +10,7 @@ public class SKR_shield extends BaseHullMod {
     
     @Override
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
+        if (ship == null || ship.getShield() == null) return;
         ship.getShield().setRadius(ship.getShieldRadiusEvenIfNoShield(), INNERLARGE, OUTERLARGE);
         ship.getShield().setInnerRotationRate(0.05f);
     }

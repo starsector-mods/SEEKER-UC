@@ -15,7 +15,7 @@ public class SKR_boostStats extends BaseShipSystemScript {
         } else {
             stats.getMaxSpeed().modifyFlat(id, 200f * effectLevel);
         }
-        stats.getAcceleration().modifyMult(id, effectLevel*6);
+        stats.getAcceleration().modifyMult(id, 1f + effectLevel * 5f);
     }
     @Override
     public void unapply(MutableShipStatsAPI stats, String id) {

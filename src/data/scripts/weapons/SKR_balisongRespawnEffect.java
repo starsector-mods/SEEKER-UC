@@ -81,6 +81,8 @@ public class SKR_balisongRespawnEffect implements EveryFrameWeaponEffectPlugin {
             }
         }
 
+        if (ship == null || !ship.isAlive() || ship.isHulk()) return;
+
         // Resolve systemEffect fallback
         if (systemEffect == null && ship != null) {
             if (ship.getCustomData().containsKey("SKR_balisong_systemEffect")) {
@@ -530,7 +532,7 @@ public class SKR_balisongRespawnEffect implements EveryFrameWeaponEffectPlugin {
                 String sideStr = isLeft ? "LEFT" : "RIGHT";
                 engine.maintainStatusForPlayerShip(
                         "balisong_recon_" + sideStr,
-                        "graphics/icons/hullsys/repair.png",
+                        "graphics/icons/hullsys/construction_swarm.png",
                         "REBUILDING: " + (int) Math.ceil(respawnTimer) + "s",
                         sideStr + " MODULE",
                         false

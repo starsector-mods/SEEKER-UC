@@ -411,7 +411,7 @@ This crazy project was commissioned by a small freighter company looking to expa
 ,,,,,,,
 CIV_demeter,SHIP,"A rather unlikely ship: The Demeter is technically a space farm built into the husk of an unfinished Paragon-class battleship. It was an audacious move that unexpectedly paid off since few worlds not controlled by the Luddic Church's have a clean/terraformed enough environment to grow high-quality fruits and vegetables.
 
-It was in cycle 182 that Tri-Tachyon engineer Mark Stanlor (re?)discovered a way to fine-tune shields emitters so that they could filter a star's dangerous radiations while letting light pass through. This could finally allow space culture to become a viable solution for non-terraformed worlds by preventing crop degeneration.
+It was in cycle 182 that Tri-Tachyon engineer Mark Stanlor (re?)discovered a way to fine-tune shields emitters so that they could filter a star's dangerous radiation while letting light pass through. This could finally allow space culture to become a viable solution for non-terraformed worlds by preventing crop degeneration.
 
 At that time, a bottleneck in Paragon class power plant production left several unfinished hulls taking space dust in shipyards. Nobody knows exactly how he managed to get several executives to support his project, but Mark was allowed to buy one of them for a single symbolic credit. He then sold back the fortress shield emitter to finance a general reconversion of the hull into a massive mobile space farm. Using several loopholes in private armed ship legislation, he managed to keep two of the large turrets, but the rest was removed to accommodate a vast flight deck for loading transport shuttle. The large central space was floored, closed by a dome on each side, covered with earth, watered, fertilized, and connected to a massive environmental system to keep the conditions perfect for the cultures.
 
@@ -478,9 +478,9 @@ Activating the system will start charging the effect gauge. That will disable an
 
 The gauge can be charged up to 10s and the full charge can be held until needed, but a partial charge can be used just as well.
 
-Upon deactivation of the system, the ship will enter an ""Overchaged"" mode. For the same time the charge lasted, the weapons will fire faster and the ship will be quicker and vastly more maneuverable. Additionally it will reload up to a full magazine of ammo of the built-in lasers (on top of any charges left) and instantly dissipate up to half the current flux, relative to the charge level.",Special,"Fills an ""overcharge"" gauge expended to vastly increase the ship's performances. Check the codex description for detailed instructions.",,,
+Upon deactivation of the system, the ship will enter an ""Overcharged"" mode. For the same time the charge lasted, the weapons will fire faster and the ship will be quicker and vastly more maneuverable. Additionally it will reload up to a full magazine of ammo of the built-in lasers (on top of any charges left) and instantly dissipate up to half the current flux, relative to the charge level.",Special,"Fills an ""overcharge"" gauge expended to vastly increase the ship's performances. Check the codex description for detailed instructions.",,,
 ,,,,,,,
-SKR_twinShield,SHIP_SYSTEM,The Twin Layer Shield concentrate all shields emitters in a narrower arc to greatly increase the efficiency of damage absorption.,Defense,"Halves the shield's arc, but doubles its efficiency and turn rate.",,,
+SKR_twinShield,SHIP_SYSTEM,The Twin Layer Shield concentrates all shield emitters in a narrower arc to greatly increase the efficiency of damage absorption.,Defense,"Reduces the shield's arc by two-thirds, while doubling its efficiency and quadrupling its turn rate.",,,
 ,,,,,,,
 SKR_phaseteleporter,SHIP_SYSTEM,The ship instantly teleports to a nearby location. Using this system generates some flux. Limited charges,Movement,The ship instantly teleports to any desired nearby location. Generates flux and uses charges.,,,
 ,,,,,,,

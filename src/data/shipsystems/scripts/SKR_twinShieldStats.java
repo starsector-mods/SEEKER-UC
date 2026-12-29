@@ -30,7 +30,7 @@ public class SKR_twinShieldStats extends BaseShipSystemScript {
             return new StatusData(PLUS+(int)Math.round(50*effectLevel)+DAMAGE, false);
         }
         if (index == 1) {
-            return new StatusData(MINUS+(int)Math.round(50*effectLevel)+ARC, false);
+            return new StatusData(MINUS+(int)Math.round(66*effectLevel)+ARC, false);
         }
         return null;
     }

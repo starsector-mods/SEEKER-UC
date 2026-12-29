@@ -141,6 +141,25 @@ public class SKR_derelictCodexIntel extends BaseIntelPlugin {
             // Graceful fallback
         }
 
+        // Award completion milestone once all 8 Legendary Colossi are cataloged
+        if (unlockedEntries.size() >= ALL_DERELICTS.length) {
+            com.fs.starfarer.api.campaign.rules.MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
+            if (!mem.is("$SKR_codex_finale_rewarded", true)) {
+                mem.set("$SKR_codex_finale_rewarded", true);
+                if (Global.getSector().getPlayerStats() != null) {
+                    Global.getSector().getPlayerStats().addStoryPoints(1);
+                    Global.getSector().getPlayerStats().addXP(25000L);
+                }
+                try {
+                    PlaythroughLog.getInstance().addEntry(
+                            new PLTextEntry("Captain's Log [COMPLETE]: Cataloged all eight Legendary Colossi & Prototypes of the Persean Sector.", true)
+                    );
+                } catch (Throwable t) {
+                    // Graceful fallback
+                }
+            }
+        }
+
         // Send intel update
         sendUpdateIfPlayerHasIntel(key, false);
     }
@@ -293,6 +312,16 @@ public class SKR_derelictCodexIntel extends BaseIntelPlugin {
             } else {
                 renderEncryptedPlaceholder(info, derelictKey, width);
             }
+        }
+
+        if (unlockedCount >= ALL_DERELICTS.length) {
+            info.addSectionHeading("CHRONICLE COMPLETE — SECTOR ARCHIVE FINALIZED", Alignment.MID, pad);
+            info.addPara(
+                    "Every legendary prototype and lost colossus rumored across the Persean Sector has been traced, "
+                    + "investigated, and recorded in your captain's archives — from the tragic Titanic VII and Demeter's floating "
+                    + "gardens to the Onyx, Dawn, Voulge, Siegfried, Gawon, and Quicksilver.",
+                    smallPad, Misc.getPositiveHighlightColor()
+            );
         }
     }
 

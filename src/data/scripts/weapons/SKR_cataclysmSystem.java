@@ -211,7 +211,7 @@ public class SKR_cataclysmSystem implements EveryFrameWeaponEffectPlugin {
         Misc.FindShipFilter filter = new Misc.FindShipFilter() {
             @Override
             public boolean matches(ShipAPI ship) {
-                return (!ship.getEngineController().isFlamedOut()&&!ship.isPhased());
+                return (ship.getEngineController() != null && !ship.getEngineController().isFlamedOut() && !ship.isPhased());
             }
         };
 
@@ -221,30 +221,29 @@ public class SKR_cataclysmSystem implements EveryFrameWeaponEffectPlugin {
         if (target != null) {
             float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
             float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
-            if (dist > range + radSum) {
+            if (dist > range + radSum || target.getOwner() == ship.getOwner()) {
                 target = null;
             }
-        } else {
-            if (target == null || target.getOwner() == ship.getOwner()) {
-                if (player) {
-                    target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), ShipAPI.HullSize.FIGHTER, range, true, filter);
-                } else {
-                    Object test = ship.getAIFlags().getCustom(ShipwideAIFlags.AIFlags.MANEUVER_TARGET);
-                    if (test instanceof ShipAPI) {
-                        target = (ShipAPI) test;
-                        float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
-                        float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
-                        if (dist > range + radSum) {
-                            target = null;
-                        }
+        }
+        if (target == null || target.getOwner() == ship.getOwner()) {
+            if (player) {
+                target = Misc.findClosestShipEnemyOf(ship, ship.getMouseTarget(), ShipAPI.HullSize.FIGHTER, range, true, filter);
+            } else {
+                Object test = ship.getAIFlags().getCustom(ShipwideAIFlags.AIFlags.MANEUVER_TARGET);
+                if (test instanceof ShipAPI) {
+                    target = (ShipAPI) test;
+                    float dist = Misc.getDistance(ship.getLocation(), target.getLocation());
+                    float radSum = ship.getCollisionRadius() + target.getCollisionRadius();
+                    if (dist > range + radSum || target.getOwner() == ship.getOwner()) {
+                        target = null;
                     }
                 }
             }
-            if (target == null) {
-                target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), ShipAPI.HullSize.FIGHTER, range, true, filter);
-            }
         }
-        return ship.getShipTarget();
+        if (target == null) {
+            target = Misc.findClosestShipEnemyOf(ship, ship.getLocation(), ShipAPI.HullSize.FIGHTER, range, true, filter);
+        }
+        return target;
     }
     
     private void applyWeightLoss(String id){
@@ -385,7 +384,7 @@ public class SKR_cataclysmSystem implements EveryFrameWeaponEffectPlugin {
                 Global.getSettings().getSprite("fx", "SKR_drill_swoosh"),
                 target,
                 point,
-                new Vector2f((Vector2f)point.scale(0.5f)),
+                new Vector2f(point.x * 0.5f, point.y * 0.5f),
                 new Vector2f(size,size),
                 new Vector2f(size*1.5f,size*1.5f),
                 angle+MathUtils.getRandomNumberInRange(-45,45),

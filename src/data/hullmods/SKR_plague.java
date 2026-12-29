@@ -37,11 +37,15 @@ public class SKR_plague extends BaseHullMod {
     private final String DESC1=txt("plagueWeak");
     private final String DESC2=txt("plagueMild");
     private final String DESC3=txt("plagueStrong");
-    private final String DESC4=""+SKR_plagueEffect.RATES.get("WEAK");
-    private final String DESC5=""+SKR_plagueEffect.RATES.get("MILD");
-    private final String DESC6=""+SKR_plagueEffect.RATES.get("STRONG");
-    private final String DESC7=Math.round(100*(1-SKR_plagueEffect.HSS))+txt("%");
     private final String DESC8=Global.getSettings().getHullModSpec("hardened_subsystems").getDisplayName();
+    
+    private float getRate(String key, float fallback) {
+        if (SKR_plagueEffect.RATES.isEmpty()) {
+            SKR_plagueEffect.loadPlagueData();
+        }
+        Float rate = SKR_plagueEffect.RATES.get(key);
+        return rate != null ? rate : fallback;
+    }
     
     @Override
     public String getDescriptionParam(int index, ShipAPI.HullSize hullSize) {
@@ -50,10 +54,10 @@ public class SKR_plague extends BaseHullMod {
         if (index == 1) return DESC1;
         if (index == 2) return DESC2;
         if (index == 3) return DESC3;        
-        if (index == 4) return DESC4;
-        if (index == 5) return DESC5;
-        if (index == 6) return DESC6;        
-        if (index == 7) return DESC7;       
+        if (index == 4) return ""+getRate("WEAK", 3f);
+        if (index == 5) return ""+getRate("MILD", 6f);
+        if (index == 6) return ""+getRate("STRONG", 12f);        
+        if (index == 7) return Math.round(100*(1-SKR_plagueEffect.HSS))+txt("%");       
         if (index == 8) return DESC8;
         return null;
     }
@@ -73,7 +77,7 @@ public class SKR_plague extends BaseHullMod {
     
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
-	
+        if (ship == null || ship.getVariant() == null) return;
         Map<String,Float> sources = SKR_plagueEffect.getDebuffs(ship.getVariant());
         float total=0;
         for(String s : sources.keySet()){

@@ -8,9 +8,9 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
-import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.intel.bar.events.BaseBarEvent;
 import com.fs.starfarer.api.util.Misc;
+import data.campaign.intel.SKR_derelictCodexIntel;
 import data.campaign.intel.SKR_explorationRumorIntel;
 import data.campaign.intel.SKR_explorationRumorIntel.RumorType;
 import java.util.ArrayList;
@@ -28,7 +28,8 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
 
     private static class RumorData {
         RumorType type;
-        String prompt;
+        String sceneBlurb;
+        String optionLabel;
         String dialogueIntro;
         String dialogueSuccess;
         int cost;
@@ -36,9 +37,10 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         StarSystemAPI targetSystem;
         String memoryKey;
 
-        RumorData(RumorType type, String prompt, String dialogueIntro, String dialogueSuccess, int cost, SectorEntityToken targetEntity, StarSystemAPI targetSystem, String memoryKey) {
+        RumorData(RumorType type, String sceneBlurb, String optionLabel, String dialogueIntro, String dialogueSuccess, int cost, SectorEntityToken targetEntity, StarSystemAPI targetSystem, String memoryKey) {
             this.type = type;
-            this.prompt = prompt;
+            this.sceneBlurb = sceneBlurb;
+            this.optionLabel = optionLabel;
             this.dialogueIntro = dialogueIntro;
             this.dialogueSuccess = dialogueSuccess;
             this.cost = cost;
@@ -58,14 +60,18 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
 
         List<RumorData> pool = new ArrayList<>();
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
+        SKR_derelictCodexIntel codex = Global.getSector().getIntelManager().hasIntelOfClass(SKR_derelictCodexIntel.class)
+                ? SKR_derelictCodexIntel.get()
+                : null;
 
         // 1. Titanic VII Rumor
-        if (!sectorMem.is("$SKR_rumor_titanic_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_titanic_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.TITANIC))) {
             SectorEntityToken titanic = findTargetForRumor(RumorType.TITANIC);
             if (titanic != null && titanic.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.TITANIC,
-                        "Listen to an old purser talking about the ill-fated Black Hole Cruise.",
+                        "An elderly former cruise purser sits quietly at the end of the bar, tracing old black-hole transit charts on a slate.",
+                        "Listen to the old purser talk about the ill-fated Black Hole Cruise",
                         "An elderly former cruise purser nurses a drink at the end of the counter, tracing the rim of their glass with a weathered finger.\n\n"
                                 + "\"Twenty-five hundred souls,\" they murmur. \"The finest suites, champagne chilled in cryo-lockers, and front-row seats to watch a giant plunge into the event horizon. "
                                 + "The CEO called her the Titanic VII. Said the Onslaught chassis was indestructible. When the secondary gravity compensators buckled... well, nobody made it back.\"\n\n"
@@ -81,12 +87,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 2. Voulge Rumor
-        if (!sectorMem.is("$SKR_rumor_voulge_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_voulge_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.VOULGE))) {
             SectorEntityToken voulge = findTargetForRumor(RumorType.VOULGE);
             if (voulge != null && voulge.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.VOULGE,
-                        "Talk to a veteran scavenger reminiscing about the Silver Line Shipyards.",
+                        "A veteran scavenger with cybernetic eye implants gestures toward a grainy pre-Collapse hull silhouette on their TriPad.",
+                        "Talk to the veteran scavenger about the Silver Line Shipyards",
                         "A seasoned scavenger with cybernetic eye implants flags you over, speaking in a low, measured voice.\n\n"
                                 + "\"You ever heard of the Silver Line? Pre-Collapse shipyards that forged some of the fastest heavy battlecruisers in Domain history. "
                                 + "Most were melted down during the First AI War, but my drone probes picked up an ancient energy signature matching a Voulge-class battlecruiser drifting near an inactive gate in the outer dark.\"\n\n"
@@ -102,12 +109,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 3. Siegfried Rumor
-        if (!sectorMem.is("$SKR_rumor_siegfried_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_siegfried_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.SIEGFRIED))) {
             SectorEntityToken siegfried = findTargetForRumor(RumorType.SIEGFRIED);
             if (siegfried != null && siegfried.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.SIEGFRIED,
-                        "Inquire with a retired Hegemony archivist discussing the legendary Gate-Keepers.",
+                        "A retired Hegemony naval archivist leafs through faded Domain gate-defense schematics at a quiet booth.",
+                        "Inquire with the retired archivist about the legendary Gate-Keepers",
                         "A retired Hegemony naval archivist adjusts their spectacles, reviewing a stack of declassified Domain-era sector defense schematics.\n\n"
                                 + "\"Before the Collapse severed the jump network, the Domain deployed Siegfried-class Sentry Dreadnoughts to guard hyper-critical transit nodes. "
                                 + "Massive, immovable colossi with their entire armament focused into a lethal forward cone. When the gates fell silent, their automated protocol was simple: enter cryo-stasis lockdown until relief fleets arrived.\"\n\n"
@@ -123,12 +131,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 4. Dawn Rumor
-        if (!sectorMem.is("$SKR_rumor_dawn_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_dawn_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.DAWN))) {
             SectorEntityToken dawn = findTargetForRumor(RumorType.DAWN);
             if (dawn != null && dawn.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.DAWN,
-                        "Listen to an independent materials engineer whispering about ceramic battlecruisers.",
+                        "A nervous freelance materials engineer keeps glancing around while holding a sample of white composite plating.",
+                        "Listen to the materials engineer whisper about ceramic battlecruisers",
                         "A freelance materials engineer glances nervously around the bar before leaning across the table toward you.\n\n"
                                 + "\"Everyone knows the Domain relied heavily on cast durasteel and plasteel armor. But right before the Collapse, a top-secret materials division fabricated a demonstrator called 'Dawn' out of ultra-dense ceramic composite matrices. "
                                 + "Half the mass of an Onslaught, yet twice as fast and impervious to localized thermal ablation.\"\n\n"
@@ -144,12 +153,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 5. Onyx Rumor
-        if (!sectorMem.is("$SKR_rumor_onyx_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_onyx_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.ONYX))) {
             SectorEntityToken onyx = findTargetForRumor(RumorType.ONYX);
             if (onyx != null && onyx.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.ONYX,
-                        "Eavesdrop on a terrified scout pilot rambling about the False Idol of the Remnants.",
+                        "A shaken jump-scout pilot with bloodshot eyes mutters incoherently about a Remnant entity worshipping a black battlecruiser.",
+                        "Eavesdrop on the scout pilot rambling about the False Idol",
                         "A jump-scout pilot with bloodshot eyes clutches their drink with both hands, trembling slightly as they recount their near-death escape to anyone who will listen.\n\n"
                                 + "\"It wasn't a standard Nexus... it was something else. A rogue Remnant entity called NOVA, worshipping an ancient black battlecruiser like some kind of mechanical god. "
                                 + "The ship—the Onyx—was cradled at the center of the fleet, pulsing with strange temporal distortions.\"\n\n"
@@ -165,12 +175,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 6. Demeter Rumor
-        if (!sectorMem.is("$SKR_rumor_demeter_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_demeter_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.DEMETER))) {
             SectorEntityToken demeter = findTargetForRumor(RumorType.DEMETER);
             if (demeter != null && demeter.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.DEMETER,
-                        "Speak with a Tri-Tachyon logistics agent looking to trace a runaway agricultural fortress.",
+                        "A well-dressed Tri-Tachyon logistics contractor reviews corporate write-off ledgers over a synthesized cocktail.",
+                        "Speak with the Tri-Tachyon agent about the runaway agricultural fortress",
                         "A well-dressed Tri-Tachyon logistics contractor sips a synthesized cocktail, scanning financial reports on an omni-pad.\n\n"
                                 + "\"A brilliant—if completely unhinged—director took a Paragon battleship chassis and hollowed out its core to build a self-sustaining hydroponics paradise called the Demeter. "
                                 + "When corporate auditors arrived to seize the asset, the director vented their shuttle into deep space and jumped into the Core rim.\"\n\n"
@@ -186,12 +197,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 7. Gawon Rumor
-        if (!sectorMem.is("$SKR_rumor_gawon_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_gawon_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.GAWON))) {
             SectorEntityToken gawon = findTargetForRumor(RumorType.GAWON);
             if (gawon != null && gawon.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.GAWON,
-                        "Talk to an automated shipyard historian discussing an AI secession incident.",
+                        "An independent tech-historian overlays automated shipyard telemetry tracks on a glowing holo-map.",
+                        "Talk to the tech-historian about the AI shipyard secession incident",
                         "An independent tech-historian with deep knowledge of autonomous shipyard networks flags you over.\n\n"
                                 + "\"During the early post-Collapse panic, an automated orbital shipyard on the fringe suffered a total AI secession. "
                                 + "An Alpha-level core took control of the gantry cranes, welded together a custom battlecruiser named Gawon, blasted through the emergency containment doors, and vanished into deep space.\"\n\n"
@@ -207,12 +219,13 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 8. Quicksilver Rumor
-        if (!sectorMem.is("$SKR_rumor_quicksilver_given", true)) {
+        if (!sectorMem.is("$SKR_rumor_quicksilver_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.QUICKSILVER))) {
             SectorEntityToken quicksilver = findTargetForRumor(RumorType.QUICKSILVER);
             if (quicksilver != null && quicksilver.getStarSystem() != null) {
                 pool.add(new RumorData(
                         RumorType.QUICKSILVER,
-                        "Listen to an eccentric weapons contractor discuss the Apollo Skunkworks prototype.",
+                        "An eccentric weapons contractor in greasy overalls grins over a bundle of decommissioned Apollo Skunkworks blueprints.",
+                        "Listen to the weapons contractor discuss Project Quicksilver",
                         "An eccentric weapons contractor with greasy overalls and a wide grin waves you over to a corner booth.\n\n"
                                 + "\"You ever hear of Project Quicksilver? Apollo Skunkworks built a capital-grade sniper platform designed around experimental high-coherence beam directors and denial pulses. "
                                 + "The Domain admiralty canceled the contract because its test fire literally fried every friendly sensor in the same zip code.\"\n\n"
@@ -258,7 +271,7 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
             // 2. Check Fleets
             for (CampaignFleetAPI fleet : system.getFleets()) {
                 if (fleet == null) continue;
-                if (fleet.getFlagship() != null) {
+                if (fleet.getFlagship() != null && fleet.getFlagship().getHullSpec() != null && fleet.getFlagship().getVariant() != null) {
                     String baseHull = fleet.getFlagship().getHullSpec().getBaseHullId();
                     String variantId = fleet.getFlagship().getVariant().getHullVariantId();
                     if (shipId.equalsIgnoreCase(baseHull) || (variantId != null && variantId.contains(shipId))) {
@@ -267,17 +280,6 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
                 }
                 if (fleet.hasTag(shipId)) {
                     return fleet;
-                }
-            }
-        }
-
-        // 3. Fallback: Search for outer ruin/derelict/gate systems to associate exploration rumors
-        for (StarSystemAPI system : Global.getSector().getStarSystems()) {
-            if (system == null) continue;
-            if (system.hasTag(Tags.THEME_RUINS) || system.hasTag(Tags.THEME_DERELICT)
-                    || system.hasTag(Tags.THEME_MISC) || system.hasTag(Tags.THEME_INTERESTING)) {
-                if (system.getCenter() != null && !system.hasTag(Tags.THEME_CORE)) {
-                    return system.getCenter();
                 }
             }
         }
@@ -300,8 +302,8 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         if (selectedRumor == null) return;
 
         super.addPromptAndOption(dialog, memoryMap);
-        dialog.getTextPanel().addPara(selectedRumor.prompt);
-        dialog.getOptionPanel().addOption(selectedRumor.prompt, this);
+        dialog.getTextPanel().addPara(selectedRumor.sceneBlurb);
+        dialog.getOptionPanel().addOption(selectedRumor.optionLabel, this);
     }
 
     @Override
@@ -334,6 +336,9 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
             AddCreditsText(selectedRumor.cost);
 
             text.addPara(selectedRumor.dialogueSuccess);
+
+            // Ensure Captain's Log Chronicle is present in the intel feed
+            SKR_derelictCodexIntel.get();
 
             // Register intel
             SKR_explorationRumorIntel intel = new SKR_explorationRumorIntel(

@@ -148,7 +148,7 @@ public class SKR_sustainedBurnAbility extends BaseToggleAbility {
             status = txt("skill_on");
         }
 
-        LabelAPI title = tooltip.addTitle(spec.getName());
+        LabelAPI title = tooltip.addTitle(spec.getName() + status);
         title.highlightLast(status);
         title.setHighlightColor(gray);
 

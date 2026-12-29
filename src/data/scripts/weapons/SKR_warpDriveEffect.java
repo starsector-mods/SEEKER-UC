@@ -337,16 +337,18 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
                 offset = MathUtils.getRandomPointInCircle(location, 25+175*intensity);
             }
             
-            MagicLensFlare.createSharpFlare(
-                    engine,
-                    engine.getPlayerShip(),
-                    offset,
-                    MathUtils.getRandomNumberInRange(2, 3+3*intensity),
-                    MathUtils.getRandomNumberInRange(50, 100+350*intensity),
-                    0,
-                    new Color(50,0,150),
-                    Color.RED
-            );
+            if (engine.getPlayerShip() != null) {
+                MagicLensFlare.createSharpFlare(
+                        engine,
+                        engine.getPlayerShip(),
+                        offset,
+                        MathUtils.getRandomNumberInRange(2, 3+3*intensity),
+                        MathUtils.getRandomNumberInRange(50, 100+350*intensity),
+                        0,
+                        new Color(50,0,150),
+                        Color.RED
+                );
+            }
             
             engine.addHitParticle(
                     offset,
@@ -363,7 +365,9 @@ public class SKR_warpDriveEffect implements EveryFrameWeaponEffectPlugin {
         }
         
         //AMBIENCE SOUND
-        Global.getSoundPlayer().playLoop("SKR_arrival_shadow", engine.getPlayerShip(), 1, 1, location, new Vector2f());
+        if (engine.getPlayerShip() != null) {
+            Global.getSoundPlayer().playLoop("SKR_arrival_shadow", engine.getPlayerShip(), 1, 1, location, new Vector2f());
+        }
     }
     
     

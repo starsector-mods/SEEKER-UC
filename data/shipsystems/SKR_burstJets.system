@@ -8,8 +8,8 @@
 	"engineGlowColor":[75,125,255,255],
 	"engineGlowContrailColor":[100,165,255,25],
 	"engineGlowLengthMult":2,
-	"engineGlowWidthMult":0.66f,
-	"engineGlowGlowMult":1f,
+	"engineGlowWidthMult":0.66,
+	"engineGlowGlowMult":1,
 	
 	"flameoutOnImpactChance":0,
 
@@ -18,7 +18,7 @@
 
 	"useSound":"SKR_burstJet_start",
 	"loopSound":"SKR_burstJet_loop",
-	"deactivateSound":"SKR_burstJet_out",
+	"deactivateSound":"SKR_burstJet_stop",
 	"outOfUsesSound":"engine_disabled",
 
 	"aiHints":{

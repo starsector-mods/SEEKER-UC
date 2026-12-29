@@ -140,25 +140,30 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
             }
             
             //pick closest to the core
-            float distance=999999999;
-            CampaignFleetAPI selected=null;
-            CampaignFleetAPI backup=stations.get(0);
+            float selectedDist = Float.MAX_VALUE;
+            float backupDist = Float.MAX_VALUE;
+            CampaignFleetAPI selected = null;
+            CampaignFleetAPI backup = stations.get(0);
             for(CampaignFleetAPI station : stations){
+                boolean blacklisted = false;
                 for(String theme : blacklist){
-                    if(!station.getStarSystem().hasTag(theme)){
-                        //try to avoid blackholes and pulsars but keep as a backup
-                        if(station.getStarSystem().getStar() != null && (station.getStarSystem().getStar().getSpec().isPulsar()||station.getStarSystem().getStar().getSpec().isBlackHole())){
-                            float dist=MathUtils.getDistanceSquared(station.getStarSystem().getLocation(), new Vector2f());
-                            if(dist<distance){
-                                distance=dist;
-                                backup=station;
-                            }
-                        } else {
-                            float dist=MathUtils.getDistanceSquared(station.getStarSystem().getLocation(), new Vector2f());
-                            if(dist<distance){
-                                distance=dist;
-                                selected=station;
-                            }
+                    if(station.getStarSystem().hasTag(theme)){
+                        blacklisted = true;
+                        break;
+                    }
+                }
+                if(!blacklisted){
+                    float dist = MathUtils.getDistanceSquared(station.getStarSystem().getLocation(), new Vector2f());
+                    //try to avoid blackholes and pulsars but keep as a backup
+                    if(station.getStarSystem().getStar() != null && (station.getStarSystem().getStar().getSpec().isPulsar()||station.getStarSystem().getStar().getSpec().isBlackHole())){
+                        if(dist < backupDist){
+                            backupDist = dist;
+                            backup = station;
+                        }
+                    } else {
+                        if(dist < selectedDist){
+                            selectedDist = dist;
+                            selected = station;
                         }
                     }
                 }
@@ -972,6 +977,8 @@ public class SKR_seekerGen implements SectorGeneratorPlugin {
         );
         demeter.setDiscoverable(false);
         demeter.addTag(Tags.NEUTRINO);
+        demeter.addTag("CIV_demeter");
+        demeter.getMemoryWithoutUpdate().set("$SKR_demeterFleet", true);
         demeter.getFlagship().getVariant().addTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
         Global.getSector().getMemoryWithoutUpdate().set("$SKR_demeter", false);
     }

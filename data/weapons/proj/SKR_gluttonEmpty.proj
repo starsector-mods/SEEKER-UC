@@ -1,5 +1,5 @@
 {
-	"id":"SKR_gluttonempty",
+	"id":"SKR_gluttonEmpty",
 	"specClass":"missile",	
 	"missileType":"MISSILE",
 	"sprite":"graphics/SEEKER/missiles/plague/SKR_glutton_empty.png",

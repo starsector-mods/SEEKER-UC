@@ -49,8 +49,9 @@ public class SKR_timeSplitterStats extends BaseShipSystemScript {
 
         
         
-        float shipTimeMult = MAX_TIME_MULT * ship.getMutableStats().getSystemRegenBonus().getBonusMult();
-        shipTimeMult = 1f + (shipTimeMult - 1f) * effectLevel;
+        float maxShipTimeMult = MAX_TIME_MULT * ship.getMutableStats().getSystemRegenBonus().getBonusMult();
+        float shipTimeMult = 1f + (maxShipTimeMult - 1f) * effectLevel;
+        float playerTimeMult = 1f + ((maxShipTimeMult / 2f) - 1f) * effectLevel;
         
         //ship go faster
         stats.getTimeMult().modifyMult(id, shipTimeMult);
@@ -58,8 +59,7 @@ public class SKR_timeSplitterStats extends BaseShipSystemScript {
         if (Global.getCombatEngine() != null) {
             if (player) {
                 //player go half speed
-                float playerTimeMult = 1/(shipTimeMult/2);
-                Global.getCombatEngine().getTimeMult().modifyMult(id, playerTimeMult);
+                Global.getCombatEngine().getTimeMult().modifyMult(id, 1f / playerTimeMult);
             } else {
                 Global.getCombatEngine().getTimeMult().unmodify(id);
             }

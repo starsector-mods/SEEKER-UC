@@ -2,12 +2,12 @@
     "startShipsSuper":[
         ["SKR_hedone_premium", "mercury_Standard"],
         ["SKR_endymion_standard", "mercury_PD"],
-        ["SKR_augur_standard", "mercury_Attack"],
+        ["SKR_augur_standard", "mercury_Attack"]
     ],
 
     "startShipsCombatSmall":[
-      ["SKR_butterfly_standard", "wolf_CS", "omen_PD"],
-    ],
+      ["SKR_butterfly_standard", "wolf_CS", "omen_PD"]
+    ]
 	
     
 }

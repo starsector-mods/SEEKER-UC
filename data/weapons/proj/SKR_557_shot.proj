@@ -8,7 +8,7 @@
 	"hitGlowRadius":50,
 	"width":6,
 	"fadeTime":0.1,
-	"fringeColor":[200,75,00,255],
+	"fringeColor":[200,75,0,255],
 	"coreColor":[255,255,255,255],	
 	"textureScrollSpeed":64.0,
 	"pixelsPerTexel":5.0,

@@ -15,7 +15,7 @@ public class SKR_module extends BaseHullMod {
         }
         
         //engines
-        if(!ship.getEngineController().getShipEngines().isEmpty()){
+        if(ship.getEngineController() != null && parent.getEngineController() != null && !ship.getEngineController().getShipEngines().isEmpty()){
             if(parent.getEngineController().isAccelerating()){
                 ship.giveCommand(ShipCommand.ACCELERATE, null, 0);
             } else if(parent.getEngineController().isAcceleratingBackwards()){
@@ -28,7 +28,7 @@ public class SKR_module extends BaseHullMod {
                 ship.giveCommand(ShipCommand.STRAFE_RIGHT, null, 0);
             }
 
-            if(parent.getSystem().isActive()){
+            if(parent.getSystem() != null && parent.getSystem().isActive()){
                 float level = parent.getSystem().getEffectLevel();
                 ship.getEngineController().fadeToOtherColor(0, new Color(100,255,100,255), new Color(100,255,100,255), level, 1);
                 ship.getEngineController().extendFlame(0, 1+level, 1+level, 1+0.5f*level);

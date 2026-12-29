@@ -256,6 +256,7 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
 
                 tooltip.addPara(BaseIntelPlugin.INDENT + str, initPad);
                 initPad = 0f;
+                j++;
             }
         }
         addIncompatibleToTooltip(tooltip, expanded);

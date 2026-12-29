@@ -7,11 +7,14 @@ import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.impl.campaign.rulecmd.BaseCommandPlugin;
 import com.fs.starfarer.api.util.Misc;
 import data.campaign.intel.SKR_derelictCodexIntel;
+import data.campaign.intel.SKR_plagueDossierIntel;
 import java.awt.Color;
 import java.util.List;
 import java.util.Map;
 
 public class SKR_showDerelictLog extends BaseCommandPlugin {
+
+    private static final long FIRST_READ_XP = 2500L;
 
     @Override
     public boolean execute(String ruleId, InteractionDialogAPI dialog, List<Misc.Token> params, Map<String, MemoryAPI> memoryMap) {
@@ -27,6 +30,7 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
         Color gray = Misc.getGrayColor();
 
         if ("titanic".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.TITANIC);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.TITANIC);
             text.addPara("==================================================", gray);
             text.addPara("BLACK HOLE LINE — BHL TITANIC VII VOYAGE RECORDER", highlight);
@@ -49,9 +53,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     gray);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "titanic", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("onyx".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.ONYX);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.ONYX);
             text.addPara("==================================================", gray);
             text.addPara("TRI-TACHYON SKUNKWORKS — PROJECT 'FALSE IDOL' LOG", highlight);
@@ -70,9 +75,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     gray);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "onyx", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("siegfried".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.SIEGFRIED);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.SIEGFRIED);
             text.addPara("==================================================", gray);
             text.addPara("DOMAIN HEAVY NAVAL COMMAND — GATE-KEEPER PROTOCOL", highlight);
@@ -90,9 +96,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     good);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "siegfried", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("voulge".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.VOULGE);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.VOULGE);
             text.addPara("==================================================", gray);
             text.addPara("SILVER LINE NAVAL ARCHIVE — III CAUSALITY IS A MYTH", highlight);
@@ -107,9 +114,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     bad);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "voulge", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("dawn".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.DAWN);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.DAWN);
             text.addPara("==================================================", gray);
             text.addPara("DOMAIN MATERIALS PROVING GROUND — DAWN PROTOTYPE", highlight);
@@ -124,9 +132,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     good);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "dawn", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("demeter".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.DEMETER);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.DEMETER);
             text.addPara("==================================================", gray);
             text.addPara("DEMETER BIOSPHERE CITADEL — CHIEF ARCHITECT'S LOG", highlight);
@@ -145,9 +154,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     gray);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "demeter", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("gawon".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.GAWON);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.GAWON);
             text.addPara("==================================================", gray);
             text.addPara("AUTOMATED SHIPYARD VAULT 07 — TRANSCRIPT OF SECESSION", highlight);
@@ -166,9 +176,10 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     highlight);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "gawon", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("quicksilver".equalsIgnoreCase(logType)) {
+            boolean newlyUnlocked = !SKR_derelictCodexIntel.get().isUnlocked(SKR_derelictCodexIntel.QUICKSILVER);
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.QUICKSILVER);
             text.addPara("==================================================", gray);
             text.addPara("APOLLO SKUNKWORKS — PROJECT QUICKSILVER TEST FLIGHT", highlight);
@@ -183,49 +194,71 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     bad);
 
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "quicksilver", "Captain's Log: Legendary Colossi & Prototypes", newlyUnlocked);
             return true;
         } else if ("safeguard".equalsIgnoreCase(logType)) {
-            data.campaign.intel.SKR_plagueDossierIntel.get().unlockEntry(data.campaign.intel.SKR_plagueDossierIntel.SAFEGUARD);
+            boolean newlyUnlocked = !SKR_plagueDossierIntel.get().isUnlocked(SKR_plagueDossierIntel.SAFEGUARD);
+            SKR_plagueDossierIntel.get().unlockEntry(SKR_plagueDossierIntel.SAFEGUARD);
             text.addPara("==================================================", gray);
             text.addPara("EXPLORARIUM SURVEY MOTHERSHIP — CORRUPTED SUB-CORE TELEMETRY", highlight);
             text.addPara("==================================================", gray);
             text.addPara("Fragment 01: \"Autonomous survey drone network dispatched to outer rim asteroid cluster... Unidentified crystalline nanomachine residue detected in borehole sample.\"", Misc.getTextColor());
             text.addPara("Fragment 02: \"Neural network infection spread to primary autofabricator banks. Organic reconfiguration in progress. Logic dictates assimilation of all foreign biomass.\"", bad);
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "safeguard", "Threat Dossier: Plague-Bearer Colossi", newlyUnlocked);
             return true;
         } else if ("rampage".equalsIgnoreCase(logType)) {
-            data.campaign.intel.SKR_plagueDossierIntel.get().unlockEntry(data.campaign.intel.SKR_plagueDossierIntel.RAMPAGE);
+            boolean newlyUnlocked = !SKR_plagueDossierIntel.get().isUnlocked(SKR_plagueDossierIntel.RAMPAGE);
+            SKR_plagueDossierIntel.get().unlockEntry(SKR_plagueDossierIntel.RAMPAGE);
             text.addPara("==================================================", gray);
             text.addPara("COMPOSITE TITAN RAMPAGE — ACCRETION CHRONICLE", highlight);
             text.addPara("==================================================", gray);
-            text.addPara("Telemetry Record: \"Chassis composed of 14 distinct vessel hulls welded by living nanite sinew. Explorarium drives, Hegemony armor plates, and domain railguns pulsing in symbiotic harmony.\"", Misc.getTextColor());
+            text.addPara("Telemetry Record: \"Chassis composed of 14 distinct vessel hulls welded by living nanite sinew. Explorarium drives, Hegemony armor plates, and Domain railguns pulsing in symbiotic harmony.\"", Misc.getTextColor());
             text.addPara("Threat Warning: \"Unchecked physical growth detected. The entity absorbs wrecks to increase kinetic mass and broadside firepower.\"", bad);
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "rampage", "Threat Dossier: Plague-Bearer Colossi", newlyUnlocked);
             return true;
         } else if ("whitedwarf".equalsIgnoreCase(logType)) {
-            data.campaign.intel.SKR_plagueDossierIntel.get().unlockEntry(data.campaign.intel.SKR_plagueDossierIntel.WHITE_DWARF);
+            boolean newlyUnlocked = !SKR_plagueDossierIntel.get().isUnlocked(SKR_plagueDossierIntel.WHITE_DWARF);
+            SKR_plagueDossierIntel.get().unlockEntry(SKR_plagueDossierIntel.WHITE_DWARF);
             text.addPara("==================================================", gray);
             text.addPara("SUBSUMED RADIANT — ALPHA CORE MEMORY LOG", highlight);
             text.addPara("==================================================", gray);
             text.addPara("Core Log: \"Alpha Core neural lattice penetrated by black nanite strain. Remnant Battlenet link severed. Phase skimmer coils operating at 300% rated capacity. Isolation protocol active.\"", Misc.getTextColor());
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "whitedwarf", "Threat Dossier: Plague-Bearer Colossi", newlyUnlocked);
             return true;
         } else if ("cataclysm".equalsIgnoreCase(logType)) {
-            data.campaign.intel.SKR_plagueDossierIntel.get().unlockEntry(data.campaign.intel.SKR_plagueDossierIntel.CATACLYSM);
+            boolean newlyUnlocked = !SKR_plagueDossierIntel.get().isUnlocked(SKR_plagueDossierIntel.CATACLYSM);
+            SKR_plagueDossierIntel.get().unlockEntry(SKR_plagueDossierIntel.CATACLYSM);
             text.addPara("==================================================", gray);
             text.addPara("APOCALYPTIC HIVE QUEEN CATACLYSM — ABRAXIA DISASTER RECORD", highlight);
             text.addPara("==================================================", gray);
             text.addPara("Planetary Distress Signal (Planet Abraxia, Cycle 149):\n"
                     + "\"The sky is filled with black mist. It is eating the orbital stations. The ships sent to engage it are turning against us. May Ludd have mercy on our souls...\"", bad);
             text.addPara("==================================================", gray);
-            Global.getSoundPlayer().playUISound("ui_intel_record_open", 1f, 1f);
+            awardLogDiscovery(text, "cataclysm", "Threat Dossier: Plague-Bearer Colossi", newlyUnlocked);
             return true;
         }
 
         return false;
+    }
+
+    private void awardLogDiscovery(TextPanelAPI text, String logId, String archiveName, boolean newlyUnlocked) {
+        Global.getSoundPlayer().playUISound("ui_intel_log_update", 1f, 1f);
+        if (newlyUnlocked) {
+            text.addPara("Archive updated: %s", Misc.getPositiveHighlightColor(), archiveName);
+        } else {
+            text.addPara("Telemetry cross-referenced with %s.", Misc.getGrayColor(), archiveName);
+        }
+
+        MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
+        String xpKey = "$SKR_log_xp_" + logId;
+        if (!sectorMem.is(xpKey, true)) {
+            sectorMem.set(xpKey, true);
+            if (Global.getSector().getPlayerStats() != null) {
+                Global.getSector().getPlayerStats().addXP(FIRST_READ_XP, text);
+            }
+        }
     }
 }

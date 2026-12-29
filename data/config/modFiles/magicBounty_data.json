@@ -6,7 +6,7 @@
         "trigger_marketFaction_any": ["tritachyon"],
         "trigger_market_minSize": 5,
         "trigger_min_days_elapsed": 360, 
-        "trigger_playerRelationship_atLeast": {"tritachyon":0.25,},
+        "trigger_playerRelationship_atLeast": {"tritachyon":0.25},
         "trigger_min_fleet_size": 100,
 
         "job_name": "Eliminate a corrupt magnate",
@@ -26,7 +26,7 @@
         "job_show_distance": "exact",
         "job_difficultyDescription": "auto",
         
-		"existing_target_memkey":"$SKR_demeter",	
+		"existing_target_memkey":"$SKR_demeter"	
 	},
 
 	"SKR_nova":{
@@ -54,7 +54,7 @@
         "job_show_distance": "exact",
         "job_difficultyDescription": "auto",
         
-		"existing_target_memkey":"$SKR_nova",
+		"existing_target_memkey":"$SKR_nova"
     },
 
 	"SKR_safeguard":{	
@@ -66,11 +66,11 @@
 
         "trigger_memKeys_any": {
 			
-			"$SKR_safeguard_boss":true,
+			"$SKR_safeguard_boss":true
 		}, 
         "trigger_memKeys_none": {
 			
-			"$SKR_safeguard_alt":false,
+			"$SKR_safeguard_alt":false
 		},
 
 
@@ -88,7 +88,7 @@
         "job_show_distance": "vague",
         "job_difficultyDescription": "While the regular Derelict drones should not pose a serious threat to your fleet, that one big entity might. Your tactical team can only recommend caution and preemptive scouting before trying anything against the target. If it exist, of course.",
 		
-		"existing_target_memkey":"$SKR_safeguard_boss",
+		"existing_target_memkey":"$SKR_safeguard_boss"
 	},
 
 	"SKR_safeguard_alt":{	
@@ -100,11 +100,11 @@
 
 		"trigger_memKeys_any": {
 			
-			"$SKR_safeguard_boss":true,
+			"$SKR_safeguard_boss":true
 		}, 
 		"trigger_memKeys_none": {
 			
-			"$SKR_safeguard":false,
+			"$SKR_safeguard":false
 		},
 
 
@@ -122,7 +122,7 @@
 		"job_show_distance": "vague",
 		"job_difficultyDescription": "What threat can a weird Derelict drone pose to you fleet anyway, you ponder.",
 		
-		"existing_target_memkey":"$SKR_safeguard_boss",
+		"existing_target_memkey":"$SKR_safeguard_boss"
 	},
 	
 	"SKR_rampage":{		
@@ -141,15 +141,15 @@
 			"$SKR_safeguard_failed":true,
 			"$SKR_safeguard_alt_failed":true,
 			"$SKR_safeguard_expired":true,
-			"$SKR_safeguard_alt_expired":true,
+			"$SKR_safeguard_alt_expired":true
 		},
         "trigger_memKeys_all": {
 			
-			"$SKR_rampage_boss":true,
+			"$SKR_rampage_boss":true
 		},
         "trigger_memKeys_none": {
 			
-			"$SKR_rampage_alt":false,
+			"$SKR_rampage_alt":false
 		},
 
 		"job_name": "Venturing into the forbidden zone",
@@ -166,7 +166,7 @@
         "job_show_distance": "vague",
         "job_difficultyDescription": "There is little concrete information to evaluate the risk involved when going into this supposed forbidden zone. If you accept the premise that all the reports are indeed related, then something lurking in these systems is able to take out a regular task force.",
 			
-		"existing_target_memkey":"$SKR_rampage_boss",
+		"existing_target_memkey":"$SKR_rampage_boss"
 	},
 
 	"SKR_rampage_alt":{		
@@ -185,15 +185,15 @@
 			"$SKR_safeguard_failed":true,
 			"$SKR_safeguard_alt_failed":true,
 			"$SKR_safeguard_expired":true,
-			"$SKR_safeguard_alt_expired":true,
+			"$SKR_safeguard_alt_expired":true
 		},
         "trigger_memKeys_all": {
 			
-			"$SKR_rampage_boss":true,
+			"$SKR_rampage_boss":true
 		},
         "trigger_memKeys_none": {
 			
-			"$SKR_rampage":false,
+			"$SKR_rampage":false
 		},
 
 		"job_name": "Eliminate an unknown threat",
@@ -210,7 +210,7 @@
         "job_show_distance": "vague",
         "job_difficultyDescription": "You are going blind against an opponent that took out a small cruiser-sized task force. The Merc commander assures you that their captains were highly competent and that the enemy cannot have won a battle against them unscathed.",
 			
-		"existing_target_memkey":"$SKR_rampage_boss",
+		"existing_target_memkey":"$SKR_rampage_boss"
 	},
 	
 	"SKR_whitedwarf":{		
@@ -229,15 +229,15 @@
 			"$SKR_rampage_failed":true,
 			"$SKR_rampage_alt_failed":true,
 			"$SKR_rampage_expired":true,
-			"$SKR_rampage_alt_expired":true,
+			"$SKR_rampage_alt_expired":true
 		},
         "trigger_memKeys_all": {
 			
-			"$SKR_whitedwarf_boss":true,
+			"$SKR_whitedwarf_boss":true
 		},	
         "trigger_memKeys_none": {
 			
-			"$SKR_whitedwarf_alt":false,
+			"$SKR_whitedwarf_alt":false
 		},
 
 		"job_name": "Inspect an old battlefield",
@@ -255,7 +255,7 @@
         "job_show_distance": "vague",
         "job_difficultyDescription": "Going on a wild goose chase in a system infested with rogue AIs with little to no concrete intelligence to gauge the threat and no guaranteed reward can most charitably be described as ==irresponsible==.",
 	
-		"existing_target_memkey":"$SKR_whitedwarf_boss",
+		"existing_target_memkey":"$SKR_whitedwarf_boss"
 	},
 
 	"SKR_whitedwarf_alt":{		
@@ -274,15 +274,15 @@
 			"$SKR_rampage_failed":true,
 			"$SKR_rampage_alt_failed":true,
 			"$SKR_rampage_expired":true,
-			"$SKR_rampage_alt_expired":true,
+			"$SKR_rampage_alt_expired":true
 		},
         "trigger_memKeys_all": {
 			
-			"$SKR_whitedwarf_boss":true,
+			"$SKR_whitedwarf_boss":true
 		},	
         "trigger_memKeys_none": {
 			
-			"$SKR_whitedwarf":false,
+			"$SKR_whitedwarf":false
 		},
 
 		"job_name": "Scan a Core from a strange Remnant",
@@ -300,7 +300,7 @@
         "job_show_distance": "vague",
         "job_difficultyDescription": "Nobody would take this contract just for the reward. At best you can hope for valuable salvage but the risks involved in visiting a Remnant stronghold are considerable.",
 	
-		"existing_target_memkey":"$SKR_whitedwarf_boss",
+		"existing_target_memkey":"$SKR_whitedwarf_boss"
 	},
 	
 	"SKR_cataclysm":{	
@@ -317,11 +317,11 @@
 			"$SKR_whitedwarf_failed":true,
 			"$SKR_whitedwarf_alt_failed":true,
 			"$SKR_whitedwarf_expired":true,
-			"$SKR_whitedwarf_alt_expired":true,
+			"$SKR_whitedwarf_alt_expired":true
 		},
         "trigger_memKeys_all": {
 			
-			"$SKR_cataclysm_boss":true,
+			"$SKR_cataclysm_boss":true
 		},
 
 		"job_name": "THE END IS NIGH",
@@ -339,7 +339,7 @@
         "job_show_distance": "vague",
         "job_difficultyDescription": "Maybe it is \"just\" a pirate trap, maybe it is way, way worse. Either way, going there is just asking for troubles. If you decide to go, the crew will have to be kept in the dark or you might have a mutiny to deal with.",
 			
-		"existing_target_memkey":"$SKR_cataclysm_boss",
+		"existing_target_memkey":"$SKR_cataclysm_boss"
 	},
 
 	
@@ -400,7 +400,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": false,
 		"location_defaultToAnyEntity": true
@@ -414,7 +414,7 @@
 		"trigger_weight_mult": 0.5,
 		"trigger_memKeys_any": {
 			"$skr_augur_expired": true,
-			"$skr_augur_succeeded": true,
+			"$skr_augur_succeeded": true
 			
 		},
 
@@ -468,7 +468,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": false,
 		"location_defaultToAnyEntity": true
@@ -496,7 +496,7 @@
 			"SKR_stepMissilesLauncher":1,
 			"SKR_stepMissilesRack":2,
 			"SKR_accelMissilesLauncher":1,
-			"SKR_accelMissileRack":2,
+			"SKR_accelMissileRack":2
         },
 		"job_type": "neutralisation",
 		"job_show_type": false,
@@ -533,7 +533,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_entities": [
 			"planet"
@@ -584,7 +584,7 @@
 			"SKR_malet_standard": 1,
 			"SKR_malet_support": 1,
 			"SKR_malet_assault": 1,
-			"colossus_Standard": 4,
+			"colossus_Standard": 4
 		},
 		"fleet_scaling_multiplier": 0.25,
 		"fleet_min_FP": 120,
@@ -604,11 +604,11 @@
 			"theme_core_populated"
 		],
 		"location_themes_blacklist":[
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_entities": [
 			"station",
-			"planet",
+			"planet"
 		],
 		"location_prioritizeUnexplored": false,
 		"location_defaultToAnyEntity": true
@@ -648,7 +648,7 @@
 			"SKR_poisonivy_standard",
 			"SKR_poisonivy_highwayman",
 			"SKR_poisonivy_mugster",
-			"SKR_poisonivy_scrapper",
+			"SKR_poisonivy_scrapper"
 		],
 		"fleet_flagship_name": "Poison-Ivy",
 		"fleet_flagship_recoverable": true,
@@ -673,7 +673,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": true,
 		"location_defaultToAnyEntity": true
@@ -719,7 +719,7 @@
 		"fleet_flagship_variant": [
 			"SKR_retiarius_standard",
 			"SKR_retiarius_assault",
-			"SKR_retiarius_support",
+			"SKR_retiarius_support"
 		],
 		"fleet_flagship_name": "ISS Lucky Charm",
 		"fleet_flagship_recoverable": true,
@@ -738,7 +738,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": true,
 		"location_defaultToAnyEntity": true
@@ -778,7 +778,7 @@
 		"fleet_flagship_variant": [
 			"SKR_trailblazer_assault",
 			"SKR_trailblazer_combat",
-			"SKR_trailblazer_support",
+			"SKR_trailblazer_support"
 		],
 		"fleet_flagship_name": "PLS Key to the Domain",
 		"fleet_flagship_recoverable": true,
@@ -804,15 +804,15 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
-		"location_prioritizeUnexplored": false,
+		"location_prioritizeUnexplored": false
 	},
 
 	"SKR_redHand": {
 
 		"trigger_marketFaction_any": [
-			"sindrian_diktat",
+			"sindrian_diktat"
 		],
 		"trigger_marketFaction_alliedWith": true,
 		"trigger_market_minSize": 4,
@@ -851,7 +851,7 @@
 		"fleet_faction": "pirates",
 		"fleet_flagship_variant": [
 			"SKR_cassowaryRH_combat",
-			"SKR_cassowaryRH_assault",
+			"SKR_cassowaryRH_assault"
 		],
 		"fleet_flagship_name": "Red Hand",
 		"fleet_flagship_recoverable": true,
@@ -874,13 +874,13 @@
 			"theme_interesting_minor",
 			"theme_ruins",
 			"theme_ruins_main",
-			"theme_ruins_secondary",
+			"theme_ruins_secondary"
 			
 		],
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_entities": [
 			"station",
@@ -965,7 +965,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": false,
 		"location_defaultToAnyEntity": true
@@ -1042,13 +1042,13 @@
 		],
 		"location_themes_blacklist":[
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_entities": [
-            "gate",
+            "gate"
 		],
 		"location_prioritizeUnexplored": true,
-		"location_defaultToAnyEntity": false,
+		"location_defaultToAnyEntity": false
 	},
 
 	"SKR_dawn": {
@@ -1090,7 +1090,7 @@
 			"SKR_dawn_sunlight",
 			"SKR_dawn_moonlight",
 			"SKR_dawn_spotlight",
-			"SKR_dawn_starlight",
+			"SKR_dawn_starlight"
 		],
 		"fleet_flagship_name": "Free Askonia",
 		"fleet_flagship_recoverable": true,
@@ -1120,7 +1120,7 @@
 		"location_themes_blacklist":[
 			"theme_already_occupied",
 			"theme_already_colonized",
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": false,
 		"location_defaultToAnyEntity": true
@@ -1136,7 +1136,7 @@
 		"trigger_weight_mult": 0.5,
 		"trigger_memKeys_any": {
 			"$skr_balisong_expired": true,
-			"$skr_balisong_succeeded": true,
+			"$skr_balisong_succeeded": true
 		},
 
 		"job_name": "A worse Evil may have been found",
@@ -1187,7 +1187,7 @@
 			"theme_remnant_suppressed"
 		],
 		"location_themes_blacklist":[
-			"theme_hidden",
+			"theme_hidden"
 		],
 		"location_prioritizeUnexplored": true,
 		"location_defaultToAnyEntity": true
@@ -1241,7 +1241,7 @@
 		],
 		"location_distance": "CORE",
 		"location_themes": [
-			"theme_core_populated",
+			"theme_core_populated"
 		],
 		"location_entities": [
 			"station",
@@ -1298,8 +1298,8 @@
         ],
 		"location_distance": "CORE",
 		"location_themes": [
-            "theme_core_unpopulated",
-        ],			
+            "theme_core_unpopulated"
+        ]			
 	},
 
 	"SKR_bullhorn": {
@@ -1343,7 +1343,7 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core_populated",
+            "theme_core_populated"
         ],
         "location_entities": [
             "station",
@@ -1352,8 +1352,8 @@
             "sensor_array",
             "gas_giant",
             "planet",
-            "jump_point",
-        ],
+            "jump_point"
+        ]
 	},
 
 	"SKR_gunships": {
@@ -1392,7 +1392,7 @@
             "SKR_adze_elite":2,	
             "SKR_malet_standard":1,	
             "SKR_malet_assault":1,	
-            "SKR_malet_support":1,			
+            "SKR_malet_support":1			
         },
 		"fleet_scaling_multiplier": 0,
 		"fleet_min_FP": -1,
@@ -1405,11 +1405,11 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core",
+            "theme_core"
         ],
         "location_entities": [
-            "jump_point",
-        ],
+            "jump_point"
+        ]
 	},
 
 	"SKR_557": {
@@ -1455,11 +1455,11 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core",
+            "theme_core"
         ],
         "location_entities": [
-            "jump_point",
-        ],
+            "jump_point"
+        ]
 	},
 
 	"SKR_aethernium": {
@@ -1467,7 +1467,7 @@
         "trigger_marketFaction_alliedWith": true,
 		"trigger_marketFaction_none": ["sindrian_diktat"],
 		"trigger_playerRelationship_atLeast": {
-            "luddic_church":0.25,
+            "luddic_church":0.25
         },
 
 		"job_name": "Sensitive data retrieval",
@@ -1508,11 +1508,11 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core",
+            "theme_core"
         ],
         "location_entities": [
-            "jump_point",
-        ],
+            "jump_point"
+        ]
 	},
 
 	"SKR_butterfly": {
@@ -1555,8 +1555,8 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core",
-        ],
+            "theme_core"
+        ]
 	},
 
 	"SKR_cassowary": {
@@ -1601,8 +1601,8 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core",
-        ],
+            "theme_core"
+        ]
 	},
 
 	"SKR_hedone": {
@@ -1646,12 +1646,12 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core_populated",
+            "theme_core_populated"
         ],
         "location_entities": [
             "station",
-            "planet",
-        ],
+            "planet"
+        ]
 	},
 
 	"SKR_obelisk": {
@@ -1694,12 +1694,12 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core_populated",
+            "theme_core_populated"
         ],
         "location_entities": [
             "station",
-            "planet",
-        ],
+            "planet"
+        ]
 	},
 
 	"SKR_tumbleweed": {
@@ -1744,12 +1744,12 @@
         ],
 		"location_distance": "CORE",
         "location_themes": [
-            "theme_core_populated",
+            "theme_core_populated"
         ],
         "location_entities": [
             "station",
-            "planet",
-        ],
-	},
+            "planet"
+        ]
+	}
 
 }

@@ -85,10 +85,12 @@ public class SKR_plagueBearer extends BaseHullMod {
 
             //Remove unallowed wings
             if (!SKR_plagueEffect.LPC.contains(ship.getVariant().getWing(i).getId())) {
-                if (Global.getSector() != null) {
-                    if (Global.getSector().getPlayerFleet() != null) {
-                        Global.getSector().getPlayerFleet().getCargo().addFighters(ship.getVariant().getWingId(i), 1);
-                    }
+                if (Global.getSector() != null
+                        && Global.getSector().getPlayerFleet() != null
+                        && ship.getFleetMember() != null
+                        && ship.getFleetMember().getFleetData() != null
+                        && ship.getFleetMember().getFleetData().getFleet() == Global.getSector().getPlayerFleet()) {
+                    Global.getSector().getPlayerFleet().getCargo().addFighters(ship.getVariant().getWingId(i), 1);
                 }
                 ship.getVariant().setWingId(i ,null);
                 shouldSoundError = true;

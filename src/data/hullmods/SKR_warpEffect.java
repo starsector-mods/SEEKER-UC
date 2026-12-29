@@ -20,37 +20,41 @@ import org.lwjgl.util.vector.Vector2f;
 
 public class SKR_warpEffect extends BaseHullMod {
     
-    private CombatEngineAPI engine;
-    private float intensity=0;
     private final Integer PUSH = 100000;
-    private boolean press=false;
     
     @Override
     public void advanceInCombat(ShipAPI ship, float amount) {
         
-        if(engine!=Global.getCombatEngine()){
-            engine = Global.getCombatEngine();
+        CombatEngineAPI engine = Global.getCombatEngine();
+        if (engine == null || !Global.getSettings().isDevMode()) {
+            return;
         }
         
         if(ship.getOriginalOwner()==-1 || ship.getFullTimeDeployed()<=0){
             return;
         }
         
+        String pressKey = "SKR_warpEffect_press_" + ship.getId();
+        String intensityKey = "SKR_warpEffect_intensity_" + ship.getId();
+        boolean press = Boolean.TRUE.equals(engine.getCustomData().get(pressKey));
+        Object intensityObj = engine.getCustomData().get(intensityKey);
+        float intensity = (intensityObj instanceof Float) ? (Float) intensityObj : 0f;
+        
         //arrival test
-        if(Keyboard.isKeyDown(Keyboard.KEY_RCONTROL) && !press){
-            press=true;
+        boolean rctrlDown = Keyboard.isKeyDown(Keyboard.KEY_RCONTROL);
+        if(rctrlDown && !press){
             arrivalEffect(ship,Global.getSettings().getModManager().isModEnabled("shaderLib"));
-        } else {
-            press=false;
         }
+        engine.getCustomData().put(pressKey, rctrlDown);
         
         //aura test
         if(Keyboard.isKeyDown(Keyboard.KEY_LCONTROL)){
             intensity=Math.min(1, intensity + amount/5);
-            warpZone(intensity, MathUtils.getPoint(ship.getLocation(), ship.getShipExplosionRadius(),ship.getFacing()), true);
+            warpZone(engine, intensity, MathUtils.getPoint(ship.getLocation(), ship.getShipExplosionRadius(),ship.getFacing()), true);
         } else {
             intensity=0;
         }
+        engine.getCustomData().put(intensityKey, intensity);
     }
     
     @Override
@@ -237,7 +241,7 @@ public class SKR_warpEffect extends BaseHullMod {
     }
     
     
-    private void warpZone (float intensity, Vector2f location, boolean pushAway){
+    private void warpZone (CombatEngineAPI engine, float intensity, Vector2f location, boolean pushAway){
         /*
         if(pushAway){
             //push away ships in the danger zone

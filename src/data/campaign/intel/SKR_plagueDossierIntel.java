@@ -9,6 +9,7 @@ import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.impl.campaign.plog.PLTextEntry;
 import com.fs.starfarer.api.impl.campaign.plog.PlaythroughLog;
 import com.fs.starfarer.api.ui.Alignment;
+import com.fs.starfarer.api.ui.LabelAPI;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
@@ -118,6 +119,25 @@ public class SKR_plagueDossierIntel extends BaseIntelPlugin {
             );
         } catch (Throwable t) {
             // Graceful fallback
+        }
+
+        // Award finale milestone once all 4 Colossi are purged
+        if (unlockedEntries.size() >= ALL_COLOSSI.length) {
+            com.fs.starfarer.api.campaign.rules.MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
+            if (!mem.is("$SKR_plague_finale_rewarded", true)) {
+                mem.set("$SKR_plague_finale_rewarded", true);
+                if (Global.getSector().getPlayerStats() != null) {
+                    Global.getSector().getPlayerStats().addStoryPoints(1);
+                    Global.getSector().getPlayerStats().addXP(25000L);
+                }
+                try {
+                    PlaythroughLog.getInstance().addEntry(
+                            new PLTextEntry("Plague Threat Dossier [COMPLETE]: All four Plague-Bearer Colossi have been purged from the Persean Sector.", true)
+                    );
+                } catch (Throwable t) {
+                    // Graceful fallback
+                }
+            }
         }
 
         // Send intel update
@@ -231,6 +251,25 @@ public class SKR_plagueDossierIntel extends BaseIntelPlugin {
                 renderEncryptedPlaceholder(info, colossusKey, width);
             }
         }
+
+        if (unlockedCount >= ALL_COLOSSI.length) {
+            info.addSectionHeading("FINAL CONTAINMENT ASSESSMENT — SECTOR DECONTAMINATED", Alignment.MID, pad);
+            info.addPara(
+                    "All four primary Plague-Bearer hosts — Safeguard, Rampage, White Dwarf, and Cataclysm — have been destroyed "
+                    + "and their corrupted telemetry cores archived. Without sovereign brood-nodes to coordinate propagation, "
+                    + "residual nanite clusters across the fringe are decaying into inert metallic dust.",
+                    smallPad, positive
+            );
+            boolean allAbilities = playerAbilities.contains(SKR_ids.ABILITY_REMOTE_SURVEY)
+                    && playerAbilities.contains(SKR_ids.ABILITY_NEUTRINO_DETECTOR)
+                    && playerAbilities.contains(SKR_ids.ABILITY_EMERGENCY_BURN)
+                    && playerAbilities.contains(SKR_ids.ABILITY_SUSTAINED_BURN);
+            if (allAbilities) {
+                info.addPara("Fleet Doctrine: All four recovered sub-core upgrades are fully integrated into your fleet.", smallPad, highlight);
+            } else {
+                info.addPara("Note: Inspect your cargo or the recovered Colossus wrecks to install any remaining sub-core ability upgrades.", smallPad, gray);
+            }
+        }
     }
 
     private void renderUnlockedColossus(TooltipMakerAPI info, String key, Long unlockTime, Set<String> playerAbilities, float width) {
@@ -263,7 +302,8 @@ public class SKR_plagueDossierIntel extends BaseIntelPlugin {
                 String abilityStatus = hasAbility ? "[INTEGRATED INTO FLEET DOCTRINE]" : "[PENDING INSTALLATION FROM SPECIAL ITEMS]";
                 Color abilityColor = hasAbility ? green : yellow;
 
-                info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Enhanced Remote Survey Probes", abilityStatus);
+                LabelAPI l = info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Enhanced Remote Survey Probes", abilityStatus);
+                l.setHighlightColors(story, abilityColor);
                 info.addPara("• Grants hyperspace remote planetary survey capability and scans deep space ruins across jump points.", smallPad, gray);
                 break;
             }
@@ -282,7 +322,8 @@ public class SKR_plagueDossierIntel extends BaseIntelPlugin {
                 String abilityStatus = hasAbility ? "[INTEGRATED INTO FLEET DOCTRINE]" : "[PENDING INSTALLATION FROM SPECIAL ITEMS]";
                 Color abilityColor = hasAbility ? green : yellow;
 
-                info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Nano-laminated Neutrino Sensors", abilityStatus);
+                LabelAPI l = info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Nano-laminated Neutrino Sensors", abilityStatus);
+                l.setHighlightColors(story, abilityColor);
                 info.addPara("• Enhances Neutrino Detector with extended sensor range and automated false-signal suppression.", smallPad, gray);
                 break;
             }
@@ -301,7 +342,8 @@ public class SKR_plagueDossierIntel extends BaseIntelPlugin {
                 String abilityStatus = hasAbility ? "[INTEGRATED INTO FLEET DOCTRINE]" : "[PENDING INSTALLATION FROM SPECIAL ITEMS]";
                 Color abilityColor = hasAbility ? green : yellow;
 
-                info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Omostatic Drive Field Capacitors", abilityStatus);
+                LabelAPI l = info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Omostatic Drive Field Capacitors", abilityStatus);
+                l.setHighlightColors(story, abilityColor);
                 info.addPara("• Supercharges Emergency Burn and grants complete fleet immunity to hyperspace storm lightning damage.", smallPad, gray);
                 break;
             }
@@ -320,7 +362,8 @@ public class SKR_plagueDossierIntel extends BaseIntelPlugin {
                 String abilityStatus = hasAbility ? "[INTEGRATED INTO FLEET DOCTRINE]" : "[PENDING INSTALLATION FROM SPECIAL ITEMS]";
                 Color abilityColor = hasAbility ? green : yellow;
 
-                info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Recursive Drive Field Emitters", abilityStatus);
+                LabelAPI l = info.addPara("Sub-Core Artifact: %s — %s", smallPad, tc, story, "Recursive Drive Field Emitters", abilityStatus);
+                l.setHighlightColors(story, abilityColor);
                 info.addPara("• Expands Sustained Burn drive envelope to ignore asteroid collisions and halve terrain movement drag.", smallPad, gray);
                 break;
             }

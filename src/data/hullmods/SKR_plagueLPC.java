@@ -186,6 +186,9 @@ public class SKR_plagueLPC extends BaseHullMod {
 
     @Override
     public String getUnapplicableReason(ShipAPI ship) {
+        if (ship != null && ship.getVariant() != null && ship.getVariant().getHullMods().contains("SKR_plagueBearer")) {
+            return "Cannot be installed on Plague-Bearer ships.";
+        }
         return txt("plagueLPCnodeck");
     }
 

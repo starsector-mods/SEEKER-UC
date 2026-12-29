@@ -30,6 +30,7 @@ import org.dark.shaders.util.ShaderLib;
 import com.fs.starfarer.api.impl.campaign.intel.bar.events.BarEventManager;
 import data.campaign.intel.SKR_campaignLogListener;
 import data.campaign.intel.bar.SKR_derelictRumorBarEventCreator;
+import data.campaign.intel.bar.SKR_plagueRumorBarEventCreator;
 import org.dark.shaders.util.TextureData;
 
 public class SKR_modPlugin extends BaseModPlugin {
@@ -98,7 +99,13 @@ public class SKR_modPlugin extends BaseModPlugin {
     
     @Override
     public void onGameLoad(boolean newGame) {
-        BarEventManager.getInstance().addEventCreator(new SKR_derelictRumorBarEventCreator());
+        BarEventManager bar = BarEventManager.getInstance();
+        if (!bar.hasEventCreator(SKR_derelictRumorBarEventCreator.class)) {
+            bar.addEventCreator(new SKR_derelictRumorBarEventCreator());
+        }
+        if (!bar.hasEventCreator(SKR_plagueRumorBarEventCreator.class)) {
+            bar.addEventCreator(new SKR_plagueRumorBarEventCreator());
+        }
         Global.getSector().addTransientListener(new SKR_campaignLogListener());
         SKR_campaignLogListener.checkFleetChronicle();
         //SAVE PATCHING CODE
