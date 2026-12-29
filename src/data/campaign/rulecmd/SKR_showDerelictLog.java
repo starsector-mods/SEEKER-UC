@@ -92,7 +92,7 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     + "\"Primary hyperspace transit gate signal lost across all carrier frequencies. Automated emergency response initiated: Stasis cocoon engaged. Awaiting validation codes from Domain High Admiralty...\"",
                     bad);
 
-            text.addPara("STATUS: 206 Cycles in stasis. Emergency reactor output nominal. Ready for manual override and shipyard restoration.",
+            text.addPara("STATUS [ARCHIVED]: 206 Cycles in stasis prior to unauthorized reactivation by outer-rim salvage crews. Emergency reactor output nominal.",
                     good);
 
             text.addPara("==================================================", gray);
@@ -149,8 +149,8 @@ public class SKR_showDerelictLog extends BaseCommandPlugin {
                     + "\"Tri-Tachyon auditors arrived demanding to reclaim the hull. I reminded them of Section 44, Subsection B: 'Upon certification of food production, all property rights transfer to the Chief Architect.' I served them fresh strawberries grown aboard and escorted them to the airlock.\"",
                     good);
 
-            text.addPara("Cycle 191.03 — Final Record:\n"
-                    + "\"Fringe raiders attacked the outer biosphere. Emergency jump-start shields deployed in time to protect the herds, but main sub-light drives sustained severe coolant loss. Drifting into high solar orbit...\"",
+            text.addPara("Cycle 191.03 — Security Notice:\n"
+                    + "\"Corporate legal retainers have escalated from cease-and-desist orders to quiet inquiries on the mercenary boards. Main shields and escort transponders set to active watch while we remain in high orbit. If the Board wants my strawberries, they can bring a proper warrant.\"",
                     gray);
 
             text.addPara("==================================================", gray);

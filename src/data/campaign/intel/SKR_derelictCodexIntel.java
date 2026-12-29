@@ -369,7 +369,7 @@ public class SKR_derelictCodexIntel extends BaseIntelPlugin {
                 info.addPara(
                         "Where the Onslaught was the Domain's mobile fist, the colossal Siegfried was its immovable gatekeeper. "
                         + "Stationed directly beside strategic hyperspace gates with all main battery firepower focused into a lethal forward cone. "
-                        + "Entered emergency stasis lockdown during the Collapse, awaiting admiralty orders that never came.",
+                        + "Entered emergency stasis lockdown during the Collapse until outer-rim salvage crews and pirate raiders eventually broke it open.",
                         smallPad
                 );
                 info.addPara("• Tactical Role: Super-heavy forward line anchor with unmatched frontal armor density and battery convergence.", smallPad, tc);
@@ -390,7 +390,8 @@ public class SKR_derelictCodexIntel extends BaseIntelPlugin {
                 info.addSectionHeading("[CERAMIC DEMONSTRATOR] DAWN-CLASS BATTLECRUISER", Alignment.LMID, pad);
                 info.addPara("Discovered: %s | Hull ID: %s | Status: %s", smallPad, gray, highlight, dateStr, "SKR_dawn", status);
                 info.addPara(
-                        "The counterpart to the Onyx ('Day and Night'). Built as a technological demonstrator for advanced low-density ceramic composite armor. "
+                        "The counterpart to the Onyx ('Day and Night'). Originally built as a technological demonstrator for low-density ceramic composite armor "
+                        + "and later adapted as a militarized communications platform. "
                         + "Boasts extreme agility for its tonnage and mounts twin built-in Sunburst energy cannons paired with a Phase Displacer.",
                         smallPad
                 );
