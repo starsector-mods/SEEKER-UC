@@ -29,8 +29,10 @@ import org.dark.shaders.light.LightData;
 import org.dark.shaders.util.ShaderLib;
 import com.fs.starfarer.api.impl.campaign.intel.bar.events.BarEventManager;
 import data.campaign.intel.SKR_campaignLogListener;
+import data.campaign.intel.bar.SKR_BountyBoardBarEventCreator;
 import data.campaign.intel.bar.SKR_derelictRumorBarEventCreator;
 import data.campaign.intel.bar.SKR_plagueRumorBarEventCreator;
+import data.campaign.missions.SKR_BountySpec;
 import org.dark.shaders.util.TextureData;
 
 public class SKR_modPlugin extends BaseModPlugin {
@@ -88,6 +90,7 @@ public class SKR_modPlugin extends BaseModPlugin {
         }
         
         SKR_plagueEffect.loadPlagueData();
+        SKR_BountySpec.clearCache();
         bossArrivalSounds=MagicSettings.getStringMap("seeker", "plaguebearer_warp");
     }
     
@@ -105,6 +108,9 @@ public class SKR_modPlugin extends BaseModPlugin {
         }
         if (!bar.hasEventCreator(SKR_plagueRumorBarEventCreator.class)) {
             bar.addEventCreator(new SKR_plagueRumorBarEventCreator());
+        }
+        if (!bar.hasEventCreator(SKR_BountyBoardBarEventCreator.class)) {
+            bar.addEventCreator(new SKR_BountyBoardBarEventCreator());
         }
         Global.getSector().addTransientListener(new SKR_campaignLogListener());
         SKR_campaignLogListener.checkFleetChronicle();

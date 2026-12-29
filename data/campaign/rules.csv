@@ -61,10 +61,61 @@ SKR_cataclysm_showLog,DialogOptionSelected,"$option == SKR_cataclysm_showLog","S
 SKR_cataclysm_done,DialogOptionSelected,"$option == SKR_cataclysm_done","FireAll PopulateOptions",,,
 "#END SEEKER Custom Derelict Log Rules",,,,,,
 ,,,,,,
-# SEEKER MagicBounty Codex Unlock Conclusion Rules,,,,,,
-SKR_bountyConclusion_siegfried_rule,SKR_bountyConclusion_siegfried,,"SKR_bountyCodexUnlock SKR_siegfried SIEGFRIED",,,
-SKR_bountyConclusion_dawn_rule,SKR_bountyConclusion_dawn,,"SKR_bountyCodexUnlock SKR_dawn DAWN",,,
-SKR_bountyConclusion_demeter_rule,SKR_bountyConclusion_demeter,,"SKR_bountyCodexUnlock SKR_demeter DEMETER",,,
-SKR_bountyConclusion_gawon_rule,SKR_bountyConclusion_gawon,,"SKR_bountyCodexUnlock SKR_gawon GAWON",,,
-SKR_bountyConclusion_quicksilver_rule,SKR_bountyConclusion_quicksilver,,"SKR_bountyCodexUnlock SKR_quicksilver QUICKSILVER",,,
-"#END SEEKER MagicBounty Codex Unlock Conclusion Rules",,,,,,
+# SEEKER Pure Vanilla Bounty & Branching Quest Rules,,,,,,
+SKR_bountyGenericHail_rule,SKR_bountyGenericHail,,"$entity.ignorePlayerCommRequests = true
+SKR_bountyHail",,"cutCommLinkNoText:Continue",
+,,,,,,
+# Demeter Branching Warrant Parley (overrides SKR_demeter_commOpen while warrant is active),,,,,,
+SKR_demeter_questHail_open,OpenCommLink,"$SKR_demeter_questActive score:1500
+!$faction.isHostile","SetOptionColor SKR_demeter_sideArchitect highlight","After several attempts at deflecting your request from his comm officer, the Chief Architect finally appears on screen, holding a basket of fresh strawberries behind rows of hydroponic trellises.
+
+""Excuse me, Captain, but I do not see a name on that warrant — only 'the Board of Directors'. Artemisia Sun and her inner circle aren't known for hiring freelancers to do their dirty work. Are you sure you aren't a pawn in a board coup to steal my ship?""","1:SKR_demeter_sideArchitect:Side with the Chief Architect — expose the unsigned warrant
+2:SKR_demeter_enforce:Enforce the Tri-Tachyon warrant and order him to stand down
+100:cutCommLink:Cut the comm link for now",
+SKR_demeter_questHail_side,DialogOptionSelected,"$option == SKR_demeter_sideArchitect","SKR_questAction demeter sideArchitect","The Chief Architect exhales sharply and taps his console. ""Smart choice, Captain — and just in time. My passive arrays just flagged an unmarked Tri-Tachyon recovery squad dropping out of stealth behind you. Keep them off my glass and I'll share everything I have on whoever signed that warrant.""","100:cutCommLink:Cut the comm link and engage the recovery squad",
+SKR_demeter_questHail_enforce,DialogOptionSelected,"$option == SKR_demeter_enforce","SKR_questAction demeter enforce","The Chief Architect's smile vanishes. ""Henchmen never last long when they pick the wrong faction on the Board. Have it your way.""","100:cutCommLink:Cut the comm link and prepare for battle",
+,,,,,,
+# Dawn Open-Mic Branching Parley,,,,,,
+SKR_dawn_questHail_open,SKR_dawn_questHail,,"$entity.ignorePlayerCommRequests = true
+SetOptionColor SKR_dawn_cutDeal highlight","Only an audio feed connects — they accidentally opened their comm instead of refusing your hail. Voices scream over each other: fear of being sold out to Sindria, accusations about taking too huge a risk, and frantic mentions of a mysterious benefactor who supplied their Dawn-class flagship.
+
+Someone is clearly using these panicked amateurs as a disposable pawn.","1:SKR_dawn_cutDeal:Break into their open channel — offer safe passage for their benefactor's ledger
+2:SKR_dawn_engage:Cut the feed and engage them for the Sindrian Diktat",
+SKR_dawn_questHail_deal,DialogOptionSelected,"$option == SKR_dawn_cutDeal","SKR_questAction dawn cutDeal","Dead silence falls over the channel, followed by a frantic scramble. ""Take the payout logs — take the spare Glare projector too — just let us burn for the fringe! Whoever bankrolled this set us up to die!""
+
+Encrypted transfer keys and a spare prototype weapon pod drift clear of their cargo bay as the defector armada spools up an emergency burn out-system.","100:cutCommLink:Let them go and close the channel",
+SKR_dawn_questHail_engage,DialogOptionSelected,"$option == SKR_dawn_engage","SKR_questAction dawn engage","You snap the channel shut and sound battle stations. The Lion's debt will be collected in wreckage.","100:cutCommLink:Close the channel and engage",
+,,,,,,
+# Siegfried Orion-Perseus Abyss Finale Relay,,,,,,
+SKR_siegfried_abyssRelayOpen,OpenInteractionDialog,"$SKR_siegfriedAbyssRelay score:1500","ShowDefaultVisual
+FireAll SKR_siegfried_abyssRelayOpts","Deep in the suffocating dark of the Orion-Perseus Abyss, a silent Domain-era Gate-Keeper Validation Relay hangs motionless at the system's core. Faint amber telemetry flickers across its armored dish — matching the exact handshake signature pulled from the Siegfried's bridge server.",,
+SKR_siegfried_abyssRelayAuthOpt,SKR_siegfried_abyssRelayOpts,"SKR_questAction siegfried sentinelsActive
+SKR_questAction siegfried hasSiegfried","SetOptionColor SKR_siegfried_doAuth highlight",,"1:SKR_siegfried_doAuth:Broadcast Gate-Keeper Unit 09 transponder from your Siegfried
+100:defaultLeave:Leave",
+SKR_siegfried_abyssRelayBlockedOpt,SKR_siegfried_abyssRelayOpts,"SKR_questAction siegfried sentinelsActive
+!SKR_questAction siegfried hasSiegfried",,"Automated perimeter warning: ""HOSTILE SIGNATURES IN SECTOR — CLEAR DOMAIN SENTRY PERIMETER 09 OR PRESENT AUTHORIZED GATE-KEEPER UNIT 09 TRANSPONDER TO UNLOCK ARCHIVE.""","100:defaultLeave:Leave",
+SKR_siegfried_abyssRelayClaimOpt,SKR_siegfried_abyssRelayOpts,"SKR_questAction siegfried sentinelsCleared","SetOptionColor SKR_siegfried_doClaim highlight",,"2:SKR_siegfried_doClaim:Unlock Domain High Admiralty Validation Archive
+100:defaultLeave:Leave",
+SKR_siegfried_abyssRelayAuthRun,DialogOptionSelected,"$option == SKR_siegfried_doAuth","SKR_questAction siegfried validateUnit09
+FireAll SKR_siegfried_abyssRelayOpts","Your Siegfried's ancient IFF core answers the relay's challenge cipher automatically. Across the dark void, the automated Domain sentinel battlegroup powers down its targeting arrays and drifts into passive standby.",,
+SKR_siegfried_abyssRelayClaimRun,DialogOptionSelected,"$option == SKR_siegfried_doClaim","SKR_questAction siegfried claimVault","The armored bulkhead cracks open with a hiss of 206-cycle-old nitrogen. Inside sits a pristine Domain High Admiralty validation cache confirming Unit 09's permanent stasis order — alongside an intact Alpha Core, an experimental Dainsleif lance, and salvageable Admiralty reserve scrip.","100:defaultLeave:Secure the archive and depart the Abyss",
+,,,,,,
+# Gawon Stage 2: Delayed Luddic Church Intelligence Inquiry,,,,,,
+SKR_gawon_churchHail_open,SKR_gawon_churchHail,,"$entity.ignorePlayerCommRequests = true
+SetOptionColor SKR_gawon_handOver highlight","A stern officer in Luddic Church Ministry regalia fills your comm screen. ""Captain. An excommunicated clerk embezzled Church funds to contract your fleet against an AI abomination. Our tracker led us straight to your transponder. Surrender the rogue clerk's proxy routing and whatever AI cradle telemetry you pulled from that hull, and we part in peace.""","1:SKR_gawon_handOver:Hand over the rogue official's proxy trail and cradle scans
+2:SKR_gawon_defy:Refuse — keep the telemetry and tell the Ministry to back off",
+SKR_gawon_churchHail_hand,DialogOptionSelected,"$option == SKR_gawon_handOver","SKR_questAction gawon handOver","The Ministry officer verifies the checksums and inclines his head stiffly. ""A wise choice, Captain. The Church remembers those who choose restraint over Moloch's trinkets. Safe travels.""","100:cutCommLink:Cut the comm link",
+SKR_gawon_churchHail_defy,DialogOptionSelected,"$option == SKR_gawon_defy","SKR_questAction gawon defy","""Then you carry the same corruption as that traitor. Prepare to answer before Ludd.""","100:cutCommLink:Cut the comm link and engage",
+,,,,,,
+# Quicksilver Stage 2: Shadow Patron Fallout,,,,,,
+SKR_quicksilver_patronHail_open,SKR_quicksilver_patronHail,,"$entity.ignorePlayerCommRequests = true
+FireAll SKR_quicksilver_patronOpts","An unmarked mercenary commander leans back in a dimly lit bridge chair, transponder spoofed clean. ""You ruined an expensive investment back at that little governor's parade, Captain. My employer paid good credits to see what that Quicksilver could do — and they don't like loose ends.""",,
+SKR_quicksilver_patronLeverageOpt,SKR_quicksilver_patronOpts,"SKR_questAction quicksilver hasLeverage","SetOptionColor SKR_quicksilver_extort highlight",,"1:SKR_quicksilver_extort:Name the Tri-Tachyon shadow syndicate from your Dawn/Demeter logs and demand hush money",
+SKR_quicksilver_patronStdOpt,SKR_quicksilver_patronOpts,,"SetOptionColor SKR_quicksilver_defy negative",,"2:SKR_quicksilver_standDown:Negotiate a cold stand-down and walk away
+3:SKR_quicksilver_defy:Tell their employer to collect in person — weapons free",
+SKR_quicksilver_patronExtortRun,DialogOptionSelected,"$option == SKR_quicksilver_extort","SKR_questAction quicksilver extort","The mercenary's smug composure cracks instantly as you transmit the matching ledger hashes. A tense minute of encrypted back-channel traffic follows before a heavy cargo pod ejects from their flagship alongside a massive credit transfer.
+
+""Consider our mutual acquaintance satisfied, Captain. Forget these hashes exist.""","100:cutCommLink:Collect the hush-money cache and cut the link",
+SKR_quicksilver_patronStandRun,DialogOptionSelected,"$option == SKR_quicksilver_standDown","SKR_questAction quicksilver standDown","The commander studies your fleet profile, weighs the repair bill against his retainer, and shrugs. ""Fair enough. Take a modest professional courtesy fee to keep quiet about the governor's sponsors, and we never met.""","100:cutCommLink:Cut the comm link",
+SKR_quicksilver_patronDefyRun,DialogOptionSelected,"$option == SKR_quicksilver_defy","SKR_questAction quicksilver defy","""Your funeral, Captain.""","100:cutCommLink:Cut the comm link and engage",
+"#END SEEKER Pure Vanilla Bounty & Branching Quest Rules",,,,,,
