@@ -97,7 +97,7 @@ public class SKR_explorationRumorIntel extends BaseIntelPlugin {
         }
 
         // Also check if Codex unlocked this ship or player recovered/owns it
-        if (SKR_derelictCodexIntel.get().isUnlocked(rumorType.getShipId())) {
+        if (SKR_derelictCodexIntel.get().isUnlocked(rumorType.name())) {
             markCompleted();
             return;
         }
