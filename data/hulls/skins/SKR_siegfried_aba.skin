@@ -9,7 +9,7 @@
     "baseValueMult":1,
     "restoreToBaseHull":false,
     "addHints":[],
-    "tech":"ANTIC_TECH",
+    "tech":"Low Tech",
     "removeWeaponSlots":[
         "LARGE2",
         "LARGE3",

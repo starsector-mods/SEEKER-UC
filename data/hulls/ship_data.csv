@@ -47,7 +47,7 @@ Onyx,SKR_onyx,Killer,Exotic Tech,SKR_temporalshell,40,22000,1250,22500,,1150,290
 Voulge,SKR_voulge,Assassin,Low Tech,SKR_alcubiere,35,18000,1600,16000,,1000,260,,55,40,30,17.5,12.5,3250,OMNI,,45,0.3,1,,,600,1200,400,300,15,,7,300000,22,4,20,600,0.25,46,46,,0.75,,,,,,,"HIDE_IN_CODEX, UNBOARDABLE",hist3t,,,0,0.9,2,4,,505
 Gawon,SKR_gawon,Assassin,Exotic Tech,SKR_alcubiere,40,18000,1600,16000,,1000,275,,55,40,30,17.5,12.5,3250,OMNI,,45,0.3,1,,,200,600,400,300,15,,7,600000,43,4,20,480,0.25,55,55,,,,,,,,,"HIDE_IN_CODEX, UNBOARDABLE",,,,0,0.9,2,4,,505
 # GUARDIAN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-Siegfried,SKR_siegfried,Dreadnought,Low Tech,flarelauncher,35,30000,2000,20000,,1000,250,,15,7.5,7.5,4,2,5000,NONE,,60,0.4,1,,,1500,2500,500,400,20,,5,600000,43,2,12,840,0.25,60,60,,0.5,,,,,,,COMBAT,,,SKR_siegfried_aaa_base,0,0.9,2,5,,500
+Siegfried,SKR_siegfried,Dreadnought,Low Tech,flarelauncher,35,30000,2000,20000,,1000,250,,15,7.5,7.5,4,2,5000,NONE,,60,0.4,1,,,1500,2500,500,400,20,,5,600000,43,2,12,840,0.25,60,60,,0.5,,,,,,,"COMBAT, HIDE_IN_CODEX",,,,0,0.9,2,5,,500
 # GUNSHIPS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 Malet,SKR_malet,Frigate,Low Tech,ammofeed,6,2000,300,2500,,140,55,,110,90,70,50,70,200,FRONT,,210,0.3,1,,,30,45,30,30,1,,10,11000,1,7,10,240,0.25,6,6,,,,,,,,,COMBAT,"rare_bp, merc",,SKR_malet_support,,0.4,2,2,,204
 Adze,SKR_adze,Destroyer,Low Tech,SKR_burstJets,11,6000,700,4200,,250,90,,75,50,30,30,30,400,FRONT,,270,0.35,1,,,75,110,90,75,2,,9,45000,3,5,15,360,0.25,12,12,,,,,,,,,COMBAT,"rare_bp, merc",,SKR_adze_support,,0.5,2,3,,300
