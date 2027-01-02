@@ -2,6 +2,7 @@
     "displayName": "Starter",
     "fluxCapacitors": 0,
     "fluxVents": 16,
+    "goalVariant": true,
     "hullId": "CIV_blitzkrieg",
     "hullMods": [
         "expanded_cargo_holds",

@@ -88,7 +88,7 @@ public final class SKR_BountyUtil {
         int years = Math.max(0, clock.getCycle() - 206);
         int months = Math.max(0, clock.getMonth() - 1);
         int days = Math.max(0, clock.getDay() - 1);
-        return years * 365 + months * 30 + days;
+        return years * 360 + months * 30 + days;
     }
 
     public static boolean isEligibleAtMarket(SKR_BountySpec spec, MarketAPI market) {
@@ -668,6 +668,16 @@ public final class SKR_BountyUtil {
         if (flagshipId == null || Global.getSector().getPlayerFleet() == null) return false;
         for (FleetMemberAPI m : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy()) {
             if (flagshipId.equals(m.getId())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean containsMemberId(List<FleetMemberAPI> ships, String memberId) {
+        if (ships == null || memberId == null) return false;
+        for (FleetMemberAPI m : ships) {
+            if (m != null && memberId.equals(m.getId())) {
                 return true;
             }
         }

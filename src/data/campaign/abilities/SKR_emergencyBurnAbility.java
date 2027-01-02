@@ -88,8 +88,10 @@ public class SKR_emergencyBurnAbility extends BaseDurationAbility {
         boolean needsSync = false;
         for (FleetMemberAPI member : fleet.getFleetData().getMembersListCopy()) {
             if (level <= 0) {
-                member.getBuffManager().removeBuff(buffId);
-                needsSync = true;
+                if (member.getBuffManager().getBuff(buffId) != null) {
+                    member.getBuffManager().removeBuff(buffId);
+                    needsSync = true;
+                }
             } else {
                 BuffManagerAPI.Buff test = member.getBuffManager().getBuff(buffId);
                 if (test instanceof CRRecoveryBuff) {

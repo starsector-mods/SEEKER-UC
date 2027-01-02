@@ -213,7 +213,7 @@ public class SKR_siegfriedLoadout extends BaseHullMod{
     
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
-	
+        if (isForModSpec || ship == null) return;
         //title
         tooltip.addSectionHeading(txt("TTIP_sieg0"), Alignment.MID, 15); //"WARNING"
         

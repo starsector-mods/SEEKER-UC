@@ -58,100 +58,102 @@ public class SKR_plagueLPC extends BaseHullMod {
     
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
+        if (isForModSpec || ship == null || ship.getVariant() == null) return;
+
         //title
         tooltip.addSectionHeading(POST0, Alignment.MID, 15);        
         
-        if(ship!=null && ship.getVariant()!=null){
-            if( ship.getVariant().getNonBuiltInWings().isEmpty()){
-                //no wing fitted
+        int plagueCount = countPlagueWings(ship.getVariant());
+        if(ship.getVariant().getNonBuiltInWings().isEmpty()){
+            //no wing fitted
+            tooltip.addPara(
+                    POST1
+                    ,10
+                    ,HL
+            );
+        } else if(plagueCount == 0){
+            //no plague wings installed
+            tooltip.addPara(
+                    POST2
+                    ,10
+                    ,HL
+            );
+        } else {
+            //effect applied
+
+            //plague bearers have no negative effect but still require the hullmod
+            if(ship.getVariant().getHullMods().contains("SKR_plagueBearer")){
                 tooltip.addPara(
-                        POST1
+                        POST_noeffect
                         ,10
-                        ,HL
-                );
-            } else if(!allPlagueWing(ship.getVariant())){
-                //non plague wings installed
-                tooltip.addPara(
-                        POST2
-                        ,10
-                        ,HL
+                        ,BAD
                 );
             } else {
-                //effect applied
 
-                //plague bearers have no negative effect but still require the hullmod
-                if(ship.getVariant().getHullMods().contains("SKR_plagueBearer")){
-                    tooltip.addPara(
-                            POST_noeffect
-                            ,10
-                            ,BAD
-                    );
-                } else {
+                float crLossRate = getCrLoss();
+                float total = crLossRate * plagueCount;
 
-                    float crLossRate = getCrLoss();
-                    float total = crLossRate*ship.getVariant().getNonBuiltInWings().size();
-
-                    boolean reduced=false;
-                    float mult=1;
-                    if(ship.getVariant().getHullMods().contains("hardened_subsystems")){
-                        reduced=true;
-                        mult=SKR_plagueEffect.HSS;
-                    }
-
-
-                    String crLoss = String.valueOf((int)total);
-                    String wings = String.valueOf((int)ship.getVariant().getNonBuiltInWings().size());
-
-                    tooltip.addPara(
-                            POST3
-                            + crLoss
-                            + POST4
-                            + wings
-                            + POST5
-                            ,10
-                            ,BAD
-                            ,crLoss
-                            ,wings
-                    );
-
-                    //Hadened subsystems installed
-                    if(reduced){
-                        LabelAPI hullmod = tooltip.addPara(
-                                POST_reduced1
-                                + Math.round(total*mult)
-                                + POST_reduced2
-                                + DESC3
-                                + POST_reduced3,
-                                10
-                        );
-                        hullmod.setHighlightColors(BAD,HL);
-                        hullmod.setHighlight(""+Math.round(total*mult),DESC3);
-                    }
-
-                    //list plague wings
-                    tooltip.addPara(
-                            POST6
-                            ,10
-                            ,HL
-                    );
-
-                    tooltip.setBulletedListMode("    - ");  
-
-                    for(String w : ship.getVariant().getNonBuiltInWings()){
-                        String wingName = Global.getSettings().getFighterWingSpec(w).getWingName();
-
-                        tooltip.addPara(
-                                wingName
-                                + POST7
-                                + Math.round(-crLossRate*mult)
-                                + POST8
-                                ,3
-                                ,HL
-                                ,""+Math.round(-crLossRate*mult)
-                        );
-                    }
-                    tooltip.setBulletedListMode(null);
+                boolean reduced=false;
+                float mult=1;
+                if(ship.getVariant().getHullMods().contains("hardened_subsystems")){
+                    reduced=true;
+                    mult=SKR_plagueEffect.HSS;
                 }
+
+
+                String crLoss = String.valueOf((int)total);
+                String wings = String.valueOf(plagueCount);
+
+                tooltip.addPara(
+                        POST3
+                        + crLoss
+                        + POST4
+                        + wings
+                        + POST5
+                        ,10
+                        ,BAD
+                        ,crLoss
+                        ,wings
+                );
+
+                //Hardened subsystems installed
+                if(reduced){
+                    LabelAPI hullmod = tooltip.addPara(
+                            POST_reduced1
+                            + Math.round(total*mult)
+                            + POST_reduced2
+                            + DESC3
+                            + POST_reduced3,
+                            10
+                    );
+                    hullmod.setHighlightColors(BAD,HL);
+                    hullmod.setHighlight(""+Math.round(total*mult),DESC3);
+                }
+
+                //list plague wings
+                tooltip.addPara(
+                        POST6
+                        ,10
+                        ,HL
+                );
+
+                tooltip.setBulletedListMode("    - ");  
+
+                for(String w : ship.getVariant().getNonBuiltInWings()){
+                    if (w == null || w.isEmpty() || !SKR_plagueEffect.LPC.contains(w)) continue;
+                    String wingName = Global.getSettings().getFighterWingSpec(w).getWingName();
+
+                    tooltip.addPara(
+                            wingName
+                            + POST7
+                            + Math.round(-crLossRate*mult)
+                            + POST8
+                            ,3
+                            ,HL
+                            ,""+Math.round(-crLossRate*mult)
+                    );
+                }
+                tooltip.setBulletedListMode(null);
             }
         }
         
@@ -160,14 +162,15 @@ public class SKR_plagueLPC extends BaseHullMod {
     private final String EFFECT=txt("plagueLPCEffect");
     @Override
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {
-        
-        if(allPlagueWing(stats.getVariant())){
+        if (stats == null || stats.getVariant() == null) return;
+        int plagueCount = countPlagueWings(stats.getVariant());
+        if(plagueCount > 0){
             
             //faster repairs
             stats.getFighterRefitTimeMult().modifyMult(id, REFIT_BONUS, "Plague Contamination protocols");
             
             //CR loss
-            float debuff = getCrLoss()*stats.getVariant().getNonBuiltInWings().size();
+            float debuff = getCrLoss() * plagueCount;
             if(stats.getVariant().getHullMods().contains("hardened_subsystems")){
                 debuff*=SKR_plagueEffect.HSS;
             }
@@ -192,14 +195,18 @@ public class SKR_plagueLPC extends BaseHullMod {
         return txt("plagueLPCnodeck");
     }
 
-    private boolean allPlagueWing(ShipVariantAPI v){
-        boolean allPlagueWing=true;
-        for(String w : v.getWings()){
-            if (!w.equals("") && (!w.startsWith("SKR")||!SKR_plagueEffect.LPC.contains(w))){
-                allPlagueWing=false;
+    private int countPlagueWings(ShipVariantAPI v){
+        if (v == null) return 0;
+        if (SKR_plagueEffect.RATES.isEmpty()) {
+            SKR_plagueEffect.loadPlagueData();
+        }
+        int count = 0;
+        for(String w : v.getNonBuiltInWings()){
+            if (w != null && !w.isEmpty() && w.startsWith("SKR") && SKR_plagueEffect.LPC.contains(w)){
+                count++;
             }
         }
-        return allPlagueWing;
+        return count;
     }
 }
 

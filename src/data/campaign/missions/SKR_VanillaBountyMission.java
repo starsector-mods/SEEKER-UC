@@ -10,8 +10,10 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
+import com.fs.starfarer.api.campaign.listeners.ShipRecoveryListener;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.impl.campaign.missions.hub.HubMissionWithSearch;
 import com.fs.starfarer.api.ui.SectorMapAPI;
@@ -19,13 +21,14 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
 import java.awt.Color;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
  * Pure vanilla BaseHubMission implementation powering all 27 standard & boss-lead SEEKER contracts.
  */
-public class SKR_VanillaBountyMission extends HubMissionWithSearch implements FleetEventListener {
+public class SKR_VanillaBountyMission extends HubMissionWithSearch implements FleetEventListener, ShipRecoveryListener {
 
     public enum Stage {
         ACTIVE,
@@ -47,6 +50,7 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
     protected float repReward;
     protected boolean existingTarget;
     protected boolean outcomeResolved = false;
+    protected boolean pendingRecoveryCheck = false;
     protected Long presetSeed = null;
 
     public SKR_VanillaBountyMission() {
@@ -139,7 +143,7 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
 
     @Override
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
-        if (outcomeResolved || getCurrentStage() != Stage.ACTIVE) return;
+        if (outcomeResolved || pendingRecoveryCheck || getCurrentStage() != Stage.ACTIVE) return;
         SKR_BountySpec spec = SKR_BountySpec.get(bountyId);
         if (spec == null) return;
 
@@ -153,6 +157,12 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
 
         if (outcome == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP) {
             resolveStage(Stage.FAILED_SALVAGED);
+        } else if ("destruction".equalsIgnoreCase(spec.jobType) && spec.fleetFlagshipRecoverable && flagshipId != null) {
+            // Defer resolution until the post-battle ship recovery dialog finishes
+            pendingRecoveryCheck = true;
+            if (!Global.getSector().getListenerManager().hasListener(this)) {
+                Global.getSector().getListenerManager().addListener(this, true);
+            }
         } else {
             resolveStage(Stage.COMPLETED);
         }
@@ -160,16 +170,43 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
 
     @Override
     public void reportFleetDespawnedToListener(CampaignFleetAPI fleet, CampaignEventListener.FleetDespawnReason reason, Object param) {
-        if (outcomeResolved || getCurrentStage() != Stage.ACTIVE) return;
+        if (outcomeResolved || pendingRecoveryCheck || getCurrentStage() != Stage.ACTIVE) return;
         if (reason == CampaignEventListener.FleetDespawnReason.DESTROYED_BY_BATTLE) {
             SKR_BountySpec spec = SKR_BountySpec.get(bountyId);
             if (spec != null && "destruction".equalsIgnoreCase(spec.jobType) && SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId)) {
                 resolveStage(Stage.FAILED_SALVAGED);
+            } else if (spec != null && "destruction".equalsIgnoreCase(spec.jobType) && spec.fleetFlagshipRecoverable && flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
             } else {
                 resolveStage(Stage.COMPLETED);
             }
         } else {
             resolveStage(Stage.ENDED_OTHER);
+        }
+    }
+
+    @Override
+    public void reportShipsRecovered(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
+        if (outcomeResolved || !pendingRecoveryCheck || getCurrentStage() != Stage.ACTIVE) return;
+        if (SKR_BountyUtil.containsMemberId(ships, flagshipId)) {
+            resolveStage(Stage.FAILED_SALVAGED);
+        }
+    }
+
+    @Override
+    protected void advanceImpl(float amount) {
+        super.advanceImpl(amount);
+        if (!outcomeResolved && pendingRecoveryCheck && getCurrentStage() == Stage.ACTIVE) {
+            if (Global.getSector().getCampaignUI() == null || Global.getSector().getCampaignUI().getCurrentInteractionDialog() == null) {
+                if (SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId)) {
+                    resolveStage(Stage.FAILED_SALVAGED);
+                } else {
+                    resolveStage(Stage.COMPLETED);
+                }
+            }
         }
     }
 
@@ -193,6 +230,8 @@ public class SKR_VanillaBountyMission extends HubMissionWithSearch implements Fl
     private void finalizeOutcome(Stage next) {
         if (outcomeResolved) return;
         outcomeResolved = true;
+        pendingRecoveryCheck = false;
+        Global.getSector().getListenerManager().removeListener(this);
 
         SKR_BountySpec spec = SKR_BountySpec.get(bountyId);
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();

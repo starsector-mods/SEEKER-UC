@@ -9,8 +9,10 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
+import com.fs.starfarer.api.campaign.listeners.ShipRecoveryListener;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
@@ -25,6 +27,7 @@ import com.fs.starfarer.api.util.Misc;
 import data.campaign.intel.SKR_derelictCodexIntel;
 import java.awt.Color;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -34,7 +37,7 @@ import java.util.Set;
  * Stage 2: Delayed Luddic Church Intelligence patrol tracks the rogue official's proxy payout;
  *   hand over the trail & AI cradle scan OR fight them off and keep the outer-rim AI telemetry.
  */
-public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventListener {
+public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventListener, ShipRecoveryListener {
 
     public static final String ID = "SKR_gawon";
     public static final String REF_KEY = "$SKR_gawon_quest_ref";
@@ -56,6 +59,7 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     protected int creditReward = 200000;
     protected boolean salvagedHull = false;
     protected boolean resolved = false;
+    protected boolean pendingRecoveryCheck = false;
     protected Long presetSeed = null;
 
     public void setBountySeed(long seed) {
@@ -135,10 +139,19 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     @Override
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
         if (resolved) return;
-        if (getCurrentStage() == Stage.HUNT_GAWON && fleet == gawonFleet) {
+        if (getCurrentStage() == Stage.HUNT_GAWON && !pendingRecoveryCheck && fleet == gawonFleet) {
             SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(gawonFleet, flagshipId, "destruction", initialFP);
             if (out == SKR_BountyUtil.Outcome.ONGOING) return;
-            enterChurchInquiry(out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP);
+            if (out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP) {
+                enterChurchInquiry(true);
+            } else if (flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
+            } else {
+                enterChurchInquiry(false);
+            }
         } else if (getCurrentStage() == Stage.CHURCH_INQUIRY && fleet == inquiryFleet) {
             if (!inquiryFleet.isAlive() || inquiryFleet.getFleetPoints() <= 15) {
                 finish(Stage.COMPLETED_DEFIANT, null);
@@ -149,16 +162,39 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     @Override
     public void reportFleetDespawnedToListener(CampaignFleetAPI fleet, CampaignEventListener.FleetDespawnReason reason, Object param) {
         if (resolved) return;
-        if (getCurrentStage() == Stage.HUNT_GAWON && fleet == gawonFleet) {
-            enterChurchInquiry(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+        if (getCurrentStage() == Stage.HUNT_GAWON && !pendingRecoveryCheck && fleet == gawonFleet) {
+            if (SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId)) {
+                enterChurchInquiry(true);
+            } else if (flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
+            } else {
+                enterChurchInquiry(false);
+            }
         } else if (getCurrentStage() == Stage.CHURCH_INQUIRY && fleet == inquiryFleet) {
             finish(Stage.COMPLETED_DEFIANT, null);
         }
     }
 
     @Override
+    public void reportShipsRecovered(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
+        if (resolved || !pendingRecoveryCheck || getCurrentStage() != Stage.HUNT_GAWON) return;
+        if (SKR_BountyUtil.containsMemberId(ships, flagshipId)) {
+            enterChurchInquiry(true);
+        }
+    }
+
+    @Override
     protected void advanceImpl(float amount) {
         super.advanceImpl(amount);
+        if (!resolved && pendingRecoveryCheck && getCurrentStage() == Stage.HUNT_GAWON) {
+            if (Global.getSector().getCampaignUI() == null || Global.getSector().getCampaignUI().getCurrentInteractionDialog() == null) {
+                enterChurchInquiry(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+            }
+            return;
+        }
         // Prevent permanent soft-lock if the delayed inquiry patrol never spawns or loses track for > 60 days
         if (!resolved && getCurrentStage() == Stage.CHURCH_INQUIRY && getElapsedInCurrentStage() > 60f) {
             finish(Stage.COMPLETED_DEFIANT, null);
@@ -166,6 +202,8 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     }
 
     private void enterChurchInquiry(boolean salvaged) {
+        pendingRecoveryCheck = false;
+        Global.getSector().getListenerManager().removeListener(this);
         this.salvagedHull = salvaged;
         if (gawonFleet != null) {
             gawonFleet.removeEventListener(this);
@@ -246,6 +284,8 @@ public class SKR_GawonQuest extends HubMissionWithSearch implements FleetEventLi
     private void cleanupFlags(Stage next, TextPanelAPI text) {
         if (resolved) return;
         resolved = true;
+        pendingRecoveryCheck = false;
+        Global.getSector().getListenerManager().removeListener(this);
 
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
         sectorMem.unset(SKR_BountyUtil.activeFlag(ID));

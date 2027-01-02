@@ -24,7 +24,7 @@ public class SKR_plague extends BaseHullMod {
     public void applyEffectsBeforeShipCreation(ShipAPI.HullSize hullSize, MutableShipStatsAPI stats, String id) {        
         float debuff = SKR_plagueEffect.getTotalInfectionCost(stats.getVariant());
         if(debuff==0){
-            stats.getVariant().getHullMods().remove("SKR_plagueWarning");
+            stats.getVariant().removeMod("SKR_plagueWarning");
         } 
         else {
             float maxCR = 0.7f*stats.getMaxCombatReadiness().computeMultMod();
@@ -77,7 +77,7 @@ public class SKR_plague extends BaseHullMod {
     
     @Override
     public void addPostDescriptionSection(TooltipMakerAPI tooltip, ShipAPI.HullSize hullSize, ShipAPI ship, float width, boolean isForModSpec) {
-        if (ship == null || ship.getVariant() == null) return;
+        if (isForModSpec || ship == null || ship.getVariant() == null) return;
         Map<String,Float> sources = SKR_plagueEffect.getDebuffs(ship.getVariant());
         float total=0;
         for(String s : sources.keySet()){

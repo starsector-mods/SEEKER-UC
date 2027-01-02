@@ -9,8 +9,10 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
+import com.fs.starfarer.api.campaign.listeners.ShipRecoveryListener;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
@@ -26,6 +28,7 @@ import data.campaign.intel.SKR_derelictCodexIntel;
 import java.awt.Color;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -36,7 +39,7 @@ import java.util.Set;
  *   if you gathered clues from Dawn and/or Demeter ($SKR_benefactor_clues >= 1), you can expose
  *   the shared Tri-Tachyon shadow syndicate for a hefty hush-money & prototype payoff or crush them for +1 SP.
  */
-public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetEventListener {
+public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetEventListener, ShipRecoveryListener {
 
     public static final String ID = "SKR_quicksilver";
     public static final String REF_KEY = "$SKR_quicksilver_quest_ref";
@@ -58,6 +61,7 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     protected int creditReward = 275000;
     protected boolean salvagedHull = false;
     protected boolean resolved = false;
+    protected boolean pendingRecoveryCheck = false;
     protected Long presetSeed = null;
 
     public void setBountySeed(long seed) {
@@ -138,10 +142,19 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     @Override
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
         if (resolved) return;
-        if (getCurrentStage() == Stage.RUIN_PARADE && fleet == paradeFleet) {
+        if (getCurrentStage() == Stage.RUIN_PARADE && !pendingRecoveryCheck && fleet == paradeFleet) {
             SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(paradeFleet, flagshipId, "destruction", initialFP);
             if (out == SKR_BountyUtil.Outcome.ONGOING) return;
-            enterPatronFallout(out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP);
+            if (out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP) {
+                enterPatronFallout(true);
+            } else if (flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
+            } else {
+                enterPatronFallout(false);
+            }
         } else if (getCurrentStage() == Stage.PATRON_FALLOUT && fleet == cleanupFleet) {
             if (!cleanupFleet.isAlive() || cleanupFleet.getFleetPoints() <= 20) {
                 awardDefiantRewards(null);
@@ -153,8 +166,17 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     @Override
     public void reportFleetDespawnedToListener(CampaignFleetAPI fleet, CampaignEventListener.FleetDespawnReason reason, Object param) {
         if (resolved) return;
-        if (getCurrentStage() == Stage.RUIN_PARADE && fleet == paradeFleet) {
-            enterPatronFallout(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+        if (getCurrentStage() == Stage.RUIN_PARADE && !pendingRecoveryCheck && fleet == paradeFleet) {
+            if (SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId)) {
+                enterPatronFallout(true);
+            } else if (flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
+            } else {
+                enterPatronFallout(false);
+            }
         } else if (getCurrentStage() == Stage.PATRON_FALLOUT && fleet == cleanupFleet) {
             awardDefiantRewards(null);
             finish(Stage.COMPLETED_DEFIANT);
@@ -162,8 +184,22 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     }
 
     @Override
+    public void reportShipsRecovered(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
+        if (resolved || !pendingRecoveryCheck || getCurrentStage() != Stage.RUIN_PARADE) return;
+        if (SKR_BountyUtil.containsMemberId(ships, flagshipId)) {
+            enterPatronFallout(true);
+        }
+    }
+
+    @Override
     protected void advanceImpl(float amount) {
         super.advanceImpl(amount);
+        if (!resolved && pendingRecoveryCheck && getCurrentStage() == Stage.RUIN_PARADE) {
+            if (Global.getSector().getCampaignUI() == null || Global.getSector().getCampaignUI().getCurrentInteractionDialog() == null) {
+                enterPatronFallout(SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId));
+            }
+            return;
+        }
         // Prevent permanent soft-lock if the delayed cleanup fleet never spawns or loses track for > 60 days
         if (!resolved && getCurrentStage() == Stage.PATRON_FALLOUT && getElapsedInCurrentStage() > 60f) {
             finish(Stage.COMPLETED_DEFIANT);
@@ -171,6 +207,8 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     }
 
     private void enterPatronFallout(boolean salvaged) {
+        pendingRecoveryCheck = false;
+        Global.getSector().getListenerManager().removeListener(this);
         this.salvagedHull = salvaged;
         if (paradeFleet != null) {
             paradeFleet.removeEventListener(this);
@@ -279,6 +317,8 @@ public class SKR_QuicksilverQuest extends HubMissionWithSearch implements FleetE
     private void cleanupFlags(Stage next) {
         if (resolved) return;
         resolved = true;
+        pendingRecoveryCheck = false;
+        Global.getSector().getListenerManager().removeListener(this);
 
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
         sectorMem.unset(SKR_BountyUtil.activeFlag(ID));

@@ -11,7 +11,9 @@ import com.fs.starfarer.api.campaign.StarSystemAPI;
 import com.fs.starfarer.api.campaign.TextPanelAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.listeners.FleetEventListener;
+import com.fs.starfarer.api.campaign.listeners.ShipRecoveryListener;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetParamsV3;
 import com.fs.starfarer.api.impl.campaign.ids.Commodities;
@@ -27,6 +29,7 @@ import data.campaign.intel.SKR_derelictCodexIntel;
 import java.awt.Color;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -34,7 +37,7 @@ import java.util.Set;
  * Branching vanilla questline for CIV_demeter:
  * Enforce the Tri-Tachyon board warrant OR back the Chief Architect against a Tri-Tachyon black-ops hit squad.
  */
-public class SKR_DemeterQuest extends HubMissionWithSearch implements FleetEventListener {
+public class SKR_DemeterQuest extends HubMissionWithSearch implements FleetEventListener, ShipRecoveryListener {
 
     public static final String ID = "SKR_demeter";
     public static final String REF_KEY = "$SKR_demeter_quest_ref";
@@ -53,6 +56,7 @@ public class SKR_DemeterQuest extends HubMissionWithSearch implements FleetEvent
     protected String flagshipId;
     protected int creditReward = 90000;
     protected boolean resolved = false;
+    protected boolean pendingRecoveryCheck = false;
 
     @Override
     protected boolean create(MarketAPI createdAt, boolean barEvent) {
@@ -158,12 +162,17 @@ public class SKR_DemeterQuest extends HubMissionWithSearch implements FleetEvent
     public void reportBattleOccurred(CampaignFleetAPI fleet, CampaignFleetAPI primaryWinner, BattleAPI battle) {
         if (resolved) return;
 
-        if (getCurrentStage() == Stage.HUNT_OR_PARLEY && fleet == demeterFleet) {
+        if (getCurrentStage() == Stage.HUNT_OR_PARLEY && !pendingRecoveryCheck && fleet == demeterFleet) {
             SKR_BountyUtil.Outcome out = SKR_BountyUtil.checkBattleOutcome(demeterFleet, flagshipId, "destruction", 100);
             if (out == SKR_BountyUtil.Outcome.ONGOING) return;
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.DEMETER);
             if (out == SKR_BountyUtil.Outcome.FAILED_SALVAGED_FLAGSHIP) {
                 finish(Stage.FAILED_SALVAGED);
+            } else if (flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
             } else {
                 finish(Stage.COMPLETED_TT);
             }
@@ -179,12 +188,39 @@ public class SKR_DemeterQuest extends HubMissionWithSearch implements FleetEvent
         if (resolved) return;
         if (getCurrentStage() == Stage.PROTECT_DEMETER && fleet == hitSquadFleet) {
             finish(Stage.COMPLETED_ARCHITECT);
-        } else if (getCurrentStage() == Stage.HUNT_OR_PARLEY && fleet == demeterFleet) {
+        } else if (getCurrentStage() == Stage.HUNT_OR_PARLEY && !pendingRecoveryCheck && fleet == demeterFleet) {
             SKR_derelictCodexIntel.get().unlockEntry(SKR_derelictCodexIntel.DEMETER);
             if (SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId)) {
                 finish(Stage.FAILED_SALVAGED);
+            } else if (flagshipId != null) {
+                pendingRecoveryCheck = true;
+                if (!Global.getSector().getListenerManager().hasListener(this)) {
+                    Global.getSector().getListenerManager().addListener(this, true);
+                }
             } else {
                 finish(Stage.COMPLETED_TT);
+            }
+        }
+    }
+
+    @Override
+    public void reportShipsRecovered(List<FleetMemberAPI> ships, InteractionDialogAPI dialog) {
+        if (resolved || !pendingRecoveryCheck || getCurrentStage() != Stage.HUNT_OR_PARLEY) return;
+        if (SKR_BountyUtil.containsMemberId(ships, flagshipId)) {
+            finish(Stage.FAILED_SALVAGED);
+        }
+    }
+
+    @Override
+    protected void advanceImpl(float amount) {
+        super.advanceImpl(amount);
+        if (!resolved && pendingRecoveryCheck && getCurrentStage() == Stage.HUNT_OR_PARLEY) {
+            if (Global.getSector().getCampaignUI() == null || Global.getSector().getCampaignUI().getCurrentInteractionDialog() == null) {
+                if (SKR_BountyUtil.isFlagshipOwnedByPlayer(flagshipId)) {
+                    finish(Stage.FAILED_SALVAGED);
+                } else {
+                    finish(Stage.COMPLETED_TT);
+                }
             }
         }
     }
@@ -206,6 +242,8 @@ public class SKR_DemeterQuest extends HubMissionWithSearch implements FleetEvent
     private void cleanupFlags(Stage next) {
         if (resolved) return;
         resolved = true;
+        pendingRecoveryCheck = false;
+        Global.getSector().getListenerManager().removeListener(this);
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
         sectorMem.unset(SKR_BountyUtil.activeFlag(ID));
         sectorMem.unset(REF_KEY);

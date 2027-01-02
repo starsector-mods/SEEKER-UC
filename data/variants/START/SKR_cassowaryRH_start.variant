@@ -2,6 +2,7 @@
     "displayName": "Vengeance",
     "fluxCapacitors": 0,
     "fluxVents": 34,
+    "goalVariant": true,
     "hullId": "SKR_cassowaryRH",
     "hullMods": [
         "magazines",

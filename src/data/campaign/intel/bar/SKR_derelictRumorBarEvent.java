@@ -13,6 +13,7 @@ import com.fs.starfarer.api.util.Misc;
 import data.campaign.intel.SKR_derelictCodexIntel;
 import data.campaign.intel.SKR_explorationRumorIntel;
 import data.campaign.intel.SKR_explorationRumorIntel.RumorType;
+import data.campaign.missions.SKR_BountyUtil;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -55,8 +56,22 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
     public SKR_derelictRumorBarEvent() {
     }
 
+    private static boolean isAssociatedQuestActive(RumorType type) {
+        if (type == null) return false;
+        MemoryAPI mem = Global.getSector().getMemoryWithoutUpdate();
+        if (type == RumorType.SIEGFRIED) return mem.is(SKR_BountyUtil.activeFlag("SKR_siegfried"), true);
+        if (type == RumorType.DAWN) return mem.is(SKR_BountyUtil.activeFlag("SKR_dawn"), true);
+        if (type == RumorType.DEMETER) return mem.is(SKR_BountyUtil.activeFlag("SKR_demeter"), true);
+        if (type == RumorType.GAWON) return mem.is(SKR_BountyUtil.activeFlag("SKR_gawon"), true);
+        if (type == RumorType.QUICKSILVER) return mem.is(SKR_BountyUtil.activeFlag("SKR_quicksilver"), true);
+        return false;
+    }
+
     private boolean isSelectedRumorValid() {
         if (selectedRumor == null) return false;
+        if (isAssociatedQuestActive(selectedRumor.type)) {
+            return false;
+        }
         MemoryAPI sectorMem = Global.getSector().getMemoryWithoutUpdate();
         if (selectedRumor.memoryKey != null && sectorMem.is(selectedRumor.memoryKey, true)) {
             return false;
@@ -135,7 +150,7 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 3. Siegfried Rumor
-        if (!sectorMem.is("$SKR_rumor_siegfried_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.SIEGFRIED))) {
+        if (!sectorMem.is("$SKR_rumor_siegfried_given", true) && !isAssociatedQuestActive(RumorType.SIEGFRIED) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.SIEGFRIED))) {
             SectorEntityToken siegfried = findTargetForRumor(RumorType.SIEGFRIED);
             if (siegfried != null && siegfried.getStarSystem() != null) {
                 pool.add(new RumorData(
@@ -157,7 +172,7 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 4. Dawn Rumor
-        if (!sectorMem.is("$SKR_rumor_dawn_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.DAWN))) {
+        if (!sectorMem.is("$SKR_rumor_dawn_given", true) && !isAssociatedQuestActive(RumorType.DAWN) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.DAWN))) {
             SectorEntityToken dawn = findTargetForRumor(RumorType.DAWN);
             if (dawn != null && dawn.getStarSystem() != null) {
                 pool.add(new RumorData(
@@ -201,7 +216,7 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 6. Demeter Rumor
-        if (!sectorMem.is("$SKR_rumor_demeter_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.DEMETER))) {
+        if (!sectorMem.is("$SKR_rumor_demeter_given", true) && !isAssociatedQuestActive(RumorType.DEMETER) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.DEMETER))) {
             SectorEntityToken demeter = findTargetForRumor(RumorType.DEMETER);
             if (demeter != null && demeter.getStarSystem() != null) {
                 pool.add(new RumorData(
@@ -223,7 +238,7 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 7. Gawon Rumor
-        if (!sectorMem.is("$SKR_rumor_gawon_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.GAWON))) {
+        if (!sectorMem.is("$SKR_rumor_gawon_given", true) && !isAssociatedQuestActive(RumorType.GAWON) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.GAWON))) {
             SectorEntityToken gawon = findTargetForRumor(RumorType.GAWON);
             if (gawon != null && gawon.getStarSystem() != null) {
                 pool.add(new RumorData(
@@ -245,7 +260,7 @@ public class SKR_derelictRumorBarEvent extends BaseBarEvent {
         }
 
         // 8. Quicksilver Rumor
-        if (!sectorMem.is("$SKR_rumor_quicksilver_given", true) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.QUICKSILVER))) {
+        if (!sectorMem.is("$SKR_rumor_quicksilver_given", true) && !isAssociatedQuestActive(RumorType.QUICKSILVER) && (codex == null || !codex.isUnlocked(SKR_derelictCodexIntel.QUICKSILVER))) {
             SectorEntityToken quicksilver = findTargetForRumor(RumorType.QUICKSILVER);
             if (quicksilver != null && quicksilver.getStarSystem() != null) {
                 pool.add(new RumorData(
